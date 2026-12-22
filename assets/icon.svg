@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs><linearGradient id="ring" x2="1" y2="1"><stop stop-color="#cba6ff"/><stop offset=".5" stop-color="#9b30ff"/><stop offset="1" stop-color="#4a0fa8"/></linearGradient></defs>
-<rect width="128" height="128" rx="32" fill="#07040e"/>
-<path fill="#9b30ff" d="M62 8h4v112h-4z"/>
-<path fill="#f4eefe" d="M26 34h17v24l26-24h22L62 62l33 32H72L43 65v29H26z"/>
-<ellipse cx="64" cy="66" rx="57" ry="19" fill="none" stroke="url(#ring)" stroke-width="7" transform="rotate(-18 64 66)"/>
+<defs>
+<linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff4d6a"/><stop offset="1" stop-color="#a80828"/></linearGradient>
+<linearGradient id="violet" x1="1" x2="0" y2="1"><stop stop-color="#c85cff"/><stop offset="1" stop-color="#4a0c86"/></linearGradient>
+</defs>
+<rect width="128" height="128" rx="30" fill="#0a040b"/>
+<path fill="url(#red)" d="M26 16 48 30v78L26 96z"/>
+<path fill="#ff1744" d="M48 62 112 14 76 62 48 78z"/>
+<path fill="#8a0620" d="M48 78 76 62 62 82z"/>
+<path fill="url(#violet)" d="M62 70 78 62 108 104 80 100z"/>
 </svg>

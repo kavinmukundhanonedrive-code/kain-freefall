@@ -9,9 +9,9 @@ const smooth = (from, to, x) => {
 };
 // Sky at the top, middle and horizon, and the color of the nearest peaks.
 const light = [
-  ["#020104", "#12062a", "#4a1a8c", "#030108"],
-  ["#0b0320", "#3a0f86", "#a566f0", "#0a0318"],
-  ["#4c14b0", "#9b55f2", "#eee0ff", "#2c0b66"],
+  ["#030103", "#160512", "#4a0a28", "#040104"],
+  ["#06020a", "#24072c", "#8a1248", "#070208"],
+  ["#0b0312", "#3a0b56", "#c4174a", "#0d0312"],
 ].map((row) => row.map(hex));
 const rows = [
   [292, 150, 0.011, 3],
@@ -30,8 +30,8 @@ function puff(seed, flat) {
   canvas.height = 200;
   const c = canvas.getContext("2d");
   for (const [color, drop] of [
-    ["170,130,232", 14],
-    ["255,255,255", 0],
+    ["110,20,70", 14],
+    ["220,60,120", 0],
   ])
     for (let i = 0; i < 64; i++) {
       const u = hash(seed + i) + hash(seed + i + 99) - 1;
@@ -110,7 +110,7 @@ class Sky {
         const y = hash(i + 9) * 340;
         const twinkle = 0.75 + 0.25 * Math.sin(time / 900 + i);
         const size = hash(i + 200) > 0.93 ? 1.9 : 1.05;
-        c.fillStyle = `rgba(236,226,255,${stars * (0.2 + 0.7 * hash(i + 50)) * (1 - y / 400) * twinkle})`;
+        c.fillStyle = `rgba(255,214,230,${stars * (0.2 + 0.7 * hash(i + 50)) * (1 - y / 400) * twinkle})`;
         c.fillRect(hash(i) * 720, y + up * 90, size, size);
       }
     const glow = 330 - up * 60;
@@ -168,8 +168,8 @@ class Sky {
       }
     c.globalAlpha = 1;
     g = c.createLinearGradient(0, 400, 0, 560);
-    g.addColorStop(0, "rgba(245,238,255,0)");
-    g.addColorStop(1, `rgba(245,238,255,${0.96 * cover})`);
+    g.addColorStop(0, "rgba(120,20,70,0)");
+    g.addColorStop(1, `rgba(120,20,70,${0.96 * cover})`);
     c.fillStyle = g;
     c.fillRect(0, 400, 720, 200);
   }

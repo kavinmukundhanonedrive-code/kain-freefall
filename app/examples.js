@@ -24,7 +24,7 @@ const examples = [
       box(22, 22, 40, 4, "#b9c9de") +
       box(22, 33, 52, 4, "#d5dfec") +
       box(22, 44, 34, 4, "#d5dfec") +
-      '<rect x="80" y="28" width="16" height="10" rx="5" fill="#9fb2cd"/><rect x="74" y="22" width="28" height="22" rx="9" fill="none" stroke="#9b30ff" stroke-width="3"/>',
+      '<rect x="80" y="28" width="16" height="10" rx="5" fill="#9fb2cd"/><rect x="74" y="22" width="28" height="22" rx="9" fill="none" stroke="#ff1744" stroke-width="3"/>',
   ],
   [
     "“Where did I go over budget?”",
@@ -33,7 +33,7 @@ const examples = [
       [18, 20, 17, 22, 24, 46]
         .map(
           (h, i) =>
-            `<rect x="${17 + i * 15}" y="${60 - h}" width="10" height="${h}" rx="3" fill="${i > 4 ? "#7a22e0" : "#a9c9ee"}"/>`,
+            `<rect x="${17 + i * 15}" y="${60 - h}" width="10" height="${h}" rx="3" fill="${i > 4 ? "#c2103f" : "#a9c9ee"}"/>`,
         )
         .join(""),
   ],
@@ -58,7 +58,7 @@ const examples = [
     "Copies details from one window to another.",
     paper("#dcebfb") +
       box(12, 12, 38, 48) +
-      box(18, 20, 20, 4, "#7a22e0") +
+      box(18, 20, 20, 4, "#c2103f") +
       box(18, 30, 26, 4, "#c4d2e4") +
       box(18, 40, 18, 4, "#c4d2e4") +
       box(62, 12, 44, 48) +
@@ -77,7 +77,7 @@ const examples = [
       '<circle cx="38" cy="29" r="6" fill="#f0564f"/>' +
       box(50, 25, 34, 4, "#8fa3bf") +
       box(50, 34, 24, 4, "#c4d2e4") +
-      box(64, 44, 22, 8, "#7a22e0"),
+      box(64, 44, 22, 8, "#c2103f"),
   ],
 ];
 if (typeof module !== "undefined") module.exports = { examples };
