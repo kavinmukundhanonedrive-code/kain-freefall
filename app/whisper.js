@@ -2,7 +2,7 @@ const childProcess = require("node:child_process");
 const { randomBytes } = require("node:crypto");
 const { existsSync } = require("node:fs");
 const { createServer } = require("node:net");
-const { join } = require("node:path");
+const { basename, dirname, join } = require("node:path");
 const { setTimeout: delay } = require("node:timers/promises");
 const { wave } = require("./speech");
 
@@ -34,7 +34,7 @@ function freePort() {
   });
 }
 
-// Runs a packaged server for as long as Opensky is open. It starts on first
+// Runs a packaged server for as long as KAIN Freefall is open. It starts on first
 // use, and a later request restarts it if it has stopped.
 class PackagedServer {
   constructor(
@@ -57,7 +57,7 @@ class PackagedServer {
   }
   // Resolves to the address of a server that has already proved it works.
   start() {
-    if (this.closed) return Promise.reject(Error("Opensky is closing."));
+    if (this.closed) return Promise.reject(Error("KAIN Freefall is closing."));
     if (this.url) return Promise.resolve(this.url);
     this.starting ??= this.launch().finally(() => (this.starting = null));
     return this.starting;
@@ -76,18 +76,18 @@ class PackagedServer {
           this.programs = this.programs.slice(1);
       }
     }
-    throw failure ?? Error("Opensky is closing.");
+    throw failure ?? Error("KAIN Freefall is closing.");
   }
   async open(program) {
     const port = await freePort();
-    if (this.closed) throw Error("Opensky is closing.");
+    if (this.closed) throw Error("KAIN Freefall is closing.");
     // Web pages can send requests to a local port, so the path is a secret.
     const path = "/" + randomBytes(16).toString("hex");
     const url = "http://127.0.0.1:" + port + path;
     const child = this.spawn(join(this.dir, program), this.args(port, path), {
       cwd: this.folder(),
       windowsHide: true,
-      // The server exits when this pipe closes, even if Opensky crashes.
+      // The server exits when this pipe closes, even if KAIN Freefall crashes.
       stdio: ["pipe", "ignore", "ignore"],
     });
     this.child = child;
@@ -159,12 +159,24 @@ class WhisperServer extends PackagedServer {
       existsSync(join(this.dir, name)),
     );
   }
+  // A larger model that someone downloaded replaces the built-in one.
+  use(file) {
+    if (!existsSync(file) || this.better === file) return;
+    this.better = file;
+    this.url = null;
+    this.child?.kill();
+    this.child = null;
+  }
+  folder() {
+    return this.better ? dirname(this.better) : this.dir;
+  }
   args(port, path) {
     // Use a relative model path. The server can't open one that contains
     // characters outside the Windows code page, like some account names.
     return [
       ["--host", "127.0.0.1", "--port", String(port)],
-      ["--request-path", path, "--model", model],
+      ["--request-path", path],
+      ["--model", this.better ? basename(this.better) : model],
     ].flat();
   }
   async warm(url, options) {

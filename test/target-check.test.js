@@ -234,8 +234,8 @@ test("only the click on Allow is free while a question is open", async () => {
   await assert.rejects(ask(null, true), /target changed/);
 });
 
-test("keys don't follow a click the person made right after Opensky's", async () => {
-  // Another window is in front before Opensky looks at the result. Everything
+test("keys don't follow a click the person made right after KAIN Freefall's", async () => {
+  // Another window is in front before KAIN Freefall looks at the result. Everything
   // looks calm by then, but the sentence was meant for the first one.
   const after = async (clicks, hand) => {
     const desk = desktop();
@@ -254,13 +254,13 @@ test("keys don't follow a click the person made right after Opensky's", async ()
   const [stopped, said] = await after(2, { keys: true });
   assert.equal(stopped, true);
   assert.match(said, /may have the keyboard now.*skipped/);
-  // Opensky's own click can open another window, and the text belongs there.
+  // KAIN Freefall's own click can open another window, and the text belongs there.
   assert.equal((await after(1, { keys: true }))[0], false);
-  // The person can use the mouse while Opensky only clicks.
+  // The person can use the mouse while KAIN Freefall only clicks.
   assert.equal((await after(2, { keys: false }))[0], false);
 });
 
-test("clicking another box while Opensky types stops the rest", async () => {
+test("clicking another box while KAIN Freefall types stops the rest", async () => {
   const desk = desktop();
   await desk.look();
   await desk.guard.before(type, fine);
@@ -300,10 +300,10 @@ test("keys from a second answer don't follow the person's click either", async (
   await desk.guard.before(type, fine);
 });
 
-test("typing right after Opensky's input holds the rest back", async () => {
+test("typing right after KAIN Freefall's input holds the rest back", async () => {
   for (const [strokes, own, stopped] of [
     [1, {}, true],
-    // A Mac counts Opensky's own shortcut as one press.
+    // A Mac counts KAIN Freefall's own shortcut as one press.
     [1, { strokes: 1 }, false],
     [2, { strokes: 1 }, true],
   ]) {
@@ -318,7 +318,7 @@ test("typing right after Opensky's input holds the rest back", async () => {
   }
 });
 
-test("scrolling doesn't make Opensky forget the person's click", async () => {
+test("scrolling doesn't make KAIN Freefall forget the person's click", async () => {
   const desk = desktop();
   const scroll = { action: "scroll", dy: 100 };
   await desk.look();
@@ -459,7 +459,7 @@ test("the bar may still be fading in the first picture after Allow", async () =>
   await assert.rejects(desk.guard.before(type, fine), changed);
 });
 
-test("clicks before Opensky's latest picture don't count", async () => {
+test("clicks before KAIN Freefall's latest picture don't count", async () => {
   const desk = desktop();
   desk.clicks = 7;
   await desk.look();
@@ -467,7 +467,7 @@ test("clicks before Opensky's latest picture don't count", async () => {
   await desk.guard.before(type, fine);
 });
 
-test("suggestions open after Opensky's own typing, and Enter follows", async () => {
+test("suggestions open after KAIN Freefall's own typing, and Enter follows", async () => {
   const desk = desktop();
   await desk.look();
   await desk.guard.before(type, fine);
@@ -1022,7 +1022,7 @@ test("a question about one app is never answered in another", async () => {
   await assert.rejects(desk.guard.before(enter, fine), changed);
 });
 
-test("a link that lights up under Opensky's own pointer can be clicked", async () => {
+test("a link that lights up under KAIN Freefall's own pointer can be clicked", async () => {
   places.link = box(680, 430, 80, 40);
   const move = { action: "move", x: 500, y: 500 };
   const far = { action: "click", x: 200, y: 700 };

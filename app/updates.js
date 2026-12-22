@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { translate } = require("./i18n");
-const repository = "saadkamal/opensky";
+const repository = "kavinmukundhanonedrive-code/kain-freefall";
 const github = "https://github.com/" + repository + "/releases";
 const catalog =
   "https://api.github.com/repos/" + repository + "/releases?per_page=30";
@@ -87,7 +87,7 @@ function verifyManifest(info, target) {
 }
 
 // Can this copy replace itself? Not from a disk image, an unpacked archive or
-// a folder Opensky can’t write to. Those get a link to the new version.
+// a folder KAIN Freefall can’t write to. Those get a link to the new version.
 function installsItself({
   platform = process.platform,
   execPath = process.execPath,
@@ -105,7 +105,9 @@ function installsItself({
   if (platform === "darwin")
     return !/^\/Volumes\/|\/AppTranslocation\//.test(execPath);
   if (platform === "win32")
-    return exists(path.join(path.dirname(execPath), "Uninstall Opensky.exe"));
+    return exists(
+      path.join(path.dirname(execPath), "Uninstall KAIN Freefall.exe"),
+    );
   return !!env.APPIMAGE && writable(path.dirname(env.APPIMAGE));
 }
 
@@ -143,7 +145,7 @@ class Updates {
     this.offer = null;
     this.current = app.getVersion();
   }
-  // Only a saved “on” starts the daily check. Until Opensky has said that it
+  // Only a saved “on” starts the daily check. Until KAIN Freefall has said that it
   // asks GitHub, nothing is sent.
   schedule(choice) {
     this.close();
@@ -234,7 +236,7 @@ class Updates {
       this.offer = null;
       if (!update) {
         await this.confirm(
-          this.tr("Opensky is up to date"),
+          this.tr("KAIN Freefall is up to date"),
           this.tr(
             "You’re running {version}. No newer compatible download is available.",
             { version: this.current },
@@ -245,7 +247,7 @@ class Updates {
       if (!this.ready) {
         const canInstall = this.canInstall(update);
         const accept = await this.confirm(
-          this.tr("Opensky {version} is available", {
+          this.tr("KAIN Freefall {version} is available", {
             version: update.version,
           }),
           this.tr(
@@ -265,12 +267,14 @@ class Updates {
         return await this.confirm(
           this.tr("Update downloaded"),
           this.tr(
-            "Stop what Opensky is doing, then check for updates again to restart.",
+            "Stop what KAIN Freefall is doing, then check for updates again to restart.",
           ),
         );
       if (
         await this.confirm(
-          this.tr("Opensky {version} is ready", { version: update.version }),
+          this.tr("KAIN Freefall {version} is ready", {
+            version: update.version,
+          }),
           this.tr("It restarts in a few seconds and keeps your settings."),
           "Restart",
         )
@@ -311,7 +315,7 @@ class Updates {
   }
   report(percent) {
     this.percent = percent;
-    const text = this.tr("Getting Opensky {version}", {
+    const text = this.tr("Getting KAIN Freefall {version}", {
       version: this.getting,
     });
     if (this.quiet) this.progress(text);

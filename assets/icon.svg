@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs><linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#66d7ff"/><stop offset=".55" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></linearGradient></defs>
-<rect width="128" height="128" rx="32" fill="url(#sky)"/>
-<path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/>
-<path fill="#b8ebff" d="m38 95 33-24 23 17-24-6z"/>
+<defs><linearGradient id="ring" x2="1" y2="1"><stop stop-color="#cba6ff"/><stop offset=".5" stop-color="#9b30ff"/><stop offset="1" stop-color="#4a0fa8"/></linearGradient></defs>
+<rect width="128" height="128" rx="32" fill="#07040e"/>
+<path fill="#9b30ff" d="M62 8h4v112h-4z"/>
+<path fill="#f4eefe" d="M26 34h17v24l26-24h22L62 62l33 32H72L43 65v29H26z"/>
+<ellipse cx="64" cy="66" rx="57" ry="19" fill="none" stroke="url(#ring)" stroke-width="7" transform="rotate(-18 64 66)"/>
 </svg>

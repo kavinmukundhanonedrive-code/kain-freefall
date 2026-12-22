@@ -1,6 +1,6 @@
 {
   "name": "opensky",
-  "productName": "Opensky",
+  "productName": "KAIN Freefall",
   "version": "0.9.10",
   "private": true,
   "description": "Control your desktop by voice or text",
@@ -51,7 +51,7 @@
     "npmRebuild": false,
     "publish": {
       "provider": "generic",
-      "url": "https://github.com/saadkamal/opensky/releases/latest/download/",
+      "url": "https://github.com/kavinmukundhanonedrive-code/kain-freefall/releases/latest/download/",
       "publisherName": [
         "Monstar Lab Pte Ltd"
       ]
@@ -87,7 +87,7 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Opensky listens while voice control is active."
+        "NSMicrophoneUsageDescription": "KAIN Freefall listens while voice control is active."
       },
       "files": [
         "app/**",

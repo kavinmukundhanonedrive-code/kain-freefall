@@ -86,11 +86,11 @@ async function requestMicrophone(system, openSettings) {
     return;
   if (status === "denied" && openSettings) await openSettings();
   throw Error(
-    "Turn on Opensky in System Settings → Privacy & Security → Microphone. Then quit and reopen Opensky.",
+    "Turn on KAIN Freefall in System Settings → Privacy & Security → Microphone. Then quit and reopen KAIN Freefall.",
   );
 }
 // macOS ties a permission to an app's ID and its signature. If another build
-// with the same ID was allowed before, System Settings shows Opensky switched
+// with the same ID was allowed before, System Settings shows KAIN Freefall switched
 // on, but macOS still refuses this one. Remove that old entry before asking.
 const lists = {
   input: "Accessibility",
@@ -101,7 +101,7 @@ class OldAccess {
   constructor(plist, run = execFile, read = readFileSync) {
     Object.assign(this, { plist, run, read, done: new Set() });
   }
-  // At most once each time Opensky runs. macOS can report new screen access
+  // At most once each time KAIN Freefall runs. macOS can report new screen access
   // only after a restart, so a second reset could remove a fresh permission.
   async clear(kind) {
     if (!Object.hasOwn(lists, kind) || this.done.has(kind)) return false;

@@ -157,7 +157,7 @@ def invoke(owner, path, interface, method, signature, args, timeout):
         if args[1] == 'NActions': return 2 if scene == 'multiple' else 1
         assert args[1] == 'Name'
         if path.startswith('/cell'): return 'Save' if path in ('/cell0', '/cell64') else 'Other'
-        return {'/app':'Opensky' if scene == 'self' else 'Demo', '/link':'Help',
+        return {'/app':'KAIN Freefall' if scene == 'self' else 'Demo', '/link':'Help',
                 '/sensitive':'sk-private', '/button':'Send' if scene == 'renamed' else 'Save'}[path]
     if method == 'GetAccessibleAtPoint':
         if path == '/win': return ref('/panel')
