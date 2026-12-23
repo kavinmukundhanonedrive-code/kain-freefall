@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          { npm run servers && npx electron-builder --win --x64 --publish never; } 2>&1 | tee build.log || {
+          { npm run servers && npx electron-builder --win --x64 --publish never -c.toolsets.nsis=0.0.0; } 2>&1 | tee build.log || {
             msg=$(grep -aiE '⨯|error|cannot|exit code|failed' build.log | grep -avE '^ *at ' | tail -n 25 | cut -c1-200 | tr -s ' ' | sed 's/%/%25/g; s/\r//g' | awk '{printf "%s%%0A", $0}')
             echo "::error title=Windows build::$msg"
             exit 1
