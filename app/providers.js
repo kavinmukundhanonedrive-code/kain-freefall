@@ -120,7 +120,9 @@ function customEnvRoot(env) {
     return "";
   }
 }
+// The environment's key counts only until a key is pasted for that service.
 function activeVariable(id, config, env) {
+  if (config[slots[id]]) return null;
   if (
     id === "custom" &&
     (!config.customBaseUrl || config.customBaseUrl !== customEnvRoot(env))
@@ -219,8 +221,6 @@ function saveConfig(config, prefs, storage, env = process.env) {
     const slot = slots[id];
     if (remove) delete next[slot];
     if (key) {
-      if (activeVariable(id, next, env))
-        throw Error("The environment key is active.");
       if (
         id !== "trustedrouter" &&
         id !== "custom" &&

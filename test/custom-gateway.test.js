@@ -108,7 +108,11 @@ test("a custom environment key only works with its matching API root", () => {
   assert.equal(key(config, env), "only-for-team");
   assert.equal(credentials(config, env).custom.env, "FREEFALL_CUSTOM_API_KEY");
   assert(!JSON.stringify(credentials(config, env)).includes("only-for-team"));
-  assert.throws(() => save(config, { key: "override" }, env), /environment/);
+  const pasted = save(config, { key: "pasted" }, env);
+  assert.equal(key(pasted, env), "pasted");
+  assert.equal(credentials(pasted, env).custom.env, null);
+  // A pasted key stays with its address. Another address doesn't get it.
+  assert.equal(key(save(pasted, { baseUrl: root + "/other" }, env), env), "");
   for (const baseUrl of [root + "/other", "https://another.example.com/v1"]) {
     const other = save(config, { baseUrl }, env);
     assert.equal(key(other, env), "");

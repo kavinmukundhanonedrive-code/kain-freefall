@@ -51,21 +51,39 @@ test("provider settings survive isolation without exposing values to the UI", ()
     ),
     "",
   );
-  assert.throws(
-    () =>
-      saveConfig(
-        config,
-        { provider: "api", model: "new", preferences: "", key: "replacement" },
-        null,
-        settings,
-      ),
-    /environment key is active/,
-  );
   assert(!JSON.stringify(credentials(config, settings)).includes("synthetic-"));
   assert.equal(settings.PATH, undefined);
   assert.equal(settings.CODEX_API_KEY, undefined);
   assert.equal(env.PATH, "path");
   assert(!Object.keys(env).some((name) => /_api_key$/i.test(name)));
+});
+
+test("a key you paste is used instead of the environment's", () => {
+  const env = {
+    OPENAI_API_KEY: "synthetic-env",
+    GEMINI_API_KEY: "synthetic-env-gemini",
+  };
+  const storage = {
+    isEncryptionAvailable: () => true,
+    encryptString: (text) => Buffer.from("locked:" + text),
+    decryptString: (data) => data.toString().slice("locked:".length),
+  };
+  for (const id of ["api", "google"]) {
+    const model = id === "api" ? "sample-model" : "gemini-4-neon";
+    const choice = { provider: id, model, preferences: "" };
+    const next = saveConfig(
+      {},
+      { ...choice, key: "synthetic-pasted" },
+      storage,
+      env,
+    );
+    assert.equal(readKey(id, next, storage, env), "synthetic-pasted");
+    assert.equal(credentials(next, env)[id].env, null);
+    // Removing the pasted key goes back to the environment's.
+    const removed = saveConfig(next, { ...choice, remove: true }, storage, env);
+    assert.match(readKey(id, removed, storage, env), /^synthetic-env/);
+    assert(credentials(removed, env)[id].env);
+  }
 });
 
 test("a program launched after startup does not inherit API keys", () => {

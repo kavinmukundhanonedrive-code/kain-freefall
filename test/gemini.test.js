@@ -996,10 +996,9 @@ test("OpenRouter uses its existing key and Google uses a separate key", () => {
   assert.equal(readKey("openrouter", both, storage, {}), prefs.key);
   assert.equal(readKey("routerlive", both, storage, {}), prefs.key);
   assert.equal(readKey("gemini", both, storage, {}), g.key);
-  assert.equal(
-    readKey("gemini", both, storage, { GEMINI_API_KEY: "direct" }),
-    "direct",
-  );
+  const env = { GEMINI_API_KEY: "direct" };
+  assert.equal(readKey("gemini", both, storage, env), g.key);
+  assert.equal(readKey("gemini", r, storage, env), "direct");
   assert(!JSON.stringify(credentials(both, {})).includes(g.key));
   assert.throws(
     () => saveConfig(r, { ...g, key: prefs.key }, storage, {}),

@@ -1876,7 +1876,6 @@ const simplifiedChinese = {
   "Unknown connection.": "未知的连接方式。",
   "Use a locally installed model.": "请使用本机已安装的模型。",
   "Select a supported Gemini Live model.": "请选择受支持的 Gemini Live 模型。",
-  "The environment key is active.": "正在使用环境变量中的密钥。",
   "Choose Vercel AI Gateway for this key.":
     "要使用此密钥，请选择 Vercel AI Gateway。",
 
@@ -2827,7 +2826,6 @@ const traditionalChinese = {
   "Unknown connection.": "未知的連線方式。",
   "Use a locally installed model.": "請使用本機已安裝的模型。",
   "Select a supported Gemini Live model.": "請選擇支援的 Gemini Live 模型。",
-  "The environment key is active.": "正在使用環境變數中的金鑰。",
   "Choose Vercel AI Gateway for this key.":
     "若要使用此金鑰，請選擇 Vercel AI Gateway。",
 

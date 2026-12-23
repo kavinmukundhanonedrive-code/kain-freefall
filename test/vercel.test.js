@@ -44,7 +44,7 @@ function client(request, overrides = {}) {
   );
 }
 
-test("gateway saves and removes only its own credential, with an environment override", () => {
+test("gateway saves and removes only its own credential, over the environment", () => {
   const prefs = {
     provider: "vercel",
     key: "vck_example",
@@ -61,11 +61,12 @@ test("gateway saves and removes only its own credential, with an environment ove
   assert.equal(config.secret, before.secret);
   assert.equal(readKey("vercel", config, storage, {}), prefs.key);
   const env = { AI_GATEWAY_API_KEY: "ephemeral" };
-  assert.equal(readKey("vercel", config, storage, env), "ephemeral");
+  assert.equal(readKey("vercel", config, storage, env), prefs.key);
   assert.deepEqual(credentials(config, env).vercel, {
     saved: true,
-    env: "AI_GATEWAY_API_KEY",
+    env: null,
   });
+  assert.equal(readKey("vercel", {}, storage, env), "ephemeral");
   assert.throws(
     () => saveConfig({}, { ...prefs, provider: "api" }, storage, {}),
     /Vercel/,
