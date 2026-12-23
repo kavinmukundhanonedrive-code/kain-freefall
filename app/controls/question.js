@@ -70,8 +70,8 @@ function question(
   const pressing = () =>
     tr(
       where
-        ? "FreeFall will press {keys} in {app}."
-        : "FreeFall will press {keys}.",
+        ? "KAIN Freefall will press {keys} in {app}."
+        : "KAIN Freefall will press {keys}.",
       {
         keys: keyNames(step.text, platform),
         app: where,
@@ -80,8 +80,8 @@ function question(
   const clicking = () =>
     tr(
       where
-        ? "FreeFall will click “{name}” in {app}."
-        : "FreeFall will click “{name}”.",
+        ? "KAIN Freefall will click “{name}” in {app}."
+        : "KAIN Freefall will click “{name}”.",
       { name, app: where },
     );
   // What the click, key or text does, in the plainest terms we have.
@@ -90,7 +90,7 @@ function question(
     if (action === "press") return pressing();
     if (name) return clicking();
     return tr(
-      "FreeFall can’t read what this button does. Check the picture first.",
+      "KAIN Freefall can’t read what this button does. Check the picture first.",
     );
   };
   if (browser && (action === "type" || action === "select")) {

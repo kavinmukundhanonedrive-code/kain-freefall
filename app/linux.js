@@ -117,13 +117,13 @@ function launch(name, list = apps) {
 // Hyprland gives every new window the keyboard, fades windows out and lets the
 // mouse pick the one that gets the keys. The bar comes back during a request,
 // so it would take the keys, end up in the next picture and pause the request
-// when the mouse passes over it. These rules cover FreeFall's own windows only.
+// when the mouse passes over it. These rules cover KAIN Freefall's own windows only.
 // They live in the running compositor, never in a file, and a reload drops them.
 const barRules = `
 if not freefall_quiet then
   local function rule(name, effects)
     effects.name = name
-    effects.match = { title = "^FreeFall$", xwayland = true }
+    effects.match = { title = "^KAIN Freefall$", xwayland = true }
     return hl.window_rule(effects)
   end
   rule("freefall-steady", {
@@ -330,7 +330,7 @@ function linux(env = process.env, exec = run) {
       const window = await hyprWindow(signal);
       return window && { pid: window.pid, address: window.address };
     },
-    // Without a window, the one before FreeFall's gets the keyboard. A window
+    // Without a window, the one before KAIN Freefall's gets the keyboard. A window
     // comes from activeWindow, which checks its address.
     async release(signal, window) {
       if (hypr)

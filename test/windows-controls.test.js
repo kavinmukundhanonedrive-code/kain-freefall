@@ -369,8 +369,8 @@ test("Windows bounds unresponsive helpers and doesn't take silence for a no", as
 test("reading Windows buttons starts one ready-made program", () => {
   const at = (root) => helperPath("x64", root + "\\app\\controls");
   assert.equal(
-    at("C:\\Programs\\FreeFall\\resources\\app.asar"),
-    "C:\\Programs\\FreeFall\\resources\\controls\\freefall-controls.exe",
+    at("C:\\Programs\\KAIN Freefall\\resources\\app.asar"),
+    "C:\\Programs\\KAIN Freefall\\resources\\controls\\freefall-controls.exe",
   );
   assert.equal(
     at("C:\\code\\freefall"),

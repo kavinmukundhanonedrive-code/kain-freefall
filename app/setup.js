@@ -17,6 +17,7 @@ let prefs,
   task = 0,
   taskDone = false,
   download,
+  localModels,
   wave;
 const mac = () => prefs.platform === "darwin";
 const here = () =>
@@ -34,6 +35,7 @@ const heights = {
   ai: 0.24,
   chatgpt: 0.24,
   local: 0.24,
+  smart: 0.24,
   key: 0.24,
   server: 0.24,
   access: 0.36,
@@ -54,6 +56,7 @@ const place = {
   voice: "mic",
   chatgpt: "ai",
   local: "ai",
+  smart: "ai",
   key: "ai",
   server: "ai",
 };
@@ -134,7 +137,6 @@ function go(next, problem = "") {
   step = next;
   if (next !== "access" || problem) accessChecked = false;
   scene.climb(heights[next]);
-  $("win").classList.toggle("bright", next === "ready");
   rail();
   sky.send("step", next);
   screens[next]();
@@ -191,10 +193,10 @@ const screens = {
       copy(
         tr("Your computer, by voice"),
         tr(
-          "Say what you want, or type it. FreeFall sees your screen and does the clicking.",
+          "Say what you want, or type it. KAIN Freefall sees your screen and does the clicking.",
         ),
       ),
-      foot(primary(tr("Set up FreeFall"), after)),
+      foot(primary(tr("Set up KAIN Freefall"), after)),
     );
     demo(text, canvas, mark, stop);
   },
@@ -260,12 +262,12 @@ const screens = {
               tr("The microphone is off"),
               tr(
                 mac()
-                  ? "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. FreeFall takes you straight to it."
-                  : "Windows keeps the switch in Settings. FreeFall takes you straight to it.",
+                  ? "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. KAIN Freefall takes you straight to it."
+                  : "Windows keeps the switch in Settings. KAIN Freefall takes you straight to it.",
               ),
             )
           : copy(
-              tr("Let FreeFall hear you"),
+              tr("Let KAIN Freefall hear you"),
               tr(
                 mac()
                   ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac."
@@ -364,6 +366,13 @@ const screens = {
         way(
           "",
           "here",
+          tr("Local first, Gemini for hard tasks"),
+          tr("Runs on {computer} with Ollama.", { computer: here() }),
+          "smart",
+        ),
+        way(
+          "",
+          "here",
           tr("Keep it on {computer}", { computer: here() }),
           tr("Private and free. One 1.9 GB download."),
           "local",
@@ -428,7 +437,7 @@ const screens = {
     show(
       copy(
         tr("Connecting ChatGPT"),
-        tr("FreeFall handles each of these for you."),
+        tr("KAIN Freefall handles each of these for you."),
         true,
       ),
       h(".card.in.d2", null, add, progress, sign, pick),
@@ -469,7 +478,7 @@ const screens = {
       pick.state("ok", modelName(best.id));
       view.querySelector("h1").textContent = tr("ChatGPT is connected");
       $("sub").textContent = tr(
-        "FreeFall picked {model}. You can change it in Settings.",
+        "KAIN Freefall picked {model}. You can change it in Settings.",
         { model: modelName(best.id) },
       );
       next.disabled = false;
@@ -577,7 +586,7 @@ const screens = {
         );
         if (!state.supported) {
           $("sub").textContent = tr(
-            "This needs the FreeFall app for macOS or Windows. Connect Ollama or another server instead.",
+            "This needs the KAIN Freefall app for macOS or Windows. Connect Ollama or another server instead.",
           );
           next.textContent = tr("Choose another way");
           next.onclick = () => go("ai");
@@ -610,6 +619,113 @@ const screens = {
       after();
     };
     download = update;
+    await change("check");
+  },
+  async smart() {
+    const vision = line("", "Qwen3-VL 2B", tr("Ollama model"), "1.9 GB");
+    const speech = line("", "Whisper small", tr("Speech to text"), "190 MB");
+    const bar = h("i");
+    const field = h("input.field", {
+      type: "password",
+      "aria-label": tr("Google API key"),
+      placeholder: prefs.credentials.google.saved
+        ? tr("Key saved. Paste to replace it.")
+        : tr("Paste a Google API key"),
+      autocomplete: "off",
+      spellcheck: "false",
+    });
+    const description = tr(
+      "Requests stay here. With Gemini on, coding and other hard ones go to Google with your screen and recent messages.",
+    );
+    let wanted = prefs.cloudAssist;
+    const gemini = toggles(
+      tr("Send hard tasks to Gemini"),
+      tr("Needs a Google API key"),
+      wanted,
+      (on) => (wanted = on),
+    );
+    const cancel = link(tr("Cancel"), () => change("cancel"));
+    cancel.hidden = true;
+    const next = primary(tr("Download"), null, { disabled: true });
+    show(
+      copy(tr("Set up local AI"), description, true),
+      h(
+        ".card.in.d2",
+        null,
+        vision,
+        speech,
+        h(".prog", null, bar),
+        gemini,
+        field,
+      ),
+      foot(cancel, next),
+    );
+    const mine = token;
+    const fail = (text) => ($("sub").textContent = text);
+    const use = async () => {
+      next.disabled = true;
+      try {
+        const saved = await sky.invoke("connect", {
+          connection: "ollama",
+          model: "qwen3-vl:2b-instruct",
+        });
+        if (mine !== token) return;
+        prefs = saved;
+        prefs = await sky.invoke("cloudAssist", wanted, field.value.trim());
+        if (mine !== token) return;
+        field.value = "";
+        after();
+      } catch (error) {
+        if (mine !== token) return;
+        next.disabled = false;
+        fail(tr(reason(error)));
+      }
+    };
+    const update = (state) => {
+      if (mine !== token) return;
+      const { phase, done, total } = state;
+      const active = phase === "vision" || phase === "speech";
+      const amount = total
+        ? Math.round((100 * done) / total) + "%"
+        : tr("Starting");
+      bar.style.width = total ? (100 * done) / total + "%" : "0%";
+      cancel.hidden = !active;
+      next.disabled = active;
+      if (phase === "vision") vision.state("go", amount);
+      if (phase === "speech") {
+        vision.state("ok", tr("Ready"));
+        speech.state("go", amount);
+      }
+      if (!state.speech) speech.state("", tr("Not available here"));
+      if (phase === "ready") {
+        vision.state("ok", tr("Ready"));
+        if (state.speech) speech.state("ok", tr("Ready"));
+        bar.style.width = "100%";
+        fail(description);
+        next.textContent = tr("Continue");
+        next.onclick = use;
+      } else if (active) next.textContent = tr("Downloading…");
+      else {
+        const problems = {
+          ollama: "Install Ollama from ollama.com, open it, then try again.",
+          space: "There isn’t enough free space. Free some, then try again.",
+          changed: "A file didn’t arrive intact. Try again.",
+          failed:
+            "The download stopped. Check Ollama and your internet connection, then try again.",
+        };
+        fail(problems[phase] ? tr(problems[phase]) : description);
+        next.textContent = tr(problems[phase] ? "Try again" : "Download");
+        next.onclick = () => change("download");
+      }
+    };
+    const change = async (action) => {
+      try {
+        update(await sky.invoke("localModels", action));
+      } catch (error) {
+        if (mine === token) fail(tr(reason(error)));
+      }
+    };
+    localModels = update;
     await change("check");
   },
   key() {
@@ -690,7 +806,7 @@ const screens = {
               )
             : service
               ? tr(
-                  "Encrypted on {computer}. Only ever sent to {service}, never to FreeFall.",
+                  "Encrypted on {computer}. Only ever sent to {service}, never to KAIN Freefall.",
                   { computer: here(), service: service.name },
                 )
               : tr(
@@ -738,7 +854,9 @@ const screens = {
           ".from",
           null,
           known.unknown
-            ? tr("FreeFall doesn’t recognize this key. It works with keys from")
+            ? tr(
+                "KAIN Freefall doesn’t recognize this key. It works with keys from",
+              )
             : tr("Works with keys from these. Choose one to get a key."),
           h(
             ".chips",
@@ -762,7 +880,7 @@ const screens = {
       copy(
         tr("Paste your API key"),
         tr(
-          "FreeFall works out who it’s from and suggests a model. You’ll find more in Settings.",
+          "KAIN Freefall works out who it’s from and suggests a model. You’ll find more in Settings.",
         ),
         true,
       ),
@@ -1033,7 +1151,7 @@ const screens = {
     const heading = all
       ? [
           "You’re in control",
-          "Say or press Stop at any time to end what FreeFall is doing.",
+          "Say or press Stop at any time to end what KAIN Freefall is doing.",
         ]
       : trouble === "later"
         ? [
@@ -1041,12 +1159,12 @@ const screens = {
             "You can turn it on now, or carry on and do it later.",
           ]
         : [
-            "Let FreeFall help on screen",
+            "Let KAIN Freefall help on screen",
             mac()
-              ? "macOS asks you to allow two things. Drag FreeFall into each list and you’re done."
+              ? "macOS asks you to allow two things. Drag KAIN Freefall into each list and you’re done."
               : prefs.gnome
                 ? "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share."
-                : "FreeFall checks one picture of your screen on this computer, then discards it.",
+                : "KAIN Freefall checks one picture of your screen on this computer, then discards it.",
           ];
     show(
       copy(tr(heading[0]), tr(heading[1]), true),
@@ -1058,14 +1176,14 @@ const screens = {
           tr("Click and type"),
           tr("Only when you ask for something"),
           input,
-          tr("Off. FreeFall can explain and point, but can’t click."),
+          tr("Off. KAIN Freefall can explain and point, but can’t click."),
         ),
         row(
           "scr",
           tr("See your screen"),
           tr("To find the right button, and to check its work"),
           screen,
-          tr("Off. FreeFall can’t find things on your screen."),
+          tr("Off. KAIN Freefall can’t find things on your screen."),
         ),
       ),
       all
@@ -1183,7 +1301,7 @@ const screens = {
         keys.length > 0 && on(keys.join(mac() ? " " : " + ")),
       ),
       copy(
-        tr("FreeFall is ready"),
+        tr("KAIN Freefall is ready"),
         keys.length
           ? tr(
               mac()
@@ -1199,7 +1317,7 @@ const screens = {
       ),
       foot(
         prefs.startAtLoginAvailable && toggle,
-        primary(tr("Start using FreeFall"), () =>
+        primary(tr("Start using KAIN Freefall"), () =>
           sky.invoke("setup", "finish"),
         ),
       ),
@@ -1377,14 +1495,14 @@ const tasks = [
   {
     ask: "How do I make text bigger?",
     text: "Ask how, and it shows you where to click.",
-    done: ["There it is", "Click it yourself, or ask FreeFall to do it."],
+    done: ["There it is", "Click it yourself, or ask KAIN Freefall to do it."],
   },
   {
     ask: "Put my screenshots in a folder",
     text: "Before it moves, sends or buys anything, it checks with you.",
     done: [
       "That’s all it takes",
-      "FreeFall always asks before a step like that.",
+      "KAIN Freefall always asks before a step like that.",
     ],
   },
 ];
@@ -1427,6 +1545,7 @@ sky.on((name, data) => {
   else if (name === "pressed") pressed();
   else if (name === "connector") onConnector(data);
   else if (name === "onDevice" && step === "local") download?.(data);
+  else if (name === "localModels" && step === "smart") localModels?.(data);
   else if (name === "coach") coachButton(data);
   else if (name === "ended" && step === "practice") {
     if (["done", "reply"].includes(data) && !taskDone) coach(true);

@@ -1,4 +1,4 @@
-// Two windows of another app, each with a text box. FreeFall works in them while
+// Two windows of another app, each with a text box. KAIN Freefall works in them while
 // spoken-window.js checks it. Orders come in a file, and answers go to stdout.
 const fs = require("node:fs");
 const { app, BrowserWindow } = require("electron");
@@ -44,7 +44,7 @@ app.whenReady().then(async () => {
   const editor = await open("Editor", 20);
   editor.win.focus();
   const work = {
-    // Something that never stops moving, next to where FreeFall works.
+    // Something that never stops moving, next to where KAIN Freefall works.
     move: () =>
       other.run(
         `clearInterval(window.moving); window.moving = setInterval(() => { document.body.style.background = "hsl(" + ((Date.now() / 9) % 360) + ",80%,60%)"; }, 60);`,

@@ -1,6 +1,6 @@
 # How I got a page to scroll in 266 ms
 
-When I say “scroll down”, my computer already knows which window has focus. Sending a picture of it to a model adds a round trip. I let Whisper start transcribing the command during the pause at the end of my sentence. By the time FreeFall decides I’ve stopped speaking, the words are usually ready.
+When I say “scroll down”, my computer already knows which window has focus. Sending a picture of it to a model adds a round trip. I let Whisper start transcribing the command during the pause at the end of my sentence. By the time KAIN Freefall decides I’ve stopped speaking, the words are usually ready.
 
 **266 ms** was the median time from the last voiced audio block to the first changed pixels in my test window. I had ChatGPT connected and GPT-6.1 Terra selected. **Whisper alone took 267 ms.** Neither set of scrolls called a vision model. I wouldn't buy an API key to speed up a scroll.
 
@@ -8,7 +8,7 @@ When I say “scroll down”, my computer already knows which window has focus. 
 
 ## Choose a setup
 
-[FreeFall 0.9.10](../README.md#download) turns speech into text on your Mac or Windows PC, with nothing to install. If you have an older version, choose **Check for updates** in the menu bar or tray.
+[KAIN Freefall 0.9.10](../README.md#download) turns speech into text on your Mac or Windows PC, with nothing to install. If you have an older version, choose **Check for updates** in the menu bar or tray.
 
 <p align="center">
   <img src="screenshots/setup-ai.png" width="60%" alt="Choose your AI: ChatGPT, this computer, an API key or your own server">
@@ -52,25 +52,25 @@ npm run setup:freefall -- whisper
 npm run freefall -- whisper
 ```
 
-Setup builds whisper.cpp and downloads the multilingual `base` weights (148 MB). The default address is `127.0.0.1:8178`. If your server uses another port, set `FREEFALL_WHISPER_PORT` for FreeFall too. [More local setup help](local.md#add-voice-with-whisper)
+Setup builds whisper.cpp and downloads the multilingual `base` weights (148 MB). The default address is `127.0.0.1:8178`. If your server uses another port, set `FREEFALL_WHISPER_PORT` for KAIN Freefall too. [More local setup help](local.md#add-voice-with-whisper)
 
 ## What happens during the pause?
 
-![Two routes through FreeFall. Local speech recognition starts during the pause and either runs a built-in action or asks a model. Gemini Live streams audio and samples the screen while acting.](voice-paths.svg)
+![Two routes through KAIN Freefall. Local speech recognition starts during the pause and either runs a built-in action or asks a model. Gemini Live streams audio and samples the screen while acting.](voice-paths.svg)
 
 The [speech detector](../app/speech.js) works in 20 ms blocks. On the local speech path it needs 13 quiet blocks, 260 ms, to end a command. Six blocks in, it can start Whisper. That gives transcription **140 ms** to run while the detector waits for the rest of the pause.
 
-**What you’ve said so far decides how long it waits.** If the words are a whole command that runs on this computer, such as “scroll down”, “open Chrome” or “new tab”, it goes straight to the desktop controller after those 260 ms. Anything else could be half a sentence, so FreeFall waits for **1.2 seconds** of quiet before it takes the model route. Go on within that time and it stays one request. That includes “click”, typing and keys such as Return, because “click” is often followed by what to click. The bar keeps listening during the pause, with **Stop** in reach, and nothing goes to an AI until it’s over.
+**What you’ve said so far decides how long it waits.** If the words are a whole command that runs on this computer, such as “scroll down”, “open Chrome” or “new tab”, it goes straight to the desktop controller after those 260 ms. Anything else could be half a sentence, so KAIN Freefall waits for **1.2 seconds** of quiet before it takes the model route. Go on within that time and it stays one request. That includes “click”, typing and keys such as Return, because “click” is often followed by what to click. The bar keeps listening during the pause, with **Stop** in reach, and nothing goes to an AI until it’s over.
 
-If you keep talking, FreeFall discards the early transcript. It starts one ahead of the 260 ms at most twice per utterance, only on clips up to three seconds long. Otherwise it starts when they’re over. If your computer needs 0.3 seconds or more for a clip, FreeFall shows no previews, so nothing holds up the final transcript. Above 0.6 seconds it also starts early only once. A short noise doesn’t restart the wait. Stop cancels pending work. Whisper can still mishear a command, so stay at the keyboard.
+If you keep talking, KAIN Freefall discards the early transcript. It starts one ahead of the 260 ms at most twice per utterance, only on clips up to three seconds long. Otherwise it starts when they’re over. If your computer needs 0.3 seconds or more for a clip, KAIN Freefall shows no previews, so nothing holds up the final transcript. Above 0.6 seconds it also starts early only once. A short noise doesn’t restart the wait. Stop cancels pending work. Whisper can still mishear a command, so stay at the keyboard.
 
 **A quiet block is quiet compared with the room.** The detector keeps the last three seconds of sound levels. A block counts as speech if it’s above a fixed level and at least three times as loud as the quietest moments in those three seconds. It never asks for more than clear speech, so a spoken “stop” still gets through in a very loud room. Only a room about as loud as speech itself needs more, 1.7 times its own level. Without that, a steady fan above the fixed level never lets a request end.
 
 **A sound during a request only stops it if there are words in it.** Transcription starts about 0.25 seconds after the sound does. Until there’s an answer, the running request doesn’t start another step.
 
-If the AI gets a voice clip directly, FreeFall has no words to look at. It waits for 1.2 seconds of quiet, or 0.9 seconds with ChatGPT’s **Fast** mode.
+If the AI gets a voice clip directly, KAIN Freefall has no words to look at. It waits for 1.2 seconds of quiet, or 0.9 seconds with ChatGPT’s **Fast** mode.
 
-[OpenAI’s Skydive](https://openai.com/index/meet-skydive/) streams voice and screen video while it acts. In FreeFall, [Gemini Live](../app/gemini.js) comes closest. The microphone stays live, background samples go out about once a second when the screen changes, and tool feedback can include a fresh image. The [ChatGPT route](../app/codex.js) uses a screenshot when the model needs one. A change between samples can cost time. The local scrolling shortcut avoids that wait entirely.
+[OpenAI’s Skydive](https://openai.com/index/meet-skydive/) streams voice and screen video while it acts. In KAIN Freefall, [Gemini Live](../app/gemini.js) comes closest. The microphone stays live, background samples go out about once a second when the screen changes, and tool feedback can include a fresh image. The [ChatGPT route](../app/codex.js) uses a screenshot when the model needs one. A change between samples can cost time. The local scrolling shortcut avoids that wait entirely.
 
 ## How I measured it
 
@@ -94,7 +94,7 @@ Both medians fall in my **200–300 ms** target range for a familiar voice short
 On a Mac, [this test](../scripts/check-voice.js) streams 16 spoken requests in two macOS voices through the voice pipeline and the packaged speech server, at the speed of a microphone. It adds room noise to the audio and plays noises while a request is under way. Nothing is recorded or sent. Pass the folder with the speech server, such as the one in an installed app.
 
 ```sh
-npm run test:voice -- /Applications/FreeFall.app/Contents/Resources/whisper
+npm run test:voice -- /Applications/KAIN Freefall.app/Contents/Resources/whisper
 ```
 
 | Room | 0.9.9, requests that ended | 0.9.10, requests that ended | 0.9.10, every word right | From the end of speech |
@@ -104,13 +104,13 @@ npm run test:voice -- /Applications/FreeFall.app/Contents/Resources/whisper
 | Loud fan | 0 of 32 | 32 of 32 | 15 | 0.69 s |
 | Hum | 0 of 32 | 32 of 32 | 25 | 0.72 s |
 
-While FreeFall worked on a request, 12 of 15 doors, coughs and similar noises stopped it in 0.9.9. In 0.9.10, 1 or 2 of 15 do, when Whisper hears a word in one. All 32 spoken corrections still interrupted. These are synthetic voices and noises on one Mac, measured on 22 December 2026. The Mac was busy with other work during the last run. A wrong word doesn’t always matter, because the AI is told that words can be misheard.
+While KAIN Freefall worked on a request, 12 of 15 doors, coughs and similar noises stopped it in 0.9.9. In 0.9.10, 1 or 2 of 15 do, when Whisper hears a word in one. All 32 spoken corrections still interrupted. These are synthetic voices and noises on one Mac, measured on 22 December 2026. The Mac was busy with other work during the last run. A wrong word doesn’t always matter, because the AI is told that words can be misheard.
 
 ## Run the test
 
-To inspect the published data without a microphone, model, key or network connection, run `npm run results` from the FreeFall checkout.
+To inspect the published data without a microphone, model, key or network connection, run `npm run results` from the KAIN Freefall checkout.
 
-For a fresh run, [start Whisper](#start-whisper), then in a second terminal use the [FreeFall source checkout](../README.md#build-from-source).
+For a fresh run, [start Whisper](#start-whisper), then in a second terminal use the [KAIN Freefall source checkout](../README.md#build-from-source).
 
 ```sh
 npm ci

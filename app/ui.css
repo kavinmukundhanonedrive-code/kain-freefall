@@ -1,4 +1,4 @@
-/* Parts shared by every FreeFall window. See design/COMPONENTS.md. */
+/* Parts shared by every KAIN Freefall window. See design/COMPONENTS.md. */
 :root {
   color-scheme: dark;
   --ui:
@@ -83,11 +83,11 @@ svg.i {
   transform: scale(0.97);
 }
 .btn.pri {
-  background: var(--color-primary);
-  color: var(--color-on-light);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-indigo));
+  color: var(--color-text);
 }
 .btn.pri:hover {
-  background: var(--color-key-face);
+  box-shadow: 0 0 18px var(--color-glow);
 }
 .btn.sec {
   background: var(--color-fill);
@@ -554,4 +554,29 @@ button.ln:disabled {
   .st.go {
     animation: turn 2.4s steps(8) infinite !important;
   }
+}
+
+/* The brand edge: red on the left, violet on the right. */
+.surface::after,
+#win::after {
+  background: linear-gradient(
+    100deg,
+    var(--color-sky),
+    var(--color-line) 40%,
+    var(--color-line) 60%,
+    var(--color-indigo)
+  );
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+  padding: 1px;
+  pointer-events: none;
+  position: absolute;
+}
+.surface:not(#win) {
+  position: relative;
 }

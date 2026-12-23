@@ -55,7 +55,7 @@ test("a shortcut needs a key that ordinary typing doesn't use", () => {
   assert.deepEqual(labels("Control+Space", "win32"), ["Ctrl", "Space"]);
 });
 
-test("typing a capital F never opens FreeFall, but Shift with a function key can", async () => {
+test("typing a capital F never opens KAIN Freefall, but Shift with a function key can", async () => {
   for (const platform of ["win32", "darwin", "linux"]) {
     assert.equal(parse("Shift+F", platform), null);
     assert.ok(parse("Control+Shift+F", platform));
@@ -609,7 +609,7 @@ test("cancelling verification preserves unverified bytes only as a part file", a
   assert.deepEqual(fs.readFileSync(file), body);
 });
 
-test("the model server is private to FreeFall and never goes online", () => {
+test("the model server is private to KAIN Freefall and never goes online", () => {
   const args = new ModelServer("programs", "models").args(9, "/secret");
   const after = (name) => args[args.indexOf(name) + 1];
   assert.equal(after("--host"), "127.0.0.1");

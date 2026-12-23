@@ -1,6 +1,6 @@
 {
   "name": "freefall",
-  "productName": "FreeFall",
+  "productName": "KAIN Freefall",
   "version": "0.9.10",
   "private": true,
   "description": "Control your desktop by voice or text",
@@ -10,7 +10,7 @@
     "start": "node scripts/start.js",
     "cli": "node bin/freefall-cli.js",
     "test": "node --test",
-    "pack": "npm run servers && electron-builder --dir --config.appId=app.freefall.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"FreeFall Dev\"",
+    "pack": "npm run servers && electron-builder --dir --config.appId=app.freefall.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"KAIN Freefall Dev\"",
     "dist": "npm run servers && electron-builder",
     "servers": "node scripts/whisper.js && node scripts/llama.js && node scripts/windows-helper.js",
     "whisper": "node scripts/whisper.js",
@@ -25,7 +25,7 @@
     "design": "node scripts/design.js",
     "design:screens": "node scripts/start.js scripts/design-screens.js",
     "audit:deps": "node scripts/check-dependencies.js && npm audit --include=dev --include=optional --include=peer --audit-level=moderate && npm audit signatures",
-    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='FreeFall-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='KAIN Freefall-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
     "test:chatgpt": "node scripts/start.js scripts/check-chatgpt.js",
     "test:gnome": "node scripts/start.js scripts/check-gnome.js",
     "test:gemini": "node scripts/check-gemini.js",
@@ -84,7 +84,7 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "FreeFall listens while voice control is active."
+        "NSMicrophoneUsageDescription": "KAIN Freefall listens while voice control is active."
       },
       "files": [
         "app/**",
@@ -166,7 +166,7 @@
         "assets/icon.png"
       ]
     },
-    "artifactName": "FreeFall-${version}-${os}-${arch}.${ext}",
+    "artifactName": "KAIN Freefall-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -178,7 +178,7 @@
       "oneClick": true,
       "perMachine": false,
       "packElevateHelper": false,
-      "artifactName": "FreeFall-${version}-win-${arch}-Setup.exe"
+      "artifactName": "KAIN Freefall-${version}-win-${arch}-Setup.exe"
     }
   },
   "devDependencies": {

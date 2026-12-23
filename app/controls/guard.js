@@ -229,7 +229,7 @@ class Guard {
   get signal() {
     return this.controller.signal;
   }
-  // Remember what FreeFall typed and in which window, so “Send” can show the
+  // Remember what KAIN Freefall typed and in which window, so “Send” can show the
   // exact words. A window that can't be identified leaves them out. So does
   // typing twice, because the last words may be only part of the message.
   wrote(text) {
@@ -617,7 +617,7 @@ class Guard {
     if (usesReference(step)) stale();
     if (this.unverified && !observation?.map && mutates(step))
       throw Error("Paused · Waiting for a new screen.");
-    // The person clicked after FreeFall's last input, and nobody has looked at
+    // The person clicked after KAIN Freefall's last input, and nobody has looked at
     // where the keys would go now.
     if (this.strayed && keys(step))
       throw Error("Paused · Waiting for a new screen.");
@@ -959,7 +959,7 @@ class Guard {
     }
     if (before.verify) await before.verify();
   }
-  // A button can light up under the pointer that FreeFall itself put there. The
+  // A button can light up under the pointer that KAIN Freefall itself put there. The
   // spot looked the same right before, so its new look is what a click there
   // compares with. Everywhere else the earlier picture still counts.
   async hover(step, { hover } = {}) {
@@ -986,7 +986,7 @@ class Guard {
   // an unchanged picture doesn't stop what follows, such as typing into the box
   // that was clicked. The same click still can't be sent again.
   // `more` is the step that comes next, if there is one.
-  // `hand` tells how often the person had clicked and pressed a key when FreeFall
+  // `hand` tells how often the person had clicked and pressed a key when KAIN Freefall
   // sent its input, how many of each that input added, whether keys follow,
   // which window was in front, if the system says so right away, and whether the
   // app was there.

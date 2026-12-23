@@ -30,11 +30,7 @@
 }
 #win::after {
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px var(--color-line);
   content: "";
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
 }
 #move {
   -webkit-app-region: drag;

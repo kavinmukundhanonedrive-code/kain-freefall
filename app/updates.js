@@ -52,7 +52,7 @@ function findUpdate(releases, current, platform, arch) {
       ],
     }[platform];
     if (!target) continue;
-    const prefix = "FreeFall-" + version + "-";
+    const prefix = "KAIN Freefall-" + version + "-";
     const file = prefix + target[0];
     const manual =
       platform === "linux"
@@ -87,7 +87,7 @@ function verifyManifest(info, target) {
 }
 
 // Can this copy replace itself? Not from a disk image, an unpacked archive or
-// a folder FreeFall can’t write to. Those get a link to the new version.
+// a folder KAIN Freefall can’t write to. Those get a link to the new version.
 function installsItself({
   platform = process.platform,
   execPath = process.execPath,
@@ -105,7 +105,9 @@ function installsItself({
   if (platform === "darwin")
     return !/^\/Volumes\/|\/AppTranslocation\//.test(execPath);
   if (platform === "win32")
-    return exists(path.join(path.dirname(execPath), "Uninstall FreeFall.exe"));
+    return exists(
+      path.join(path.dirname(execPath), "Uninstall KAIN Freefall.exe"),
+    );
   return !!env.APPIMAGE && writable(path.dirname(env.APPIMAGE));
 }
 
@@ -143,7 +145,7 @@ class Updates {
     this.offer = null;
     this.current = app.getVersion();
   }
-  // Only a saved “on” starts the daily check. Until FreeFall has said that it
+  // Only a saved “on” starts the daily check. Until KAIN Freefall has said that it
   // asks GitHub, nothing is sent.
   schedule(choice) {
     this.close();
@@ -180,7 +182,7 @@ class Updates {
     const response = await this.request(catalog, {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "FreeFall-update-check",
+        "User-Agent": "KAIN Freefall-update-check",
       },
       redirect: "error",
       signal: AbortSignal.timeout(12000),
@@ -234,7 +236,7 @@ class Updates {
       this.offer = null;
       if (!update) {
         await this.confirm(
-          this.tr("FreeFall is up to date"),
+          this.tr("KAIN Freefall is up to date"),
           this.tr(
             "You’re running {version}. No newer compatible download is available.",
             { version: this.current },
@@ -245,7 +247,7 @@ class Updates {
       if (!this.ready) {
         const canInstall = this.canInstall(update);
         const accept = await this.confirm(
-          this.tr("FreeFall {version} is available", {
+          this.tr("KAIN Freefall {version} is available", {
             version: update.version,
           }),
           this.tr(
@@ -265,12 +267,14 @@ class Updates {
         return await this.confirm(
           this.tr("Update downloaded"),
           this.tr(
-            "Stop what FreeFall is doing, then check for updates again to restart.",
+            "Stop what KAIN Freefall is doing, then check for updates again to restart.",
           ),
         );
       if (
         await this.confirm(
-          this.tr("FreeFall {version} is ready", { version: update.version }),
+          this.tr("KAIN Freefall {version} is ready", {
+            version: update.version,
+          }),
           this.tr("It restarts in a few seconds and keeps your settings."),
           "Restart",
         )
@@ -311,7 +315,7 @@ class Updates {
   }
   report(percent) {
     this.percent = percent;
-    const text = this.tr("Getting FreeFall {version}", {
+    const text = this.tr("Getting KAIN Freefall {version}", {
       version: this.getting,
     });
     if (this.quiet) this.progress(text);

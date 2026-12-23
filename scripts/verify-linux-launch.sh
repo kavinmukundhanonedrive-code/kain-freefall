@@ -1,15 +1,15 @@
 #!/bin/bash
 # Run the same four checks on a trusted build and a public download.
 set -euo pipefail
-version=${1:?Expected an FreeFall version}
+version=${1:?Expected an KAIN Freefall version}
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
 [[ -c /dev/fuse && -r /dev/fuse && -w /dev/fuse ]] || {
   echo "Runner lacks usable /dev/fuse. Mounted launch remains untested." >&2
   exit 1
 }
 script=$(cd "$(dirname "$0")" && pwd)/check-linux-launch.js
-prefix="FreeFall-$version-linux-x64"
-work=$(mktemp -d "$RUNNER_TEMP/FreeFall launch.XXXXXXXX")
+prefix="KAIN Freefall-$version-linux-x64"
+work=$(mktemp -d "$RUNNER_TEMP/KAIN Freefall launch.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 cp -- "$prefix.AppImage" "$work/"
 tar -xzf "$prefix.tar.gz" -C "$work"

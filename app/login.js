@@ -3,7 +3,7 @@ const os = require("node:os");
 const path = require("node:path");
 const LOGIN_FLAG = "--login";
 const unavailable = "Start at login is available in the installed app.";
-const marker = "X-FreeFall-Managed=true";
+const marker = "X-KAIN Freefall-Managed=true";
 
 // Quote one Exec argument for a desktop entry. The freedesktop spec reserves
 // backslash, quotes, backticks and dollar signs inside quotes, and every
@@ -22,7 +22,7 @@ function entryValue(value) {
   return value.replaceAll("\\", "\\\\");
 }
 
-// The autostart entry starts FreeFall the same way a launcher would. An
+// The autostart entry starts KAIN Freefall the same way a launcher would. An
 // AppImage runs from its temporary mount, so prefer the file the user keeps.
 function command(execPath, defaultApp, argv, env) {
   const parts = [env.APPIMAGE || execPath];
@@ -84,7 +84,7 @@ class Login {
       ? { path: this.execPath, args: [LOGIN_FLAG] }
       : undefined;
   }
-  // Only a regular file with our marker belongs to FreeFall. Symlinks and other
+  // Only a regular file with our marker belongs to KAIN Freefall. Symlinks and other
   // people's entries stay untouched, so a custom Exec or an unrelated file is
   // never deleted or overwritten.
   entry() {
@@ -139,7 +139,7 @@ class Login {
       const entry = this.entry();
       if (enabled && entry?.foreign)
         throw Error(
-          "An autostart entry FreeFall did not create is in the way. Move or remove " +
+          "An autostart entry KAIN Freefall did not create is in the way. Move or remove " +
             this.file +
             " to use this setting.",
         );
@@ -150,7 +150,7 @@ class Login {
           [
             "[Desktop Entry]",
             "Type=Application",
-            "Name=FreeFall",
+            "Name=KAIN Freefall",
             "Comment=Control your desktop by voice or text",
             "Exec=" +
               entryValue(
@@ -174,8 +174,8 @@ class Login {
     if (this.enabled() !== enabled)
       throw Error(
         enabled
-          ? "FreeFall could not enable start at login."
-          : "FreeFall could not disable start at login.",
+          ? "KAIN Freefall could not enable start at login."
+          : "KAIN Freefall could not disable start at login.",
       );
   }
 }

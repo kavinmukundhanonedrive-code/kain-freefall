@@ -116,7 +116,7 @@ function router(key, model, preferences, tool = baseTool) {
     url:
       "wss://openrouter.ai/api/alpha/realtime?model=" +
       encodeURIComponent(model),
-    headers: { Authorization: "Bearer " + key, "X-Title": "FreeFall" },
+    headers: { Authorization: "Bearer " + key, "X-Title": "KAIN Freefall" },
     rate: 24000,
     setup: () => ({
       type: "session.update",

@@ -1,6 +1,6 @@
 # Command line
 
-`freefall-cli` runs FreeFall requests from a terminal or a script, without the bar, overlay or Electron. It uses the same model clients, tool contract and batch validation as the app. It controls the desktop it runs on, so run it in a graphical session.
+`freefall-cli` runs KAIN Freefall requests from a terminal or a script, without the bar, overlay or Electron. It uses the same model clients, tool contract and batch validation as the app. It controls the desktop it runs on, so run it in a graphical session.
 
 ```sh
 npm run cli -- "open the downloads folder"
@@ -61,7 +61,7 @@ On Windows, the CLI reports “Windows security software blocked screen capture.
 
 ## Approve clicks and typing
 
-The app asks before a model-proposed click, typing, or a key that can change something, as described in [How FreeFall checks a target](commands.md#how-freefall-checks-a-target). The CLI applies the same rule to each batch before any step runs. Built-in commands such as `scroll down` and marks such as labels don't ask.
+The app asks before a model-proposed click, typing, or a key that can change something, as described in [How KAIN Freefall checks a target](commands.md#how-freefall-checks-a-target). The CLI applies the same rule to each batch before any step runs. Built-in commands such as `scroll down` and marks such as labels don't ask.
 
 The CLI asks on its controlling terminal, `/dev/tty`, and never reads the answer from stdin. It lists every step in the batch, including any text to type, and shows a four-digit code. Quoted text shows hidden characters as escapes. For example, a line separator appears as `\u2028` and a literal backslash before those letters appears as `\\u2028`. This changes only the preview.
 
@@ -76,7 +76,7 @@ Before it asks, the CLI records what the batch applies to:
 - a small screenshot around each click or scroll target,
 - the focused window, when the batch types or presses keys.
 
-Answering in the terminal moves focus there, and the terminal may cover the target. After you allow a batch, switch back to the window you were working in. The CLI waits up to 15 seconds for the focused window and the target screenshots to match what it recorded, then runs the batch. If they don't match by then, or the display changes, nothing is sent. The CLI checks the display and focused window before each key. In a reviewed batch, it compares the screenshot again after moving to each click or scroll target. If you take over during a check, FreeFall pauses before moving the pointer again. A positioned scroll requires the pointer to be exactly on target.
+Answering in the terminal moves focus there, and the terminal may cover the target. After you allow a batch, switch back to the window you were working in. The CLI waits up to 15 seconds for the focused window and the target screenshots to match what it recorded, then runs the batch. If they don't match by then, or the display changes, nothing is sent. The CLI checks the display and focused window before each key. In a reviewed batch, it compares the screenshot again after moving to each click or scroll target. If you take over during a check, KAIN Freefall pauses before moving the pointer again. A positioned scroll requires the pointer to be exactly on target.
 
 A click or an opened app can move focus or change the screen. If a later key, click or scroll no longer matches what was recorded, the batch stops before that step, and the CLI records the new target and asks about the remaining steps. Answering that prompt works the same way. Before any click or open, a mismatch stops the batch with nothing more sent.
 
@@ -107,7 +107,7 @@ Each request ends with exactly one `done` or `error` event (`{"type":"error","me
 
 ## Stop a request
 
-Ctrl+C cancels the current request. FreeFall stops sending input after the step in progress and the model turn is interrupted. In stdin mode, the next line runs once the cancelled step has finished. Press Ctrl+C again within two seconds, or while no request is running, to exit.
+Ctrl+C cancels the current request. KAIN Freefall stops sending input after the step in progress and the model turn is interrupted. In stdin mode, the next line runs once the cancelled step has finished. Press Ctrl+C again within two seconds, or while no request is running, to exit.
 
 Moving the pointer or typing while the model is working also pauses the request.
 
@@ -123,6 +123,6 @@ Moving the pointer or typing while the model is working also pauses the request.
 - Voice input.
 - `copy_region` and `record`. A batch that contains them is rejected before any input.
 - Workflows and numbered controls. Requests such as `run workflow …`, `show numbers` or `click 2`, including malformed ones, are answered with an error and never sent to the provider.
-- Commands for [FreeFall’s browser](browser.md). Type them in the bar. The CLI rejects even incomplete browser commands locally. The plain `open browser` shortcut still opens your default browser.
+- Commands for [KAIN Freefall’s browser](browser.md). Type them in the bar. The CLI rejects even incomplete browser commands locally. The plain `open browser` shortcut still opens your default browser.
 - Labels, boxes and lines aren’t drawn. They’re reported as `mark` events instead.
 - Gemini Live, OpenAI Realtime, MonstarX Studio and MiniCPM.

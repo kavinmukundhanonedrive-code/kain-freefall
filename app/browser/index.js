@@ -138,7 +138,7 @@ async function locateControl(debuggerClient, step, origin, wait) {
   const { executionContextId } = await wait(
     debuggerClient.sendCommand("Page.createIsolatedWorld", {
       frameId: frameTree.frame.id,
-      worldName: "FreeFall controls",
+      worldName: "KAIN Freefall controls",
     }),
   );
   const { result } = await wait(

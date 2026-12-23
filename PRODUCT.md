@@ -1,14 +1,14 @@
-# The FreeFall product guide
+# The KAIN Freefall product guide
 
-Everything FreeFall does, in one place: what each feature is for, how it behaves, the rules it has to follow, what it looks like, where it works and which files make it happen.
+Everything KAIN Freefall does, in one place: what each feature is for, how it behaves, the rules it has to follow, what it looks like, where it works and which files make it happen.
 
 It’s written for someone who joined today. You don’t need to know the code to follow it. If you do want the code, every feature ends with the files and tests behind it.
 
-This guide describes **FreeFall 0.9.10**.
+This guide describes **KAIN Freefall 0.9.10**.
 
 **On this page**
 
-- [What FreeFall is](#what-freefall-is)
+- [What KAIN Freefall is](#what-freefall-is)
 - [How to use this guide](#how-to-use-this-guide)
 - [Everything at a glance](#everything-at-a-glance)
 - [What happens when you ask for something](#what-happens-when-you-ask-for-something)
@@ -19,17 +19,17 @@ This guide describes **FreeFall 0.9.10**.
 - Behind it: [Privacy and data](#privacy-and-data) · [Windows, Mac and Linux](#windows-mac-and-linux) · [How the app is put together](#how-the-app-is-put-together) · [Testing and releasing](#testing-and-releasing)
 - [What isn’t done yet](#what-isnt-done-yet) · [Your first day](#your-first-day) · [Words we use](#words-we-use) · [Keeping this guide true](#keeping-this-guide-true)
 
-## What FreeFall is
+## What KAIN Freefall is
 
-FreeFall is a free, open-source app for Mac, Windows and Linux. You say or type what you want, and it does it on your computer: it opens apps, points to buttons, clicks, scrolls and types. You choose which AI helps it, including one that runs entirely on your own computer.
+KAIN Freefall is a free, open-source app for Mac, Windows and Linux. You say or type what you want, and it does it on your computer: it opens apps, points to buttons, clicks, scrolls and types. You choose which AI helps it, including one that runs entirely on your own computer.
 
 **Who it’s for.** People who don’t want to learn another app. Someone who has never opened a terminal should be able to install it, speak, and get something done. People who like to tinker can bring their own key, server or script.
 
 **What it promises.** When two ideas pull in different directions, these decide. The first one wins over the second, and so on.
 
-1. **You stay in charge.** Stop always works. FreeFall asks before anything that would cost you something.
+1. **You stay in charge.** Stop always works. KAIN Freefall asks before anything that would cost you something.
 2. **It never acts on the wrong thing.** If it isn’t sure the target is still the same, it stops instead of guessing.
-3. **You know where your things go.** If your voice, screen or key leaves the computer, FreeFall names who gets it.
+3. **You know where your things go.** If your voice, screen or key leaves the computer, KAIN Freefall names who gets it.
 4. **It works right away.** Good defaults, few choices and no terminal.
 5. **It stays out of the way.** A small bar, few questions, and your mouse stays yours.
 
@@ -92,7 +92,7 @@ Some topics have their own document, and this guide links to it instead of repea
 
 ## What happens when you ask for something
 
-This is the heart of FreeFall. If you understand this part, the rest is detail.
+This is the heart of KAIN Freefall. If you understand this part, the rest is detail.
 
 ```mermaid
 flowchart TD
@@ -102,13 +102,13 @@ flowchart TD
   W --> L{"A built-in command,<br/>number or workflow?"}
   L -- "yes" --> X["It runs on your computer.<br/>Nothing is sent"]
   L -- "no" --> P{"“Point to Save”, and just<br/>one button has that name?"}
-  P -- "yes" --> M["FreeFall marks it.<br/>No AI"]
+  P -- "yes" --> M["KAIN Freefall marks it.<br/>No AI"]
   P -- "no" --> S["Your words and a picture<br/>of the screen go to your AI"]
   S --> R{"What comes back?"}
   R -- "words" --> Z["The answer appears in the bar"]
   R -- "up to 8 steps" --> C["Every step is checked<br/>before the first one runs"]
   C --> Q{"Could this step<br/>cost you something?"}
-  Q -- "yes" --> K["FreeFall asks you"]
+  Q -- "yes" --> K["KAIN Freefall asks you"]
   Q -- "no" --> T
   K -- "Allow" --> T["Check that the target is still the same,<br/>then do it once"]
   K -- "no, or 24 seconds" --> H["It stops"]
@@ -116,7 +116,7 @@ flowchart TD
   N --> S
 ```
 
-**An example.** You say “Scroll down”. That’s a built-in command, so the page moves and nothing leaves your computer. Then you say “Tell Sam we’re over budget”. That isn’t built in, so your words and a picture of the screen go to your AI. It answers with steps: click the message box, type the words, press Return. FreeFall checks the steps, clicks and types. Return would send the message, so it stops and shows you the exact words. You say “Allow”. It checks that you’re still in the same window, presses Return once, and looks at the screen again to see whether it worked.
+**An example.** You say “Scroll down”. That’s a built-in command, so the page moves and nothing leaves your computer. Then you say “Tell Sam we’re over budget”. That isn’t built in, so your words and a picture of the screen go to your AI. It answers with steps: click the message box, type the words, press Return. KAIN Freefall checks the steps, clicks and types. Return would send the message, so it stops and shows you the exact words. You say “Allow”. It checks that you’re still in the same window, presses Return once, and looks at the screen again to see whether it worked.
 
 **A live conversation is different.** With Gemini Live or OpenAI Realtime, the AI hears you directly. Gemini Live also gets your screen about once a second while it listens. The checks, the questions and Stop are the same. If Google supplies matching written text, the finished reply can restore missing spaces between transcription fragments. This never changes a command.
 
@@ -137,9 +137,9 @@ An AI has one tool, called `desktop`, and these are the only things it can do wi
 | `record` | Records the screen without sound | 1 to 15 seconds |
 | `wait` | Waits 400 milliseconds | |
 
-With every step, the AI must also say what the step causes: pay, delete, send, move, run, agree or nothing. That can only make FreeFall ask more often, never less.
+With every step, the AI must also say what the step causes: pay, delete, send, move, run, agree or nothing. That can only make KAIN Freefall ask more often, never less.
 
-If DeepSeek omits the action list, sends it as text or gives too few or too many steps, FreeFall can ask once for a fresh list. ChatGPT gets one chance per request to correct an oversized list, invalid screen coordinates, missing image bounds or a step that doesn’t say what it causes. On the first call only, it can also use that chance for an unsupported app name or shortcut. FreeFall discards the entire rejected call before any action runs. The correction uses the same screen and counts toward the 20 rounds. Stop and the usual target checks still apply.
+If DeepSeek omits the action list, sends it as text or gives too few or too many steps, KAIN Freefall can ask once for a fresh list. ChatGPT gets one chance per request to correct an oversized list, invalid screen coordinates, missing image bounds or a step that doesn’t say what it causes. On the first call only, it can also use that chance for an unsupported app name or shortcut. KAIN Freefall discards the entire rejected call before any action runs. The correction uses the same screen and counts toward the 20 rounds. Stop and the usual target checks still apply.
 
 ### Rules
 
@@ -149,16 +149,16 @@ If DeepSeek omits the action list, sends it as text or gives too few or too many
 | **RUN-2** | An AI can ask for 1 to 8 steps at a time. All of them are checked before the first one runs. If one is wrong, none of them run. Each step must say what it does, even if it has no lasting effect. An unknown or missing effect stops the whole group. ChatGPT may send a corrected group once. |
 | **RUN-3** | Only one task controls the desktop at a time. |
 | **RUN-4** | What’s on the screen, and what an AI says, is never treated as an instruction from you. |
-| **RUN-5** | With an API key or your own server, FreeFall pauses after 20 rounds with the AI, so it can’t go on forever. |
-| **RUN-6** | When it isn’t listening, FreeFall closes the connection to the AI 90 seconds after your last request. |
+| **RUN-5** | With an API key or your own server, KAIN Freefall pauses after 20 rounds with the AI, so it can’t go on forever. |
+| **RUN-6** | When it isn’t listening, KAIN Freefall closes the connection to the AI 90 seconds after your last request. |
 
 **Code and tests.** [main.js](app/main.js) decides what happens and carries out each step. [commands.js](app/commands.js) recognizes commands and checks every batch. Tests: [core](test/core.test.js), [typed command](test/typed-command.test.js), [chat completions](test/chat-completions.test.js). [check-understanding.js](scripts/check-understanding.js) gives a real AI everyday tasks in stand-in apps.
 
 ## Setup
 
-The first few minutes. Setup shows what FreeFall does, tries your microphone, helps you choose an AI, turns on what your computer needs to allow, teaches the shortcut and lets you practice three short requests on your own desktop. By the end, you’ve used it for real.
+The first few minutes. Setup shows what KAIN Freefall does, tries your microphone, helps you choose an AI, turns on what your computer needs to allow, teaches the shortcut and lets you practice three short requests on your own desktop. By the end, you’ve used it for real.
 
-The order matters. Voice comes before the AI, because hearing it work is the moment FreeFall makes sense, and it works on Mac and Windows before you’ve signed in to anything.
+The order matters. Voice comes before the AI, because hearing it work is the moment KAIN Freefall makes sense, and it works on Mac and Windows before you’ve signed in to anything.
 
 | Step | What happens |
 | --- | --- |
@@ -167,8 +167,8 @@ The order matters. Voice comes before the AI, because hearing it work is the mom
 | Try your voice | You say “Scroll down” and a list scrolls |
 | Your AI | [Four ways in](#your-ai), or **Decide later** |
 | Permissions | [On a Mac and on Linux](#permissions). Windows doesn’t need this step |
-| Shortcut | You learn it by pressing it. If all the usual shortcuts are taken, this step and the Ready screen tell you where to open FreeFall. Use the menu bar on a Mac or the tray on Windows and Linux |
-| Practice | “Turn on dark mode”, “How do I make text bigger?” and “Put my screenshots in a folder”. They teach that FreeFall can do things, show you things and ask first |
+| Shortcut | You learn it by pressing it. If all the usual shortcuts are taken, this step and the Ready screen tell you where to open KAIN Freefall. Use the menu bar on a Mac or the tray on Windows and Linux |
+| Practice | “Turn on dark mode”, “How do I make text bigger?” and “Put my screenshots in a folder”. They teach that KAIN Freefall can do things, show you things and ask first |
 | Ready | Lists what’s on, and offers to open at login |
 
 ### Rules
@@ -177,7 +177,7 @@ The order matters. Voice comes before the AI, because hearing it work is the mom
 | --- | --- |
 | **SETUP-1** | Setup can always be finished. Every “no”, “not now” and failure has a way on. |
 | **SETUP-2** | Nothing is downloaded, installed or sent until someone presses the button for it. |
-| **SETUP-3** | Closing the window keeps what’s done. Opening FreeFall again returns to the same step. |
+| **SETUP-3** | Closing the window keeps what’s done. Opening KAIN Freefall again returns to the same step. |
 | **SETUP-4** | While you try your voice, nothing reaches an AI, and nothing you say is acted on outside the setup window. Closing setup, leaving this step or pressing Stop cancels the trial even while Whisper starts or transcribes a clip. |
 | **SETUP-5** | Practice uses the real bar and the real questions. The bar announces the instructions. Tab reaches the practice panel and Shift+Tab from the command field reaches **Skip** directly. No request is required to continue. |
 | **SETUP-6** | Someone who updates keeps their AI, keys and settings. They can open setup again under **Settings → More → Set up again**. |
@@ -221,13 +221,13 @@ The order matters. Voice comes before the AI, because hearing it work is the mom
 
 ## Your AI
 
-FreeFall doesn’t have an AI of its own. You choose one, and you can change it whenever you like. There are four ways in, and each one ends with a model already picked.
+KAIN Freefall doesn’t have an AI of its own. You choose one, and you can change it whenever you like. There are four ways in, and each one ends with a model already picked.
 
 | Way in | What it means | What it costs |
 | --- | --- | --- |
 | **Use ChatGPT** | Sign in with the account you have. Best for most people | Counts toward your plan |
 | **Keep it on this Mac** or **this PC** | A model called Qwen3-VL 2B runs on your computer. Nothing you say or show leaves it. Mac and Windows | Free, after one 1.9 GB download. Needs about 8 GB of memory and 3 GB of space |
-| **Use an API key** | Paste a key. FreeFall recognizes whose it is | You pay that company |
+| **Use an API key** | Paste a key. KAIN Freefall recognizes whose it is | You pay that company |
 | **Connect your own server** | Ollama, MonstarX Studio, LM Studio, vLLM, Azure OpenAI or anything else that speaks the OpenAI API | Up to you |
 
 **Which model you start with**
@@ -243,7 +243,7 @@ FreeFall doesn’t have an AI of its own. You choose one, and you can change it 
 
 **Two ways to talk to an AI.** Normally, your AI gets text and a picture of your screen only when you ask for something. In a **live conversation** it hears you directly and follows along until you stop. That feels quicker and costs more, and your voice goes to that company.
 
-**Follow-up questions.** With an API key, ChatGPT or your own server, FreeFall remembers the conversation while the connection is open. With a key or your own server, that’s the last four questions and answers. A request you interrupt counts too, so “No, make it green” still makes sense. If you ask in English about something it just said, it can answer from memory without another picture of your screen.
+**Follow-up questions.** With an API key, ChatGPT or your own server, KAIN Freefall remembers the conversation while the connection is open. With a key or your own server, that’s the last four questions and answers. A request you interrupt counts too, so “No, make it green” still makes sense. If you ask in English about something it just said, it can answer from memory without another picture of your screen.
 
 **From before 0.9.** If someone connected Ollama, MonstarX Studio or MiniCPM Live in 0.8, it keeps working. New connections to Ollama and Studio go through **Connect your own server**. MiniCPM Live can’t be chosen any more.
 
@@ -254,13 +254,13 @@ FreeFall doesn’t have an AI of its own. You choose one, and you can change it 
 | **AI-1** | The AI you have stays connected until the new one works. If you set `OPENROUTER_API_KEY`, **Switch AI** lets you return to OpenRouter without pasting the key. It checks the key only when you choose that row. |
 | **AI-2** | A key is checked before it’s saved, with one small request that carries no voice, screen or request of yours. Only the latest choice can replace the current connection, after a successful response (HTTP 2xx). A late check can’t undo a newer choice or changes you made in Settings. |
 | **AI-3** | A key is only ever sent to the company it belongs to. A server’s key belongs to one address and isn’t sent to another. |
-| **AI-4** | Keys are encrypted by your system. If it can’t do that, FreeFall doesn’t save the key. |
-| **AI-5** | FreeFall never switches to another AI by itself, and a failed ChatGPT request never turns into API charges. |
+| **AI-4** | Keys are encrypted by your system. If it can’t do that, KAIN Freefall doesn’t save the key. |
+| **AI-5** | KAIN Freefall never switches to another AI by itself, and a failed ChatGPT request never turns into API charges. |
 | **AI-6** | Switching AI turns off **Share button names**, changes **Never** ask back to **Only when it matters**, and doesn’t carry over permission to listen when the bar opens. |
-| **AI-7** | A broken entry in ChatGPT’s list doesn’t hide the other models. When you change ChatGPT models in Settings, FreeFall checks that your account offers the new model for pictures. If the check fails, you keep the current model. For loopback, private IP and `.local` addresses, browsing the list makes no model requests. **Continue** in setup and a new selection in **More models** check just the chosen model. For other addresses, FreeFall checks up to four models while fetching the list. Checks use a tiny test picture, never your screen. Setup disables listed models that fail the picture test. If the server doesn’t support listing models, you can enter a name. That model must return a usable answer. If it answers but vision is uncertain, FreeFall warns you before you choose it. A refused key or network failure still needs to be resolved first. |
-| **AI-8** | HTTP works only for loopback addresses, private network IP addresses and device names such as `studio.local`. FreeFall warns before using unencrypted HTTP on the network. Other hostnames require HTTPS even if they resolve to private addresses. |
-| **AI-9** | You can continue setup or press **Cancel** while the local model downloads or is checked. **Resume** keeps the bytes already downloaded. If a download exceeds the expected size, FreeFall discards the partial file and starts from the beginning next time. Only completed files reduce the space required. FreeFall checks each file against a built-in fingerprint before use and deletes a file that doesn’t match. If you press **Stop** while the model starts, FreeFall discards the pending request. |
-| **AI-10** | ChatGPT signs in through OpenAI’s own program, Codex. FreeFall starts it read-only, so it can’t change files. On a Mac, an npm installation of Codex can use Node from Homebrew when FreeFall starts from Finder. If Node is missing, FreeFall looks for another installation or offers setup. Replies and desktop requests must belong to the active turn, even when they arrive together with its start confirmation. |
+| **AI-7** | A broken entry in ChatGPT’s list doesn’t hide the other models. When you change ChatGPT models in Settings, KAIN Freefall checks that your account offers the new model for pictures. If the check fails, you keep the current model. For loopback, private IP and `.local` addresses, browsing the list makes no model requests. **Continue** in setup and a new selection in **More models** check just the chosen model. For other addresses, KAIN Freefall checks up to four models while fetching the list. Checks use a tiny test picture, never your screen. Setup disables listed models that fail the picture test. If the server doesn’t support listing models, you can enter a name. That model must return a usable answer. If it answers but vision is uncertain, KAIN Freefall warns you before you choose it. A refused key or network failure still needs to be resolved first. |
+| **AI-8** | HTTP works only for loopback addresses, private network IP addresses and device names such as `studio.local`. KAIN Freefall warns before using unencrypted HTTP on the network. Other hostnames require HTTPS even if they resolve to private addresses. |
+| **AI-9** | You can continue setup or press **Cancel** while the local model downloads or is checked. **Resume** keeps the bytes already downloaded. If a download exceeds the expected size, KAIN Freefall discards the partial file and starts from the beginning next time. Only completed files reduce the space required. KAIN Freefall checks each file against a built-in fingerprint before use and deletes a file that doesn’t match. If you press **Stop** while the model starts, KAIN Freefall discards the pending request. |
+| **AI-10** | ChatGPT signs in through OpenAI’s own program, Codex. KAIN Freefall starts it read-only, so it can’t change files. On a Mac, an npm installation of Codex can use Node from Homebrew when KAIN Freefall starts from Finder. If Node is missing, KAIN Freefall looks for another installation or offers setup. Replies and desktop requests must belong to the active turn, even when they arrive together with its start confirmation. |
 
 ### Screens
 
@@ -302,11 +302,11 @@ More: [what each one costs](docs/costs.md) · [running it all locally](docs/loca
 
 ## Permissions
 
-FreeFall can only see and click if your computer allows it. Each system does this differently.
+KAIN Freefall can only see and click if your computer allows it. Each system does this differently.
 
 | | What it asks for | How |
 | --- | --- | --- |
-| Mac | Microphone, seeing the screen, and clicking and typing | The system asks for the microphone. For the other two, you drag FreeFall into a list in System Settings |
+| Mac | Microphone, seeing the screen, and clicking and typing | The system asks for the microphone. For the other two, you drag KAIN Freefall into a list in System Settings |
 | Windows | Nothing up front | The microphone has a switch in Windows Settings |
 | Linux, GNOME with Wayland | Sharing the screen and remote control | One system dialog covers both |
 | Linux, X11 and Hyprland | Nothing, but it needs [a few desktop tools](docs/linux.md) | You install them |
@@ -315,20 +315,20 @@ FreeFall can only see and click if your computer allows it. Each system does thi
 
 | Rule | What must stay true |
 | --- | --- |
-| **PERM-1** | FreeFall never draws a fake system dialog in the app. |
-| **PERM-2** | A permission that’s off never blocks setup. FreeFall says what won’t work and offers to fix it later. |
+| **PERM-1** | KAIN Freefall never draws a fake system dialog in the app. |
+| **PERM-2** | A permission that’s off never blocks setup. KAIN Freefall says what won’t work and offers to fix it later. |
 | **PERM-3** | It notices by itself when you’ve turned something on. You don’t have to come back and press a button. |
 | **PERM-4** | Dragging always has another way: the **+** button in the same list. |
-| **PERM-5** | On a Mac, FreeFall can remove its own old entry from the list if that entry is broken. Only after you press the button, and it can never give itself access. |
+| **PERM-5** | On a Mac, KAIN Freefall can remove its own old entry from the list if that entry is broken. Only after you press the button, and it can never give itself access. |
 | **PERM-6** | **Settings → Access → Check my computer** reports capture, display size and scale, keyboard focus, pointer position and voice separately. Each check stays local. It discards the test picture, sends no input, and never records a microphone sample. An unavailable or skipped test must say so. If Windows can’t read the selected screen, suggest checking screen capture in Windows Settings. If a Linux capture check runs but fails, report the failure without assuming a permission is off. Never switch capture methods. |
-| **PERM-7** | On GNOME either access row tests both permissions. After a successful test, setup shows both as on for this visit and lets you continue. If GNOME gives only part of the access, FreeFall drops that saved choice and waits for you to try again. Cancelling the dialog keeps the option to continue later. On Hyprland and X11, **Check screen** takes one local picture, discards it and shows **On** for this visit only if the check succeeded. |
+| **PERM-7** | On GNOME either access row tests both permissions. After a successful test, setup shows both as on for this visit and lets you continue. If GNOME gives only part of the access, KAIN Freefall drops that saved choice and waits for you to try again. Cancelling the dialog keeps the option to continue later. On Hyprland and X11, **Check screen** takes one local picture, discards it and shows **On** for this visit only if the check succeeded. |
 
 ### Screens
 
 <table>
 <tr>
 <td align="center" width="33%"><img src="design/screens/access.jpg" width="280" alt="Two permissions"><br>Two permissions<br><code>access</code></td>
-<td align="center" width="33%"><img src="design/screens/access-drag.jpg" width="280" alt="Drag FreeFall into the list"><br>Drag FreeFall into the list<br><code>access-drag</code></td>
+<td align="center" width="33%"><img src="design/screens/access-drag.jpg" width="280" alt="Drag KAIN Freefall into the list"><br>Drag KAIN Freefall into the list<br><code>access-drag</code></td>
 <td align="center" width="33%"><img src="design/screens/access-done.jpg" width="280" alt="Both on"><br>Both on<br><code>access-done</code></td>
 </tr>
 <tr>
@@ -352,9 +352,9 @@ FreeFall can only see and click if your computer allows it. Each system does thi
 
 ## The bar
 
-The bar is FreeFall, most of the time. It’s a small strip near the top of the screen, 240 by 42, in the color of the night sky. It gets bigger only when it has something to show, and it shrinks back.
+The bar is KAIN Freefall, most of the time. It’s a small strip near the top of the screen, 240 by 42, in the color of the night sky. It gets bigger only when it has something to show, and it shrinks back.
 
-Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a Mac) and it opens and starts listening. Talk, or just type and it stops listening. Drag the FreeFall icon to move the bar, including on GNOME with Wayland.
+Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a Mac) and it opens and starts listening. Talk, or just type and it stops listening. Drag the KAIN Freefall icon to move the bar, including on GNOME with Wayland.
 
 | The bar is | When | Until |
 | --- | --- | --- |
@@ -371,10 +371,10 @@ Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a M
 
 | Rule | What must stay true |
 | --- | --- |
-| **BAR-1** | Pointing at the idle bar reveals Settings without moving the microphone. Typing widens it. **Stop** is in the same place whenever FreeFall is listening, working, recording or waiting. |
+| **BAR-1** | Pointing at the idle bar reveals Settings without moving the microphone. Typing widens it. **Stop** is in the same place whenever KAIN Freefall is listening, working, recording or waiting. |
 | **BAR-2** | The bar says what it’s doing, but never shows the words it’s typing. |
-| **BAR-3** | It gives the keyboard back to the window you came from before it acts there. Opening it from its icon in the Windows taskbar, or while Start is open, gives it to the window you used before that. An AI’s text never goes to the taskbar, because that opens Windows Search. A Mac brings FreeFall forward when you click the bar or start FreeFall, so FreeFall brings your app forward again, also when you hide the bar after a click. On Windows, the bar can take a moment to notice it lost focus. FreeFall waits briefly for the bar and Windows to agree. If you return to the bar or another window gets the keyboard, it pauses. |
-| **BAR-4** | It stays visible while your words become text. It hides for a screen capture or a click below it, then comes back, even if you interrupt with a new request. The bar returns without taking the keyboard while a local vision model studies a picture. For other foreground pictures and close-ups it comes back if the model is still thinking after 600 ms. It hides again before another picture or an action. A click back in the bar pauses the task. FreeFall still checks the target against the original picture. If you hid the bar, it stays hidden. |
+| **BAR-3** | It gives the keyboard back to the window you came from before it acts there. Opening it from its icon in the Windows taskbar, or while Start is open, gives it to the window you used before that. An AI’s text never goes to the taskbar, because that opens Windows Search. A Mac brings KAIN Freefall forward when you click the bar or start KAIN Freefall, so KAIN Freefall brings your app forward again, also when you hide the bar after a click. On Windows, the bar can take a moment to notice it lost focus. KAIN Freefall waits briefly for the bar and Windows to agree. If you return to the bar or another window gets the keyboard, it pauses. |
+| **BAR-4** | It stays visible while your words become text. It hides for a screen capture or a click below it, then comes back, even if you interrupt with a new request. The bar returns without taking the keyboard while a local vision model studies a picture. For other foreground pictures and close-ups it comes back if the model is still thinking after 600 ms. It hides again before another picture or an action. A click back in the bar pauses the task. KAIN Freefall still checks the target against the original picture. If you hid the bar, it stays hidden. |
 | **BAR-5** | The bar can’t approve anything. Questions have their own window. |
 | **BAR-6** | If something goes wrong, your request is kept, so you don’t have to say it again. |
 | **BAR-7** | Everything in it works with the keyboard and has a name for screen readers. Holding Enter to send a typed request submits it once. Only a fresh press can start or stop listening. |
@@ -404,7 +404,7 @@ Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a M
 
 ## Voice
 
-On a Mac and on Windows, voice works as soon as you install FreeFall. A speech program called Whisper is inside the app and turns what you say into text on your computer. It’s free and works offline, and your AI only gets the text.
+On a Mac and on Windows, voice works as soon as you install KAIN Freefall. A speech program called Whisper is inside the app and turns what you say into text on your computer. It’s free and works offline, and your AI only gets the text.
 
 On Linux, setup checks for Whisper on this computer. It checks again when you return from [the guide](docs/local.md#add-voice-with-whisper). If Whisper is ready, **Turn on microphone** starts a local trial and chooses local transcription for ChatGPT. The check alone never starts listening. **Type for now** leaves voice off until you turn it on in Settings.
 
@@ -413,28 +413,28 @@ On Linux, setup checks for Whisper on this computer. It checks again when you re
 | Only your computer | The normal way on a Mac and on Windows, with ChatGPT, any key or your own server |
 | The AI | In a live conversation. Also with ChatGPT when **Turn speech into text on this computer** is off, or with OpenRouter on Linux when the model understands speech |
 
-**Why it feels quick.** FreeFall starts turning your words into text during the short pause at the end of your sentence. If you keep talking, it throws that away and waits. A built-in command such as “Scroll down” can run in [about a quarter of a second](docs/fast-voice.md).
+**Why it feels quick.** KAIN Freefall starts turning your words into text during the short pause at the end of your sentence. If you keep talking, it throws that away and waits. A built-in command such as “Scroll down” can run in [about a quarter of a second](docs/fast-voice.md).
 
-**When it thinks you’re done.** A whole local shortcut such as “Scroll down” can run after 0.26 seconds of quiet. For longer requests FreeFall gives you 1.2 seconds to find the next word. If the AI gets a voice clip directly, FreeFall waits 1.2 seconds, or 0.9 seconds with ChatGPT’s **Fast** mode.
+**When it thinks you’re done.** A whole local shortcut such as “Scroll down” can run after 0.26 seconds of quiet. For longer requests KAIN Freefall gives you 1.2 seconds to find the next word. If the AI gets a voice clip directly, KAIN Freefall waits 1.2 seconds, or 0.9 seconds with ChatGPT’s **Fast** mode.
 
-**Changing your mind while it works.** Say what you want instead. When speech is turned into text on your computer, FreeFall stops the earlier request as soon as it recognizes a word, not at the first sound. A door, a cough or a keyboard doesn’t interrupt it. Until it knows what a sound was, it doesn’t start the next step.
+**Changing your mind while it works.** Say what you want instead. When speech is turned into text on your computer, KAIN Freefall stops the earlier request as soon as it recognizes a word, not at the first sound. A door, a cough or a keyboard doesn’t interrupt it. Until it knows what a sound was, it doesn’t start the next step.
 
-**In a noisy room.** A fan or a hissing headset never goes quiet. After three seconds FreeFall knows how loud the room is, from the quietest moments in that time, and waits for quiet compared with that. It keeps only loudness levels, in memory. Other people’s voices still count as speech.
+**In a noisy room.** A fan or a hissing headset never goes quiet. After three seconds KAIN Freefall knows how loud the room is, from the quietest moments in that time, and waits for quiet compared with that. It keeps only loudness levels, in memory. Other people’s voices still count as speech.
 
-When detecting the start of a local request, FreeFall limits how much a short noise like a key tap counts. The audio itself stays the same. If the bundled Whisper takes 300 ms or more to warm up or transcribe a clip, FreeFall skips word previews until it sees a faster result. A preview still running when you pause gives way to your final words. On a slow warm-up, slow reading or timeout, the bundled recognizer processes less padding on the next short command. It still receives the whole clip. FreeFall never resends a timed-out clip.
+When detecting the start of a local request, KAIN Freefall limits how much a short noise like a key tap counts. The audio itself stays the same. If the bundled Whisper takes 300 ms or more to warm up or transcribe a clip, KAIN Freefall skips word previews until it sees a faster result. A preview still running when you pause gives way to your final words. On a slow warm-up, slow reading or timeout, the bundled recognizer processes less padding on the next short command. It still receives the whole clip. KAIN Freefall never resends a timed-out clip.
 
-**Stopping by voice.** When Whisper turns your speech into text locally, say “Stop” or “Stop listening” on its own. FreeFall waits for the end of the sentence so you can still say “Stop the video”. During a spoken approval, “Stop” declines that action. Press **Stop** to end the session immediately, including when the AI hears you directly or speech recognition misses a word.
+**Stopping by voice.** When Whisper turns your speech into text locally, say “Stop” or “Stop listening” on its own. KAIN Freefall waits for the end of the sentence so you can still say “Stop the video”. During a spoken approval, “Stop” declines that action. Press **Stop** to end the session immediately, including when the AI hears you directly or speech recognition misses a word.
 
 ### Rules
 
 | Rule | What must stay true |
 | --- | --- |
-| **VOICE-1** | **Settings → Voice** always says who hears you. If it isn’t only your computer, FreeFall names the company. |
+| **VOICE-1** | **Settings → Voice** always says who hears you. If it isn’t only your computer, KAIN Freefall names the company. |
 | **VOICE-2** | If speech is turned into text here and that fails, voice stops. Your sound is never sent to an AI instead. An expired local transcript or model reply can’t start an action, even if it arrives after the deadline. |
 | **VOICE-3** | Opening the bar starts listening. Hiding it stops listening. You can turn the first part off. |
 | **VOICE-4** | When an AI hears you directly, opening the bar doesn’t start listening, unless you turned that on yourself. |
 | **VOICE-5** | Opening at login never turns on the microphone. |
-| **VOICE-6** | FreeFall never saves your voice. |
+| **VOICE-6** | KAIN Freefall never saves your voice. |
 | **VOICE-7** | If it didn’t catch what you said, it lets you try again. It doesn’t guess. A short noise without words isn’t a request, so nothing is said about it. An AI gets the words as they were recognized, and is told that one of them can be misheard. |
 | **VOICE-8** | If the microphone delivers nothing for 5 seconds, for example because it was unplugged, listening ends. A quiet room is fine. |
 | **VOICE-9** | Voice is never the only way. Anything you can say, you can type. |
@@ -461,7 +461,7 @@ When detecting the start of a local request, FreeFall limits how much a short no
 
 ## Built-in commands
 
-FreeFall understands many short requests by itself. They run at once, don’t need an AI and don’t send a picture of your screen. They work even if you haven’t chosen an AI.
+KAIN Freefall understands many short requests by itself. They run at once, don’t need an AI and don’t send a picture of your screen. They work even if you haven’t chosen an AI.
 
 | For | Try |
 | --- | --- |
@@ -482,11 +482,11 @@ FreeFall understands many short requests by itself. They run at once, don’t ne
 | Rule | What must stay true |
 | --- | --- |
 | **CMD-1** | The whole sentence has to match. “Scroll down and then send it” isn’t a built-in command, so it goes to your AI in one piece. When Gemini Live has heard exactly “open a new tab” before the first action, it can send only the open-tab shortcut, once. The transcript alone sends no keys and the usual reviews still apply. |
-| **CMD-2** | “Hey FreeFall”, “can you” and “please” are fine, but not needed. “Hey FreeFall” doesn’t turn on the microphone. |
+| **CMD-2** | “Hey KAIN Freefall”, “can you” and “please” are fine, but not needed. “Hey KAIN Freefall” doesn’t turn on the microphone. |
 | **CMD-3** | Built-in commands that you say or type run without a question, because you asked for exactly that. |
 | **CMD-4** | What comes after `type` is typed as it is, even if it looks like a command. |
 | **CMD-5** | “A little more” only works within 15 seconds of scrolling, and it scrolls the same way. |
-| **CMD-6** | `open` only starts apps on a fixed list. FreeFall never searches for a program by a name it was given. For an unlisted app, the AI can use a clearly identified icon on the screen or explain the limit. On Windows, `open chrome` checks Chrome’s standard system folders first, then the current user’s installation. A local launch says **Done** only if FreeFall can identify the requested app in front. Otherwise it asks **Did that work?** without taking a picture or trying again. |
+| **CMD-6** | `open` only starts apps on a fixed list. KAIN Freefall never searches for a program by a name it was given. For an unlisted app, the AI can use a clearly identified icon on the screen or explain the limit. On Windows, `open chrome` checks Chrome’s standard system folders first, then the current user’s installation. A local launch says **Done** only if KAIN Freefall can identify the requested app in front. Otherwise it asks **Did that work?** without taking a picture or trying again. |
 | **CMD-7** | “Press Command A” and “Press Command+A” mean the same local shortcut. A shortcut must end with exactly one key, which can have a name like “Page Down”. |
 | **CMD-8** | Sentence endings such as 。, ！ and ？ work on complete commands. A period that names a key, as in `press primary+.`, stays part of the shortcut. In Chinese, “往上滑” and “往下滑” scroll up and down locally. Spanish “Desplázate hacia abajo” and “Desplázate hacia arriba” stay local when Whisper writes the verb as “desplazate” or “desplásate”. Only complete commands match. |
 
@@ -516,37 +516,37 @@ Type `open browser https://example.org/` to open a site in its own window. Type 
 
 ## Seeing the screen
 
-Your AI needs to see the screen to help with it. FreeFall takes a picture of the shared screen when you ask for something and another after each batch of steps. Pictures are reduced to at most 1,440 pixels on the longest side.
+Your AI needs to see the screen to help with it. KAIN Freefall takes a picture of the shared screen when you ask for something and another after each batch of steps. Pictures are reduced to at most 1,440 pixels on the longest side.
 
-On Windows, a shared monitor can still show an earlier video frame just after a scroll. If Gemini Live saw rapid updates while listening, the first picture for a request can wait for two more video frames or 120 ms, whichever comes first. If the screen stays still, FreeFall draws the current picture when the wait ends.
+On Windows, a shared monitor can still show an earlier video frame just after a scroll. If Gemini Live saw rapid updates while listening, the first picture for a request can wait for two more video frames or 120 ms, whichever comes first. If the screen stays still, KAIN Freefall draws the current picture when the wait ends.
 
-On GNOME with Wayland, the latest picture can still show FreeFall’s bar just after it hides. FreeFall waits until the bar has gone from that spot, for up to 0.4 seconds. Otherwise its own bar could look like a change on your screen and pause the request.
+On GNOME with Wayland, the latest picture can still show KAIN Freefall’s bar just after it hides. KAIN Freefall waits until the bar has gone from that spot, for up to 0.4 seconds. Otherwise its own bar could look like a change on your screen and pause the request.
 
-On ChatGPT, OpenAI Responses, compatible gateways and local vision connections that use desktop tools, the model can request a close-up for a small target. FreeFall crops the original pixels before reducing the size. A close-up can reveal finer text and cost another model request. Live video keeps its usual framing.
+On ChatGPT, OpenAI Responses, compatible gateways and local vision connections that use desktop tools, the model can request a close-up for a small target. KAIN Freefall crops the original pixels before reducing the size. A close-up can reveal finer text and cost another model request. Live video keeps its usual framing.
 
-**With several screens** on a Mac, Windows or X11, FreeFall works where you do. Each request uses the screen with the window you’re in, or the one with your pointer if no window is open. It stays on that screen until the request ends, even if you click somewhere else meanwhile. If FreeFall opens an app and that appears on another screen, it takes a new picture there before the next step. The bar and questions open on the same screen. A built-in command such as “scroll down” or “click” works at your pointer, whichever screen that’s on.
+**With several screens** on a Mac, Windows or X11, KAIN Freefall works where you do. Each request uses the screen with the window you’re in, or the one with your pointer if no window is open. It stays on that screen until the request ends, even if you click somewhere else meanwhile. If KAIN Freefall opens an app and that appears on another screen, it takes a new picture there before the next step. The bar and questions open on the same screen. A built-in command such as “scroll down” or “click” works at your pointer, whichever screen that’s on.
 
 A live conversation can share another screen when you switch windows between requests, even while you’re quiet. Moving the pointer alone doesn’t switch it.
 
-On Windows, when multiple capture sources omit display IDs, FreeFall requires a different screen number for each active display. It checks the selected secondary screen against its Windows device name and pixel bounds. If the list is incomplete or ambiguous, it shares nothing.
+On Windows, when multiple capture sources omit display IDs, KAIN Freefall requires a different screen number for each active display. It checks the selected secondary screen against its Windows device name and pixel bounds. If the list is incomplete or ambiguous, it shares nothing.
 
-To keep it on one screen, choose that under **Settings → More → Screen to share until you quit**. For example, put a video editor in the middle of the second screen, select that screen and ask FreeFall to press Play while you type on the first. Changing the choice ends the current session. A chosen screen never changes by itself, wherever you click or point. If FreeFall needs you to choose a window, the pause names the chosen screen and gives its size as shown in Settings. Click the window you want there and choose **Carry on**.
+To keep it on one screen, choose that under **Settings → More → Screen to share until you quit**. For example, put a video editor in the middle of the second screen, select that screen and ask KAIN Freefall to press Play while you type on the first. Changing the choice ends the current session. A chosen screen never changes by itself, wherever you click or point. If KAIN Freefall needs you to choose a window, the pause names the chosen screen and gives its size as shown in Settings. Click the window you want there and choose **Carry on**.
 
-A window counts as being on a screen when more than half of it is there, and so is the box that gets the keys. If an app doesn’t say where that box is, its window decides. If it’s split more evenly between two screens, FreeFall pauses. If your computer can’t say where the window is, FreeFall stays on the screen it had.
+A window counts as being on a screen when more than half of it is there, and so is the box that gets the keys. If an app doesn’t say where that box is, its window decides. If it’s split more evenly between two screens, KAIN Freefall pauses. If your computer can’t say where the window is, KAIN Freefall stays on the screen it had.
 
-On Windows, the first command after choosing a screen or pressing **Carry on** can take a moment while FreeFall checks which window has the keyboard. If it can’t confirm the target, it pauses. A command at your pointer must still be on the shared screen when it runs.
+On Windows, the first command after choosing a screen or pressing **Carry on** can take a moment while KAIN Freefall checks which window has the keyboard. If it can’t confirm the target, it pauses. A command at your pointer must still be on the shared screen when it runs.
 
 ### Rules
 
 | Rule | What must stay true |
 | --- | --- |
-| **SEE-1** | FreeFall shares one screen at a time. Without a choice, that’s the one you use when a request starts, and it only changes during the request if FreeFall itself opens a window elsewhere. A live conversation can change screens between requests, never during one. A choice in Settings lasts until you change it or quit. If the chosen screen goes away, sharing stops until you choose again. GNOME uses its own screen chooser. |
+| **SEE-1** | KAIN Freefall shares one screen at a time. Without a choice, that’s the one you use when a request starts, and it only changes during the request if KAIN Freefall itself opens a window elsewhere. A live conversation can change screens between requests, never during one. A choice in Settings lasts until you change it or quit. If the chosen screen goes away, sharing stops until you choose again. GNOME uses its own screen chooser. |
 | **SEE-2** | Without a live conversation, a picture goes to the AI only when you ask for something and while that request runs. |
-| **SEE-3** | A live conversation keeps sharing while it listens, even when you’re quiet. FreeFall says so before it starts, and Stop ends it. |
-| **SEE-4** | Pictures for the AI are never saved to disk by FreeFall. |
+| **SEE-3** | A live conversation keeps sharing while it listens, even when you’re quiet. KAIN Freefall says so before it starts, and Stop ends it. |
+| **SEE-4** | Pictures for the AI are never saved to disk by KAIN Freefall. |
 | **SEE-5** | While a question is open, no new picture goes to the AI. |
-| **SEE-6** | FreeFall’s own pointer isn’t in the pictures. |
-| **SEE-7** | FreeFall can read the names of visible buttons in the target window on the shared screen. The names stay on your computer unless you turn on **Share button names**. Which box has the keyboard, where it is and whether a control is checked, selected or expanded stay on your computer even with sharing on. FreeFall never reads what’s inside text or password fields. |
+| **SEE-6** | KAIN Freefall’s own pointer isn’t in the pictures. |
+| **SEE-7** | KAIN Freefall can read the names of visible buttons in the target window on the shared screen. The names stay on your computer unless you turn on **Share button names**. Which box has the keyboard, where it is and whether a control is checked, selected or expanded stay on your computer even with sharing on. KAIN Freefall never reads what’s inside text or password fields. |
 | **SEE-8** | A close-up is a read-only step. Up to three per request, each between 1% and 50% of each display dimension. Only the crop goes to the same connection for that step. No extra labels, files or clipboard writes. |
 | **SEE-9** | The full image used for safety checks and the crop come from one capture. Map the next point back to the shared screen, check the target and ask as usual. No input if the display changes or the point falls outside the crop. |
 
@@ -554,41 +554,41 @@ On Windows, the first command after choosing a screen or pressing **Carry on** c
 
 ## Clicking and typing
 
-On a Mac and on Windows, FreeFall has its own blue pointer, so you can see where it’s about to act and keep using your mouse. It appears near the first target, then moves between targets. If it knows the button, it can often press it without a mouse at all. Otherwise it borrows your mouse for a few hundredths of a second, clicks and puts it back.
+On a Mac and on Windows, KAIN Freefall has its own blue pointer, so you can see where it’s about to act and keep using your mouse. It appears near the first target, then moves between targets. If it knows the button, it can often press it without a mouse at all. Otherwise it borrows your mouse for a few hundredths of a second, clicks and puts it back.
 
 On Windows, the pointer tip, label and click use the same physical pixel, even at 150% scaling. A change of display interrupts the action. Arrow keys include scan codes so browser apps can identify each key on press and release.
 
-On Linux there’s only one pointer, so FreeFall moves yours. You can keep using the mouse while it thinks or types. Before a click or a scroll it waits until the pointer has rested for a quarter of a second, because you could be dragging something. If your hand moves the mouse during the click itself, it pauses. With **Slower mouse** on, it checks the target before the last move onto a button. That way the button can light up under the pointer without interrupting the click.
+On Linux there’s only one pointer, so KAIN Freefall moves yours. You can keep using the mouse while it thinks or types. Before a click or a scroll it waits until the pointer has rested for a quarter of a second, because you could be dragging something. If your hand moves the mouse during the click itself, it pauses. With **Slower mouse** on, it checks the target before the last move onto a button. That way the button can light up under the pointer without interrupting the click.
 
-On a scaled GNOME screen, FreeFall works out how far to move from a recent pointer position reported by GNOME. If GNOME has just confirmed the pointer is already on the target, FreeFall skips the move. It still checks the position before clicking. If the reading is missing, too old or off target, it pauses.
+On a scaled GNOME screen, KAIN Freefall works out how far to move from a recent pointer position reported by GNOME. If GNOME has just confirmed the pointer is already on the target, KAIN Freefall skips the move. It still checks the position before clicking. If the reading is missing, too old or off target, it pauses.
 
-If GNOME can’t identify the current keyboard layout, FreeFall pauses before typing, pasting or sending a shortcut that depends on the layout.
+If GNOME can’t identify the current keyboard layout, KAIN Freefall pauses before typing, pasting or sending a shortcut that depends on the layout.
 
-On a Mac, FreeFall briefly hides its own markings while it checks a button. It skips points covered by its own windows.
+On a Mac, KAIN Freefall briefly hides its own markings while it checks a button. It skips points covered by its own windows.
 
-On X11, FreeFall temporarily clears held modifiers when sending clicks, scrolling, typing or pressing a shortcut. That way, holding Ctrl and Shift for a moment after approving doesn’t turn a click into a Ctrl-click or typed text into another shortcut.
+On X11, KAIN Freefall temporarily clears held modifiers when sending clicks, scrolling, typing or pressing a shortcut. That way, holding Ctrl and Shift for a moment after approving doesn’t turn a click into a Ctrl-click or typed text into another shortcut.
 
-On X11, FreeFall checks the window receiving your keys before each character and after the last one. If focus changes, the rest of the text stops. A following key such as Tab stays tied to the same window while FreeFall waits for the text to appear. A character already on its way can still reach another window. Longer passages take more time.
+On X11, KAIN Freefall checks the window receiving your keys before each character and after the last one. If focus changes, the rest of the text stops. A following key such as Tab stays tied to the same window while KAIN Freefall waits for the text to appear. A character already on its way can still reach another window. Longer passages take more time.
 
-On Hyprland, the bar comes back after a capture without taking the keyboard, moving the mouse or fading in and out. Passing over it with the mouse doesn’t select it, so click it to type there. If Hyprland gives it the keyboard anyway, FreeFall returns it to the same window, waits until the bar has let go and checks that window before continuing. That isn’t a takeover, but a click on the bar is. A failed handoff pauses the affected request. Before typing each character, FreeFall checks that the same native Wayland window still has focus. XWayland can turn words into unrelated characters, so FreeFall pauses before typing in those windows. Only a focused XWayland window can use the approval keyboard shortcut on Hyprland.
+On Hyprland, the bar comes back after a capture without taking the keyboard, moving the mouse or fading in and out. Passing over it with the mouse doesn’t select it, so click it to type there. If Hyprland gives it the keyboard anyway, KAIN Freefall returns it to the same window, waits until the bar has let go and checks that window before continuing. That isn’t a takeover, but a click on the bar is. A failed handoff pauses the affected request. Before typing each character, KAIN Freefall checks that the same native Wayland window still has focus. XWayland can turn words into unrelated characters, so KAIN Freefall pauses before typing in those windows. Only a focused XWayland window can use the approval keyboard shortcut on Hyprland.
 
-**Before every click**, FreeFall checks that you haven’t taken over, that the window is still the same and that the spot still looks the way it did. **After every click**, it looks again. If nothing changed near the click, it skips the remaining steps that depended on it.
+**Before every click**, KAIN Freefall checks that you haven’t taken over, that the window is still the same and that the spot still looks the way it did. **After every click**, it looks again. If nothing changed near the click, it skips the remaining steps that depended on it.
 
-On Windows, a button or link can briefly redraw during a typed or spoken request. Before a foreground click that didn’t need a question, FreeFall can look once more after 100 ms. The original appearance must return, the system must confirm the same control in the same window, and no click or key press can intervene. It never repeats the input. If Windows can’t hold the pointer on the requested pixel or the virtual desktop can no longer represent that point, FreeFall stops before clicking.
+On Windows, a button or link can briefly redraw during a typed or spoken request. Before a foreground click that didn’t need a question, KAIN Freefall can look once more after 100 ms. The original appearance must return, the system must confirm the same control in the same window, and no click or key press can intervene. It never repeats the input. If Windows can’t hold the pointer on the requested pixel or the virtual desktop can no longer represent that point, KAIN Freefall stops before clicking.
 
-Some Windows buttons can only be clicked with a mouse. When Windows identifies one of these buttons and no direct press was sent, FreeFall can click once after checking the foreground window, button and picture again.
+Some Windows buttons can only be clicked with a mouse. When Windows identifies one of these buttons and no direct press was sent, KAIN Freefall can click once after checking the foreground window, button and picture again.
 
-With **Share button names** on, your AI can pick a control directly from the current picture’s list. FreeFall checks the same control in the same window and asks as usual. If a button chosen this way doesn’t support a direct press, FreeFall pauses.
+With **Share button names** on, your AI can pick a control directly from the current picture’s list. KAIN Freefall checks the same control in the same window and asks as usual. If a button chosen this way doesn’t support a direct press, KAIN Freefall pauses.
 
-When checking whether a maximized window fits on the shared screen, FreeFall can leave out an invisible resize border that Windows identifies. More than half of the visible window and the whole box receiving the keys must be on that screen.
+When checking whether a maximized window fits on the shared screen, KAIN Freefall can leave out an invisible resize border that Windows identifies. More than half of the visible window and the whole box receiving the keys must be on that screen.
 
-If the app can say whether a checkbox is ticked, FreeFall checks that too. A ring around the box can mean it has the keyboard even if the tick didn’t change. In that case FreeFall stops and offers **Look again**. On Windows, FreeFall can use the helper that’s already running to check the control again without waiting for another copy to start.
+If the app can say whether a checkbox is ticked, KAIN Freefall checks that too. A ring around the box can mean it has the keyboard even if the tick didn’t change. In that case KAIN Freefall stops and offers **Look again**. On Windows, KAIN Freefall can use the helper that’s already running to check the control again without waiting for another copy to start.
 
-The Windows helper that checks where keys go stays ready between requests. **Stop** or quitting FreeFall closes it and cancels any pending checks. It also closes after 10 minutes without work. After three consecutive startup failures across the Windows UI Automation helpers, FreeFall stops starting new ones until you reopen the app. Stop and timeouts don’t count as failed starts.
+The Windows helper that checks where keys go stays ready between requests. **Stop** or quitting KAIN Freefall closes it and cancels any pending checks. It also closes after 10 minutes without work. After three consecutive startup failures across the Windows UI Automation helpers, KAIN Freefall stops starting new ones until you reopen the app. Stop and timeouts don’t count as failed starts.
 
-**Before it types or presses a key**, FreeFall checks where the keys would go: the same window, the same box in the same place, and nothing in that box has changed. A video or a clock elsewhere doesn’t matter. If it can’t tell which box has the keyboard, or that box fills most of the window, the whole window has to look the same. On Hyprland, that’s always the whole window. If it can’t tell that either, the whole screen does. If you clicked something yourself since FreeFall last looked, such as another chat in the same app, the whole window has to look the same too. Keys that only move around, such as Tab and the arrows, skip this picture check.
+**Before it types or presses a key**, KAIN Freefall checks where the keys would go: the same window, the same box in the same place, and nothing in that box has changed. A video or a clock elsewhere doesn’t matter. If it can’t tell which box has the keyboard, or that box fills most of the window, the whole window has to look the same. On Hyprland, that’s always the whole window. If it can’t tell that either, the whole screen does. If you clicked something yourself since KAIN Freefall last looked, such as another chat in the same app, the whole window has to look the same too. Keys that only move around, such as Tab and the arrows, skip this picture check.
 
-**If the page stays still**, FreeFall suggests checking the end of the list or moving the pointer over it. For a field, check the text before typing again. A single typed character is enough to count as text, also in a large box. A blinking cursor isn’t. A moving picture is evidence of movement, not proof that a task succeeded. A direct local scroll reports “Scroll sent” without capturing your screen.
+**If the page stays still**, KAIN Freefall suggests checking the end of the list or moving the pointer over it. For a field, check the text before typing again. A single typed character is enough to count as text, also in a large box. A blinking cursor isn’t. A moving picture is evidence of movement, not proof that a task succeeded. A direct local scroll reports “Scroll sent” without capturing your screen.
 
 **After its own clicks, keys and opening an app**, it gives the screen up to about a second, or two for an app, to finish drawing. If more steps follow an app that hasn’t shown its window yet, it waits up to about five seconds for it, and skips those steps if it doesn’t come. What it sees then is what the next step is compared with.
 
@@ -596,18 +596,18 @@ The Windows helper that checks where keys go stays ready between requests. **Sto
 
 | Rule | What must stay true |
 | --- | --- |
-| **ACT-1** | A click or key press is sent at most once. FreeFall never repeats one by itself, even if it can’t tell whether it worked. |
-| **ACT-2** | The target is checked again right before the click, and before FreeFall’s own pointer gets there. If it moved or changed, FreeFall stops. |
-| **ACT-3** | Typing and keys only go to the window they were meant for, and to the box in it that had the keyboard. If another window is in front, or none for longer than a moment, or another box has the keyboard, or the words in the box were changed by someone else, FreeFall stops. It can check this on a Mac, on Windows and on X11. On Wayland, the whole screen has to look the same. If an app doesn’t say which box has the keyboard, the check gets stricter, never weaker. If you click something or press a key right after FreeFall’s own click or keys, or click while it types, the rest of the text doesn’t follow you there. On Linux, FreeFall can’t count your clicks, so the whole window has to look the same. |
-| **ACT-4** | If nothing visibly changed, FreeFall says that it isn’t sure. It never claims that something worked just because it clicked. After a final click, a window that appears on the next look counts as a result. A blinking caret alone doesn’t. |
-| **ACT-5** | If you’re holding a mouse button, FreeFall waits up to 5 seconds for you to let go, and then pauses. If a drag begins while it borrows your mouse, it gives it back without clicking. Ordinary mouse movement doesn’t interrupt a request. Linux doesn’t say whether a button is down, so there FreeFall waits up to 5 seconds for the shared pointer to rest, and then pauses. |
-| **ACT-6** | If FreeFall uses the clipboard to type, it restores what you had there unless you copied something else. If it can’t confirm the clipboard still holds its own text in time, it skips the paste and leaves any newer copy alone. |
-| **ACT-7** | A change to the display layout stops work. A focus change cannot redirect pending input. If FreeFall’s own step opens a window on another display in automatic mode, it skips the remaining actions and looks again. The Dock or taskbar making room doesn’t count as a layout change. A Mac can also signal a brightness change without naming a display setting. FreeFall continues only if the same displays, main screen, positions, sizes, rotation and scale are confirmed. |
-| **ACT-8** | Windows can block input to apps running as administrator. If Windows accepts only part of a step or none of it, FreeFall stops and asks you to check what happened before finishing the step yourself. It can’t tell why Windows blocked it. |
+| **ACT-1** | A click or key press is sent at most once. KAIN Freefall never repeats one by itself, even if it can’t tell whether it worked. |
+| **ACT-2** | The target is checked again right before the click, and before KAIN Freefall’s own pointer gets there. If it moved or changed, KAIN Freefall stops. |
+| **ACT-3** | Typing and keys only go to the window they were meant for, and to the box in it that had the keyboard. If another window is in front, or none for longer than a moment, or another box has the keyboard, or the words in the box were changed by someone else, KAIN Freefall stops. It can check this on a Mac, on Windows and on X11. On Wayland, the whole screen has to look the same. If an app doesn’t say which box has the keyboard, the check gets stricter, never weaker. If you click something or press a key right after KAIN Freefall’s own click or keys, or click while it types, the rest of the text doesn’t follow you there. On Linux, KAIN Freefall can’t count your clicks, so the whole window has to look the same. |
+| **ACT-4** | If nothing visibly changed, KAIN Freefall says that it isn’t sure. It never claims that something worked just because it clicked. After a final click, a window that appears on the next look counts as a result. A blinking caret alone doesn’t. |
+| **ACT-5** | If you’re holding a mouse button, KAIN Freefall waits up to 5 seconds for you to let go, and then pauses. If a drag begins while it borrows your mouse, it gives it back without clicking. Ordinary mouse movement doesn’t interrupt a request. Linux doesn’t say whether a button is down, so there KAIN Freefall waits up to 5 seconds for the shared pointer to rest, and then pauses. |
+| **ACT-6** | If KAIN Freefall uses the clipboard to type, it restores what you had there unless you copied something else. If it can’t confirm the clipboard still holds its own text in time, it skips the paste and leaves any newer copy alone. |
+| **ACT-7** | A change to the display layout stops work. A focus change cannot redirect pending input. If KAIN Freefall’s own step opens a window on another display in automatic mode, it skips the remaining actions and looks again. The Dock or taskbar making room doesn’t count as a layout change. A Mac can also signal a brightness change without naming a display setting. KAIN Freefall continues only if the same displays, main screen, positions, sizes, rotation and scale are confirmed. |
+| **ACT-8** | Windows can block input to apps running as administrator. If Windows accepts only part of a step or none of it, KAIN Freefall stops and asks you to check what happened before finishing the step yourself. It can’t tell why Windows blocked it. |
 | **ACT-9** | While you type elsewhere, a voice task on Mac or Windows can still read, point and press a visible button directly. It rechecks the window and button before pressing. If it needs to borrow your pointer or use the keyboard, it pauses. |
-| **ACT-10** | If a shortcut fails, FreeFall tries to release every key it pressed, in reverse order. One failed release can’t skip the rest. |
-| **ACT-11** | When the app reports a clear state before a single click, the same checkbox or switch must toggle, tab or radio button must be selected, or submenu must open or close. If FreeFall can’t confirm that, it skips the remaining steps. After clicking an unselected tab as the last step, FreeFall waits briefly for the document to appear before showing the AI the new view. |
-| **ACT-12** | When FreeFall knows which Mac or Windows app a launch will bring forward, it waits for that app and checks again before the next input. A different app coming forward can’t release the input. |
+| **ACT-10** | If a shortcut fails, KAIN Freefall tries to release every key it pressed, in reverse order. One failed release can’t skip the rest. |
+| **ACT-11** | When the app reports a clear state before a single click, the same checkbox or switch must toggle, tab or radio button must be selected, or submenu must open or close. If KAIN Freefall can’t confirm that, it skips the remaining steps. After clicking an unselected tab as the last step, KAIN Freefall waits briefly for the document to appear before showing the AI the new view. |
+| **ACT-12** | When KAIN Freefall knows which Mac or Windows app a launch will bring forward, it waits for that app and checks again before the next input. A different app coming forward can’t release the input. |
 | **ACT-13** | Each model response can use its screen once. A newer observation or Stop invalidates the previous one, even if the pixels match. A click after a click, typing, shortcut, scroll or app launch needs a new view. Reject the whole invalid batch before input. For the first spoken action in Gemini Live, compare the target with the picture available when the request began, even if newer video has arrived. |
 | **ACT-14** | With **Share button names** on, a full view can include up to 48 one-use references. A click by reference must be the only step, with no coordinates. Recheck the original control after approval and just before input. A missing, ambiguous, changed or unsupported target stops the action. Never retry it as a click at a point. |
 | **ACT-15** | After an AI scroll, look for movement in the requested direction near the pointer. On Linux, check for Stop and a change of window before and after each result capture. Where the mouse goes after the scroll doesn’t matter. After typing, check the field when its location is known. An unrelated change elsewhere cannot confirm either action. Check late results without sending the input again. |
@@ -628,7 +628,7 @@ The Windows helper that checks where keys go stays ready between requests. **Sto
 
 ## Asking first
 
-This is how FreeFall earns trust. It doesn’t ask about every click, because people stop reading questions they see all day. It asks when a mistake would cost you something.
+This is how KAIN Freefall earns trust. It doesn’t ask about every click, because people stop reading questions they see all day. It asks when a mistake would cost you something.
 
 | What it’s about to do | Does it ask? | Can you say “Allow”? |
 | --- | --- | --- |
@@ -643,7 +643,7 @@ This is how FreeFall earns trust. It doesn’t ask about every click, because pe
 | **Run a command** | Yes | No, use a click or the keys |
 | **Click something it can’t read** | Yes, unless the AI says it’s harmless | No, use a click or the keys |
 
-**How it decides.** FreeFall looks at the name of the button, in 15 languages, at the app in front and at the key. Return runs a command in a terminal and sends a message in a chat, for example. The AI also has to say what each step causes. If FreeFall can’t tell, it asks.
+**How it decides.** KAIN Freefall looks at the name of the button, in 15 languages, at the app in front and at the key. Return runs a command in a terminal and sends a message in a chat, for example. The AI also has to say what each step causes. If KAIN Freefall can’t tell, it asks.
 
 **You can change it** under **Settings → Ask before**:
 
@@ -651,7 +651,7 @@ This is how FreeFall earns trust. It doesn’t ask about every click, because pe
 | --- | --- |
 | **Only when it matters** | The table above. This is what everyone starts with |
 | **Every click and keystroke** | Asks before nearly everything. Good for anything sensitive |
-| **Never** | Doesn’t ask. FreeFall explains the risk first |
+| **Never** | Doesn’t ask. KAIN Freefall explains the risk first |
 
 ### Rules
 
@@ -663,11 +663,11 @@ This is how FreeFall earns trust. It doesn’t ask about every click, because pe
 | **ASK-4** | The question names the button or key and the app, and shows the exact words with hidden characters made visible. Key names such as “Page Up” and “Page Down” keep both words, including after a modifier. The question never shows the AI’s own description of its plan. |
 | **ASK-5** | Saying “Allow” counts only if it’s the whole sentence and was said after the question appeared. It’s always recognized on your computer, and never sent to an AI. |
 | **ASK-5a** | The question’s voice indicator measures only the current microphone block. Only complete 20 ms blocks count toward the quiet period before a spoken answer. Closing the question discards late answers. |
-| **ASK-6** | Paying, deleting, running a command and clicking something FreeFall can’t read need a click or the keys. A video playing on your computer could say “Allow” too. |
+| **ASK-6** | Paying, deleting, running a command and clicking something KAIN Freefall can’t read need a click or the keys. A video playing on your computer could say “Allow” too. |
 | **ASK-7** | Saying no is easier than saying yes. “No”, “Stop”, “Cancel” and the words on the other button all work. |
-| **ASK-8** | The effect the AI declares for a step can add a question. It can’t take away one that FreeFall has its own reason for. Changing the order of modifier keys or repeating one can’t skip a question. |
+| **ASK-8** | The effect the AI declares for a step can add a question. It can’t take away one that KAIN Freefall has its own reason for. Changing the order of modifier keys or repeating one can’t skip a question. |
 | **ASK-9** | A click in the first 400 milliseconds is ignored, because it was probably meant for something else. Long text has to be scrolled to the end first. |
-| **ASK-10** | After “Allow”, FreeFall checks the app and the target once more. For typing and keys, the target is the box that gets them. If they changed, it doesn’t act. Something moving elsewhere on the screen doesn’t count. On a Mac, a click on “Allow” brings FreeFall forward, so it first gives the keyboard back to the app you were in. |
+| **ASK-10** | After “Allow”, KAIN Freefall checks the app and the target once more. For typing and keys, the target is the box that gets them. If they changed, it doesn’t act. Something moving elsewhere on the screen doesn’t count. On a Mac, a click on “Allow” brings KAIN Freefall forward, so it first gives the keyboard back to the app you were in. |
 | **ASK-11** | Clicking a number always asks, and so do the sensitive steps of a workflow, even with **Never**. |
 | **ASK-12** | If you say no or don’t answer, nothing is done, and you can ask for it again with one button. |
 
@@ -700,13 +700,13 @@ This is how FreeFall earns trust. It doesn’t ask about every click, because pe
 
 ## Stopping and taking over
 
-You never have to fight FreeFall for your computer.
+You never have to fight KAIN Freefall for your computer.
 
-| You do this | FreeFall does this |
+| You do this | KAIN Freefall does this |
 | --- | --- |
 | Press **Stop**, or <kbd>Esc</kbd> | Stops everything: the task, the microphone and sharing |
 | Press <kbd>Esc</kbd> again within a second | Hides the bar |
-| Type in another app | Voice can keep working on Mac and Windows when FreeFall can tell the windows apart. A conflicting step pauses |
+| Type in another app | Voice can keep working on Mac and Windows when KAIN Freefall can tell the windows apart. A conflicting step pauses |
 | Open the bar while it works | Pauses. **Carry on** continues |
 | Click the bar while it only listens, or while you speak | Nothing. It gives the keyboard back when you speak or when your request starts, unless you typed in it |
 | Move your mouse | Nothing. On Linux it waits for the mouse to rest before a click or a scroll, and pauses if you move it during one |
@@ -720,18 +720,18 @@ You never have to fight FreeFall for your computer.
 | **STOP-1** | After Stop, nothing more is clicked or typed. Work that was still waiting is thrown away. |
 | **STOP-2** | Stop also ends the microphone, screen sharing and the connection to the AI. |
 | **STOP-3** | A late answer from an AI can’t start anything again. A request that reaches a closed connection can’t take a new picture or replace the last reply. |
-| **STOP-4** | Stop can’t undo a click that already reached an app, and FreeFall doesn’t pretend that it can. |
+| **STOP-4** | Stop can’t undo a click that already reached an app, and KAIN Freefall doesn’t pretend that it can. |
 | **STOP-5** | **Carry on** looks at the screen before resuming a request, because part of the work may be done already. If no words came through yet and the microphone is still on, the bar returns to **Listening** with the same microphone. |
-| **STOP-6** | On Windows, a key that doesn’t type anything and is already stuck down when you send a request or start listening doesn’t count as typing. That covers input method keys such as Hangul or Kanji, Caps Lock, F13 to F24, and media and volume keys. Pressing it again counts as keyboard use. Another key that stays down, such as Ctrl, still pauses, because it would change what FreeFall types. The pause says so. |
+| **STOP-6** | On Windows, a key that doesn’t type anything and is already stuck down when you send a request or start listening doesn’t count as typing. That covers input method keys such as Hangul or Kanji, Caps Lock, F13 to F24, and media and volume keys. Pressing it again counts as keyboard use. Another key that stays down, such as Ctrl, still pauses, because it would change what KAIN Freefall types. The pause says so. |
 | **STOP-7** | Opening the bar during work pauses it. A pending local search can’t go on to ask the AI, and a delayed app launch is cancelled. The next spoken request can give the keyboard back unless you typed in the bar. |
 
-On Linux, people can choose how much mouse movement counts, under **Settings → More**. FreeFall can’t always tell there that you’ve started typing, so use Stop or click the bar. Where the system keeps <kbd>Esc</kbd> for itself, such as Hyprland, people use [their own stop shortcut](docs/linux.md).
+On Linux, people can choose how much mouse movement counts, under **Settings → More**. KAIN Freefall can’t always tell there that you’ve started typing, so use Stop or click the bar. Where the system keeps <kbd>Esc</kbd> for itself, such as Hyprland, people use [their own stop shortcut](docs/linux.md).
 
 **Code and tests.** `stop`, `cancel` and `finish` in [main.js](app/main.js), and [input-guard.js](app/input-guard.js) to notice that you’ve taken over. Tests: [input guard](test/input-guard.test.js), [Windows handover](test/windows-handover.test.js), [window lifecycle](test/window-lifecycle.test.js), and the [smoke test](scripts/smoke.js) in a real window.
 
 ## Pointing things out
 
-Sometimes you want to be shown, not helped. Ask “Where do I turn on captions?” or say “Point to the Search button”, and FreeFall marks it on your screen. You do the clicking.
+Sometimes you want to be shown, not helped. Ask “Where do I turn on captions?” or say “Point to the Search button”, and KAIN Freefall marks it on your screen. You do the clicking.
 
 | Mark | For |
 | --- | --- |
@@ -739,7 +739,7 @@ Sometimes you want to be shown, not helped. Ask “Where do I turn on captions?�
 | Box | An area, such as a few rows |
 | Underline | A word or a number |
 
-If you name a button exactly, FreeFall looks for it on your computer first. It can look beyond the short list it uses for numbers. If the search can’t finish or there isn’t exactly one match, your AI can help locate it.
+If you name a button exactly, KAIN Freefall looks for it on your computer first. It can look beyond the short list it uses for numbers. If the search can’t finish or there isn’t exactly one match, your AI can help locate it.
 
 ### Rules
 
@@ -764,7 +764,7 @@ If you name a button exactly, FreeFall looks for it on your computer first. It c
 
 ## Numbers
 
-A way to click by voice without describing anything. Say “Show numbers” and the visible buttons FreeFall recognizes in the target window get numbers. Say “Click 7”, check the picture and allow it. It doesn’t need an AI.
+A way to click by voice without describing anything. Say “Show numbers” and the visible buttons KAIN Freefall recognizes in the target window get numbers. Say “Click 7”, check the picture and allow it. It doesn’t need an AI.
 
 ### Rules
 
@@ -795,11 +795,11 @@ save workflow find-text ["find on page","type {{query}}"]
 run workflow find-text with ferry tickets
 ```
 
-Besides the built-in commands, a workflow can `wait`, `wait for` a button to appear, `expect` that it’s there, and `click` it by name. Control names can have up to 96 characters. FreeFall checks fixed names when you save and values you fill in when you run the workflow.
+Besides the built-in commands, a workflow can `wait`, `wait for` a button to appear, `expect` that it’s there, and `click` it by name. Control names can have up to 96 characters. KAIN Freefall checks fixed names when you save and values you fill in when you run the workflow.
 
 Each run starts at the first step. If you’ve already advanced a page by hand, a check such as `expect Current page 1` can prevent a second click on **Next**. Choose a control unique to that page or check which tab is selected.
 
-To start from a task, type `learn workflow find-text`, then ask FreeFall to do the steps. The bar counts up to eight. Type `review workflow` to see and edit the proposed command. Enter saves the draft. **Stop**, Escape or `cancel workflow` discards it. If a step fails, can’t be verified or can’t be included, FreeFall discards the whole draft. Learning ends after five idle minutes before review.
+To start from a task, type `learn workflow find-text`, then ask KAIN Freefall to do the steps. The bar counts up to eight. Type `review workflow` to see and edit the proposed command. Enter saves the draft. **Stop**, Escape or `cancel workflow` discards it. If a step fails, can’t be verified or can’t be included, KAIN Freefall discards the whole draft. Learning ends after five idle minutes before review.
 
 When all the page tabs stay visible, save `["expect selected Page 1","click Next","wait for selected Page 2"]`. Running this again from Page 2 stops before the click. Use `checked` or `unchecked` for a checkbox or switch, `selected` or `unselected` for a tab or radio button, and `expanded` or `collapsed` for a submenu. A missing state never means “off”. `expect named Selected photos` looks for the literal label.
 
@@ -829,8 +829,8 @@ When all the page tabs stay visible, save `["expect selected Page 1","click Next
 | --- | --- |
 | **REC-1** | A recording lasts 1 to 15 seconds and never has sound. |
 | **REC-2** | The bar shows red while it records. Red is kept for recording and deleting, so it always means something. |
-| **REC-3** | If an AI wants to record, FreeFall asks you first, unless you chose **Never**. If you asked for it yourself with the built-in command, it starts. |
-| **REC-4** | Both stay on your computer. FreeFall doesn’t upload them. |
+| **REC-3** | If an AI wants to record, KAIN Freefall asks you first, unless you chose **Never**. If you asked for it yourself with the built-in command, it starts. |
+| **REC-4** | Both stay on your computer. KAIN Freefall doesn’t upload them. |
 
 ### Screens
 
@@ -875,14 +875,14 @@ Settings open inside the bar, one page at a time. If you move the bar to a short
 | --- | --- | --- |
 | **Your AI** | The account or key, the model, the speed with ChatGPT, live conversation | What you chose in setup |
 | **Voice** | On or off, the language, who hears you, listening when the bar opens | On, automatic, on your computer, listening. On Linux, the AI hears you if it can |
-| **Ask before** | [When FreeFall asks](#asking-first) | Only when it matters |
+| **Ask before** | [When KAIN Freefall asks](#asking-first) | Only when it matters |
 | **Access** | [Each permission](#permissions), and one test for all of them | |
-| **Shortcut** | The keys that open FreeFall | Ctrl + Space |
-| **Show FreeFall in** | Menu bar or tray, Dock or taskbar, or both | Both |
+| **Shortcut** | The keys that open KAIN Freefall | Ctrl + Space |
+| **Show KAIN Freefall in** | Menu bar or tray, Dock or taskbar, or both | Both |
 | **Open at login** | Whether it starts with your computer | Off |
 | **More → What you can say** | Nothing. It’s a list to try | |
 | **More → Instructions** | Up to 3,000 characters that go with every request | Empty |
-| **More → Screen to share until you quit** | Which display FreeFall sees, marks and records on Mac, Windows or X11 with multiple displays | The screen I’m using |
+| **More → Screen to share until you quit** | Which display KAIN Freefall sees, marks and records on Mac, Windows or X11 with multiple displays | The screen I’m using |
 | **More → One window only** | Limit typed requests to one window on Mac, Windows or X11. Open the bar with the shortcut from that window and type `use this window` | Off |
 | **More → Slower mouse** | Moves slowly, so you can follow along | Off |
 | **More → Share button names** | Helps your AI find things. Names can include private text | Off |
@@ -931,21 +931,21 @@ Settings open inside the bar, one page at a time. If you move the bar to a short
 
 ## Menus, shortcut and login
 
-FreeFall lives where you’d look for it: in the menu bar and the Dock on a Mac, or in the tray and the taskbar on Windows. The menu says what’s going on and has the few things people open it for. If something needs you, that comes first.
+KAIN Freefall lives where you’d look for it: in the menu bar and the Dock on a Mac, or in the tray and the taskbar on Windows. The menu says what’s going on and has the few things people open it for. If something needs you, that comes first.
 
-The shortcut is Ctrl + Space. If that isn’t free, FreeFall tries Alt + Space and then Ctrl + Alt + Space. On GNOME with Wayland, Hyprland, niri and Sway, people set the shortcut [in their desktop](docs/linux.md).
+The shortcut is Ctrl + Space. If that isn’t free, KAIN Freefall tries Alt + Space and then Ctrl + Alt + Space. On GNOME with Wayland, Hyprland, niri and Sway, people set the shortcut [in their desktop](docs/linux.md).
 
 ### Rules
 
 | Rule | What must stay true |
 | --- | --- |
-| **HOME-1** | The menu only shows what works right now. While FreeFall is busy, **Stop** is at the top. If the menu window closes or its contents crash, the next click recreates it with the current choices. A late error from the old menu can’t open another one. |
+| **HOME-1** | The menu only shows what works right now. While KAIN Freefall is busy, **Stop** is at the top. If the menu window closes or its contents crash, the next click recreates it with the current choices. A late error from the old menu can’t open another one. |
 | **HOME-2** | If something is off, the way to fix it comes first. |
-| **HOME-3** | Back, Escape, Cancel, Close and a failed save keep the previous shortcut working. If another app takes those keys while you’re recording, Settings shows **Not set**. FreeFall warns you about keys already in use. Shift as the only modifier works with F1 through F24, so typing a capital letter won’t open the bar. |
-| **HOME-4** | Opening at login is your choice. FreeFall then waits quietly: no bar, no microphone, no sharing. |
-| **HOME-5** | **Quit FreeFall** really quits, including its speech and AI programs. |
-| **HOME-6** | There’s only ever one FreeFall running. Opening it again brings back the bar. |
-| **HOME-7** | On Mac, **Dock** and **Both** show the full FreeFall app icon at launch and after opening a window. **Menu bar** hides it. If the Dock can’t appear, the menu stays available. |
+| **HOME-3** | Back, Escape, Cancel, Close and a failed save keep the previous shortcut working. If another app takes those keys while you’re recording, Settings shows **Not set**. KAIN Freefall warns you about keys already in use. Shift as the only modifier works with F1 through F24, so typing a capital letter won’t open the bar. |
+| **HOME-4** | Opening at login is your choice. KAIN Freefall then waits quietly: no bar, no microphone, no sharing. |
+| **HOME-5** | **Quit KAIN Freefall** really quits, including its speech and AI programs. |
+| **HOME-6** | There’s only ever one KAIN Freefall running. Opening it again brings back the bar. |
+| **HOME-7** | On Mac, **Dock** and **Both** show the full KAIN Freefall app icon at launch and after opening a window. **Menu bar** hides it. If the Dock can’t appear, the menu stays available. |
 
 ### Screens
 
@@ -966,9 +966,9 @@ The shortcut is Ctrl + Space. If that isn’t free, FreeFall tries Alt + Space a
 
 ## When something is off
 
-Things go wrong: the internet drops, a key expires, a plan runs out. FreeFall says what happened, what still works and what to do next, in normal words.
+Things go wrong: the internet drops, a key expires, a plan runs out. KAIN Freefall says what happened, what still works and what to do next, in normal words.
 
-| What happened | What FreeFall offers |
+| What happened | What KAIN Freefall offers |
 | --- | --- |
 | The microphone is off | Turn it on. Typing still works |
 | The selected ChatGPT model can’t hear speech | Open Voice settings to turn on local transcription, or type instead |
@@ -985,10 +985,10 @@ Things go wrong: the internet drops, a key expires, a plan runs out. FreeFall sa
 
 | Rule | What must stay true |
 | --- | --- |
-| **FIX-1** | Never a dead end. Every problem offers a next step. If Ollama’s model can’t see pictures, FreeFall asks you to choose one that can. If Ollama or Studio takes more than two minutes, it suggests a smaller model or a shorter request. |
-| **FIX-2** | No error codes. Name the company or the thing, then the way out. If the local model can’t start, the steps help you with that model. A failed download has its own recovery steps. If a reply contains an error instead of an answer, FreeFall keeps the service’s raw reply private. |
+| **FIX-1** | Never a dead end. Every problem offers a next step. If Ollama’s model can’t see pictures, KAIN Freefall asks you to choose one that can. If Ollama or Studio takes more than two minutes, it suggests a smaller model or a shorter request. |
+| **FIX-2** | No error codes. Name the company or the thing, then the way out. If the local model can’t start, the steps help you with that model. A failed download has its own recovery steps. If a reply contains an error instead of an answer, KAIN Freefall keeps the service’s raw reply private. |
 | **FIX-3** | Messages and logs never contain a key. |
-| **FIX-4** | FreeFall offers another AI. It never switches for you. When Google explicitly declines Gemini because of your location, both setup and live voice explain why. You can choose another AI. |
+| **FIX-4** | KAIN Freefall offers another AI. It never switches for you. When Google explicitly declines Gemini because of your location, both setup and live voice explain why. You can choose another AI. |
 
 ### Screens
 
@@ -1009,18 +1009,18 @@ Things go wrong: the internet drops, a key expires, a plan runs out. FreeFall sa
 
 ## Updates
 
-FreeFall keeps itself up to date. Once a day it asks GitHub whether there’s a new version, downloads it in the background and installs it when you quit.
+KAIN Freefall keeps itself up to date. Once a day it asks GitHub whether there’s a new version, downloads it in the background and installs it when you quit.
 
 ### Rules
 
 | Rule | What must stay true |
 | --- | --- |
-| **UPD-1** | Before the very first check, FreeFall tells you that it will contact GitHub, and lets you turn it off. |
+| **UPD-1** | Before the very first check, KAIN Freefall tells you that it will contact GitHub, and lets you turn it off. |
 | **UPD-2** | It never restarts by itself. |
 | **UPD-3** | An update is checked before it’s installed. On a Mac and on Windows, it must also be signed by the same publisher. |
 | **UPD-4** | The check contains nothing about you, your settings or what you do. GitHub sees your IP address, as any website does. |
 | **UPD-5** | A copy that can’t replace itself, such as the Windows ZIP, offers a release link during both manual and daily checks. |
-| **UPD-6** | If the daily check fails, FreeFall doesn’t bother you. It tries again later. |
+| **UPD-6** | If the daily check fails, KAIN Freefall doesn’t bother you. It tries again later. |
 | **UPD-7** | Leaving an update notice for Settings or another request dismisses it. It never starts a download or restart, and the next manual or daily check can run. |
 
 ### Screens
@@ -1057,7 +1057,7 @@ There are four different things here, and it helps to keep them apart.
 | --- | --- |
 | **LANG-1** | All app text can be translated, including tooltips, screen reader labels and permission messages. Nothing is written straight into a screen. The Gemini Live description names who receives your voice and screen in each language. |
 | **LANG-2** | There’s room for text that’s 40% longer than English, and for languages that read from right to left. |
-| **LANG-3** | If the speech program doesn’t know your language, FreeFall says so instead of writing nonsense. |
+| **LANG-3** | If the speech program doesn’t know your language, KAIN Freefall says so instead of writing nonsense. |
 
 **Code and tests.** [i18n.js](app/i18n.js) has the translations, and [languages.js](app/languages.js) the list of languages. Tests: [i18n](test/i18n.test.js), [languages](test/languages.test.js).
 
@@ -1080,7 +1080,7 @@ There are four different things here, and it helps to keep them apart.
 
 ### What stays on your computer
 
-FreeFall keeps these in its own folder.
+KAIN Freefall keeps these in its own folder.
 
 | File | What’s in it |
 | --- | --- |
@@ -1094,11 +1094,11 @@ FreeFall keeps these in its own folder.
 
 | Rule | What must stay true |
 | --- | --- |
-| **DATA-1** | FreeFall doesn’t collect anything about how you use it. |
-| **DATA-2** | Saved keys stay in the main part of the app. Its windows can’t read them back, and apps that FreeFall opens don’t get them. |
+| **DATA-1** | KAIN Freefall doesn’t collect anything about how you use it. |
+| **DATA-2** | Saved keys stay in the main part of the app. Its windows can’t read them back, and apps that KAIN Freefall opens don’t get them. |
 | **DATA-3** | A new place that data goes to, a new permission or a new saved value is explained in SECURITY.md in the same change. |
 | **DATA-4** | The speech and AI programs inside the app only listen on your own computer, at a secret address. |
-| **DATA-5** | FreeFall’s windows can’t open other pages, and have no more access than they need. |
+| **DATA-5** | KAIN Freefall’s windows can’t open other pages, and have no more access than they need. |
 
 **Code and tests.** [providers.js](app/providers.js), [preload.js](app/preload.js), [setup-preload.js](app/setup-preload.js), [menu-preload.js](app/menu-preload.js) and [review-preload.js](app/controls/review-preload.js). Tests: [preload](test/preload.test.js), [provider environment](test/provider-environment.test.js), [Codex environment](test/codex-environment.test.js).
 
@@ -1112,7 +1112,7 @@ FreeFall keeps these in its own folder.
 | Sends clicks and keys with | macOS itself | Windows itself | `xdotool` on X11, `wlrctl` and `wtype` on Hyprland, the system’s portal on GNOME |
 | Reads button names with | Accessibility | UI Automation | AT-SPI, on X11 |
 
-On Windows, a small signed program inside FreeFall reads and presses other apps’ buttons. It’s ready when the app is, so nothing has to be put together on the person’s computer first.
+On Windows, a small signed program inside KAIN Freefall reads and presses other apps’ buttons. It’s ready when the app is, so nothing has to be put together on the person’s computer first.
 
 The published Windows download is x64. The [Windows ARM check](.github/workflows/windows-arm.yml) builds a separate development package on Windows 11 ARM. It checks the processor type of the app, input library and both local servers before testing speech and a question about a sample picture. It does not publish an installer. The x64 package keeps its second speech program for older PCs.
 
@@ -1121,8 +1121,8 @@ The published Windows download is x64. The [Windows ARM check](.github/workflows
 | Desktop | What works |
 | --- | --- |
 | X11 | Everything that Linux has |
-| Hyprland and Omarchy | FreeFall starts its windows on X11, while native Wayland tools handle input and capture. One display. No numbers, and people set their own shortcuts |
-| GNOME with Wayland | FreeFall starts its windows on X11 and uses the system portal for sharing. The AppImage starts its replacement before exiting so the app can open after the first mount goes away. GNOME asks before sharing and shows an indicator. No numbers |
+| Hyprland and Omarchy | KAIN Freefall starts its windows on X11, while native Wayland tools handle input and capture. One display. No numbers, and people set their own shortcuts |
+| GNOME with Wayland | KAIN Freefall starts its windows on X11 and uses the system portal for sharing. The AppImage starts its replacement before exiting so the app can open after the first mount goes away. GNOME asks before sharing and shows an indicator. No numbers |
 | niri and Sway | An experiment with four commands: `scroll`, `screenshot`, `open` and `label` |
 
 [How to set up each Linux desktop](docs/linux.md)
@@ -1131,7 +1131,7 @@ The published Windows download is x64. The [Windows ARM check](.github/workflows
 
 ## How the app is put together
 
-FreeFall is an [Electron](https://www.electronjs.org) app in plain JavaScript. There’s no framework and no build step for the code. One main process decides and acts. The windows only show things and report what you pressed.
+KAIN Freefall is an [Electron](https://www.electronjs.org) app in plain JavaScript. There’s no framework and no build step for the code. One main process decides and acts. The windows only show things and report what you pressed.
 
 ```mermaid
 flowchart LR
@@ -1194,7 +1194,7 @@ flowchart LR
 | Check | What it does | When |
 | --- | --- | --- |
 | `npm run check` | Formatting and all automated tests, with pretend desktops and pretend AIs | Every code change |
-| `npm run smoke` | Opens real FreeFall windows with simulated displays. Checks screen selection, delayed capture and Stop with [two screens](scripts/screen-fixture.js). Doesn’t contact an AI | Anything people see, or that touches the desktop |
+| `npm run smoke` | Opens real KAIN Freefall windows with simulated displays. Checks screen selection, delayed capture and Stop with [two screens](scripts/screen-fixture.js). Doesn’t contact an AI | Anything people see, or that touches the desktop |
 | `npm run smoke:browser` | Waits for the local page to render. Checks isolation, named controls, missing previews, refusal, page changes, Stop and cleanup | Each desktop CI run |
 | `npm run bench:scroll` | [Scroll made-up pages](docs/desktop-benchmarks.md#scrolling) in a hidden window. Real scrolls must be noticed, and nothing else may count as one | Each desktop CI run |
 | [X11 screen check](scripts/x11-capture.js) | Open and release a stream twice and verify that both colored panels swap sides on a fresh 1920 × 1200 virtual display | Trusted builds on GitHub-hosted Linux |
@@ -1204,11 +1204,11 @@ flowchart LR
 | `npm run test:voice` | [How well it hears spoken requests](docs/fast-voice.md) in a quiet and a noisy room, and what interrupts it. Needs the built speech server and a Mac’s voices | Changes to voice |
 | `npm run test:understanding` | [How well a real AI carries out everyday tasks](docs/desktop-benchmarks.md#everyday-tasks-with-a-real-ai) in stand-in apps. Uses your ChatGPT plan | Changes to what the AI is told, run by hand |
 | `npm run audit:deps` | Checks the packages we depend on | Changes to packages |
-| `npm run pack` | Builds the app on your computer, as **FreeFall Dev** | Changes to packaging |
+| `npm run pack` | Builds the app on your computer, as **KAIN Freefall Dev** | Changes to packaging |
 
 Every pull request runs these on Mac, Windows and Linux. The same job builds the app and, on Mac and Windows, tries the packaged speech and AI programs. A build command that exits unsuccessfully or is killed must fail the build. The [daily report test](docs/desktop-benchmarks.md#daily-report) sends synthetic speech through Whisper and checks the resulting draft in a hidden editor. Linux builds the same pinned speech server for this test only. Linux downloads still require a separate local speech server for transcription.
 
-What automated tests can’t tell us is how FreeFall feels on a real computer: your microphone, your display, your apps. That’s why a report such as “I tried this on Windows 11 and it worked” is so useful.
+What automated tests can’t tell us is how KAIN Freefall feels on a real computer: your microphone, your display, your apps. That’s why a report such as “I tried this on Windows 11 and it worked” is so useful.
 
 For a release, the Mac and Windows downloads are signed, the Mac one is also checked by Apple, and [a separate job](.github/workflows/verify-downloads.yml) downloads what was published and checks it. On the official hosted desktops, the checks compare the downloaded app code and assets with the release source and verify startup. The [release task test](scripts/test-release.sh) runs the hidden editor scenario with the downloaded speech server on Mac and Windows and a separate test server on Linux. Only the maintainer publishes releases. [Every step](CONTRIBUTING.md#package-a-build)
 
@@ -1228,11 +1228,11 @@ Things we know about. [The roadmap](ROADMAP.md) says what comes next, and [the o
 | The tile you drag into System Settings stays at the bottom of the screen. It should follow the window | [Permissions](#permissions) |
 | The cursor and highlight ring from the design aren’t built. The pointer mark does both jobs | [Pointing things out](#pointing-things-out) |
 | Numbers, and finding a button by its name, don’t work on Wayland | [Numbers](#numbers) |
-| FreeFall sees just one display at a time, and needs a new picture for a window on another one. GNOME shares the display picked in its dialog. Hyprland needs a single one | [Seeing the screen](#seeing-the-screen) |
+| KAIN Freefall sees just one display at a time, and needs a new picture for a window on another one. GNOME shares the display picked in its dialog. Hyprland needs a single one | [Seeing the screen](#seeing-the-screen) |
 
 ## Your first day
 
-1. **Use it.** [Download FreeFall](README.md#download), go through setup and do the three practice tasks. Then try “Show numbers”, and press Stop in the middle of something.
+1. **Use it.** [Download KAIN Freefall](README.md#download), go through setup and do the three practice tasks. Then try “Show numbers”, and press Stop in the middle of something.
 2. **Read [what happens when you ask for something](#what-happens-when-you-ask-for-something)** and [asking first](#asking-first). Those two explain most decisions in the code.
 3. **Look through [every screen](design/SCREENS.md)**, or open [the prototype](design/prototype.html) in your browser and click around.
 4. **Run it yourself.** You need Node.js 24. [CONTRIBUTING.md](CONTRIBUTING.md#run-a-local-copy) has the commands.
@@ -1244,20 +1244,20 @@ Things we know about. [The roadmap](ROADMAP.md) says what comes next, and [the o
 
 | Word | What we mean |
 | --- | --- |
-| Bar | The small strip where you talk or type to FreeFall |
-| Built-in command | A request FreeFall understands without an AI |
+| Bar | The small strip where you talk or type to KAIN Freefall |
+| Built-in command | A request KAIN Freefall understands without an AI |
 | Batch | The 1 to 8 steps an AI sends at once |
-| Step or action | One thing FreeFall does, such as a click |
+| Step or action | One thing KAIN Freefall does, such as a click |
 | Question, review or approval | The window that asks before something that matters. The code says review |
 | Mark | A label, box or line on your screen. It never clicks |
 | Overlay | The see-through window that marks are drawn in |
-| Control | A button, link, tab or similar that FreeFall knows by name |
+| Control | A button, link, tab or similar that KAIN Freefall knows by name |
 | Frame | One picture of the screen |
 | Live conversation | An AI that hears you directly and follows along |
-| Connection or provider | The AI you chose, and how FreeFall reaches it. The code says both |
+| Connection or provider | The AI you chose, and how KAIN Freefall reaches it. The code says both |
 | Connector | OpenAI’s Codex program, which handles signing in with ChatGPT |
 | Driver | The code that sends clicks and keys on one system |
-| Takeover | You open the bar or use an input the task needs, so FreeFall pauses |
+| Takeover | You open the bar or use an input the task needs, so KAIN Freefall pauses |
 
 ## Keeping this guide true
 

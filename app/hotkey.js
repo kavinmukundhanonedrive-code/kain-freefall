@@ -91,7 +91,7 @@ async function conflict(value, platform = process.platform, run) {
 }
 
 const standards = ["Control+Space", "Alt+Space", "Control+Alt+Space"];
-// Holds the one shortcut that opens FreeFall from any app.
+// Holds the one shortcut that opens KAIN Freefall from any app.
 class Hotkey {
   constructor(globalShortcut, toggle, { platform, run } = {}) {
     Object.assign(this, { globalShortcut, toggle, platform, run });

@@ -49,7 +49,7 @@ function Test-Launch([string]$Scenario, [string]$Failure) {
     $mock = [pscustomobject]@{
       HasExited = $false
       MainWindowHandle = [IntPtr]1
-      MainWindowTitle = if ($Scenario -eq 'NoWindow') { '' } else { 'FreeFall' }
+      MainWindowTitle = if ($Scenario -eq 'NoWindow') { '' } else { 'KAIN Freefall' }
       Modules = @([pscustomobject]@{ FileName = if ($Scenario -eq 'WrongModule') { 'other' } else { $koffi } })
     }
     $mock | Add-Member ScriptMethod Refresh {}
@@ -88,7 +88,7 @@ try {
   [IO.Directory]::CreateDirectory((Join-Path $fixture (Split-Path $speech))) | Out-Null
   [IO.Directory]::CreateDirectory((Join-Path $fixture 'resources\llama')) | Out-Null
   [IO.Directory]::CreateDirectory((Join-Path $fixture 'resources\controls')) | Out-Null
-  foreach ($name in 'FreeFall.exe', 'dxcompiler.dll', 'ffmpeg.dll', 'FreeFall_wer.dll',
+  foreach ($name in 'KAIN Freefall.exe', 'dxcompiler.dll', 'ffmpeg.dll', 'FreeFall_wer.dll',
                      'vk_swiftshader.dll', 'vulkan-1.dll', $speech,
                      'resources\whisper\whisper-server-compat.exe',
                      'resources\llama\llama-server.exe',
@@ -97,7 +97,7 @@ try {
   }
   Set-Content -LiteralPath (Join-Path $fixture 'd3dcompiler_47.dll') -Value 'Vendor'
   & $verify -Path $fixture
-  & $verify -Path (Join-Path $fixture 'FreeFall.exe')
+  & $verify -Path (Join-Path $fixture 'KAIN Freefall.exe')
   Test-Launch 'Ready'
   if ($IsWindows) {
     Test-Launch 'BriefLock'

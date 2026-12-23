@@ -1,14 +1,42 @@
 const korean = {
+  "Local first, Gemini for hard tasks": "로컬 우선, 어려운 작업은 Gemini",
+  "Gemini is on": "Gemini 켜짐",
+  "Gemini is off": "Gemini 꺼짐",
+  "Runs on {computer} with Ollama.": "Ollama로 {computer}에서 실행됩니다.",
+  "Ollama model": "Ollama 모델",
+  "Speech to text": "음성을 텍스트로",
+  "Google API key": "Google API 키",
+  "Key saved. Paste to replace it.": "키가 저장됨. 바꾸려면 붙여넣으세요.",
+  "Paste a Google API key": "Google API 키 붙여넣기",
+  "Requests stay here. With Gemini on, coding and other hard ones go to Google with your screen and recent messages.":
+    "요청은 이 컴퓨터에서 처리됩니다. Gemini를 켜면 코딩 등 어려운 요청은 화면과 최근 메시지와 함께 Google로 전송됩니다.",
+  "Send hard tasks to Gemini": "어려운 작업을 Gemini로 보내기",
+  "Needs a Google API key": "Google API 키 필요",
+  "Set up local AI": "로컬 AI 설정",
+  Starting: "시작하는 중",
+  "Not available here": "여기서는 사용할 수 없음",
+  "Downloading…": "다운로드 중…",
+  "Asking Gemini…": "Gemini에게 묻는 중…",
+  "Answered by Gemini": "Gemini가 답함",
+  "Enter your Google API key.": "Google API 키를 입력하세요.",
+  "Install Ollama from ollama.com, open it, then try again.":
+    "ollama.com에서 Ollama를 설치하고 실행한 다음 다시 시도하세요.",
+  "There isn’t enough free space. Free some, then try again.":
+    "저장 공간이 부족합니다. 공간을 확보한 다음 다시 시도하세요.",
+  "A file didn’t arrive intact. Try again.":
+    "파일이 온전히 다운로드되지 않았습니다. 다시 시도하세요.",
+  "The download stopped. Check Ollama and your internet connection, then try again.":
+    "다운로드가 중단되었습니다. Ollama와 인터넷 연결을 확인한 다음 다시 시도하세요.",
   "Paused · Open the app in Wayland mode to type.":
     "일시 정지 · 입력하려면 앱을 Wayland 모드로 여세요.",
-  "FreeFall checks one picture of your screen on this computer, then discards it.":
-    "FreeFall가 이 컴퓨터에서 화면을 한 번 캡처해 확인한 뒤 삭제합니다.",
+  "KAIN Freefall checks one picture of your screen on this computer, then discards it.":
+    "KAIN Freefall이 이 컴퓨터에서 화면을 한 번 캡처해 확인한 뒤 삭제합니다.",
   "Check screen": "화면 확인",
   "Replace text in “{name}”?": "“{name}”의 텍스트를 바꿀까요?",
   "Choose an option for “{name}”?": "“{name}”의 항목을 선택할까요?",
   "Inside “{scope}”.": "“{scope}” 안에 있습니다.",
-  "FreeFall couldn’t confirm the change. Check the page before continuing.":
-    "FreeFall에서 변경 사항을 확인할 수 없습니다. 계속하기 전에 페이지를 확인하세요.",
+  "KAIN Freefall couldn’t confirm the change. Check the page before continuing.":
+    "KAIN Freefall에서 변경 사항을 확인할 수 없습니다. 계속하기 전에 페이지를 확인하세요.",
   "Open a site first. Type “open browser” followed by its https:// address.":
     "먼저 사이트를 여세요. “open browser” 뒤에 https:// 주소를 입력하세요.",
   "Keep one matching control in view and check its name.":
@@ -29,8 +57,8 @@ const korean = {
   "Workflow draft discarded.": "워크플로 초안을 삭제했습니다.",
   "That name is taken. Change it or press Escape to discard the draft.":
     "이미 사용 중인 이름입니다. 이름을 바꾸거나 Esc 키를 눌러 초안을 삭제하세요.",
-  "Couldn’t save the workflow. Check that FreeFall can write to its data folder.":
-    "워크플로를 저장할 수 없습니다. FreeFall에 데이터 폴더 쓰기 권한이 있는지 확인하세요.",
+  "Couldn’t save the workflow. Check that KAIN Freefall can write to its data folder.":
+    "워크플로를 저장할 수 없습니다. KAIN Freefall에 데이터 폴더 쓰기 권한이 있는지 확인하세요.",
   "Check the name and steps. Use {{text}} for typing. Escape discards the draft.":
     "이름과 단계를 확인하세요. 입력할 내용에는 {{text}}를 사용하세요. Esc 키를 누르면 초안이 삭제됩니다.",
   "Type commands, then “review workflow”. Text and clicks become placeholders. Escape discards the draft.":
@@ -50,8 +78,8 @@ const korean = {
   Cancelled: "취소했습니다",
   "Paused · Waiting for a new screen.":
     "일시 정지 · 새 화면을 기다리고 있습니다.",
-  "FreeFall did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
-    "FreeFall가 첫 부분을 했지만 끝났는지 알 수 없습니다. 화면을 확인한 뒤 다음 단계를 요청하세요.",
+  "KAIN Freefall did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
+    "KAIN Freefall이 첫 부분을 했지만 끝났는지 알 수 없습니다. 화면을 확인한 뒤 다음 단계를 요청하세요.",
   "Your voice and the screen with the active window go to {service} until you stop.":
     "중지할 때까지 음성과 활성 창이 있는 화면이 {service}에 전송됩니다.",
   "Your voice and the screen with the active window go to {service} until you stop. This can cost money.":
@@ -61,19 +89,20 @@ const korean = {
   "Encrypted on {computer}. Only ever sent to Google. On its free plan, Google may use what you send to improve its products.":
     "{computer}에 암호화되어 저장됩니다. Google로만 전송됩니다. 무료 요금제에서는 Google이 전송된 내용을 제품 개선에 사용할 수 있습니다.",
   "Checking for updates…": "업데이트 확인 중…",
-  "FreeFall is up to date": "FreeFall가 최신 버전입니다",
+  "KAIN Freefall is up to date": "KAIN Freefall이 최신 버전입니다",
   "You’re running {version}. No newer compatible download is available.":
     "현재 버전은 {version}입니다. 호환되는 새 버전이 없습니다.",
-  "FreeFall {version} is available":
-    "FreeFall {version}을(를) 사용할 수 있습니다",
+  "KAIN Freefall {version} is available":
+    "KAIN Freefall {version}을(를) 사용할 수 있습니다",
   "Current version {version}. Download the update now? You’ll choose when to restart.":
     "현재 버전은 {version}입니다. 지금 업데이트를 다운로드할까요? 다시 시작할 시점은 직접 정할 수 있습니다.",
   "Current version {version}. Open the release page to update this installation manually.":
     "현재 버전은 {version}입니다. 릴리스 페이지를 열어 직접 업데이트하세요.",
   "Update downloaded": "업데이트 다운로드 완료",
-  "Stop what FreeFall is doing, then check for updates again to restart.":
-    "FreeFall의 작업을 중지한 뒤 업데이트를 다시 확인하여 재시작하세요.",
-  "FreeFall {version} is ready": "FreeFall {version}이(가) 준비되었습니다",
+  "Stop what KAIN Freefall is doing, then check for updates again to restart.":
+    "KAIN Freefall의 작업을 중지한 뒤 업데이트를 다시 확인하여 재시작하세요.",
+  "KAIN Freefall {version} is ready":
+    "KAIN Freefall {version}이(가) 준비되었습니다",
   "A session is active": "작업이 진행 중입니다",
   "Stop the session before restarting.":
     "다시 시작하기 전에 작업을 중지하세요.",
@@ -95,14 +124,14 @@ const korean = {
   "Needs to see the screen and answer quickly":
     "화면을 보고 빠르게 답할 수 있어야 합니다",
   "Connecting ChatGPT": "ChatGPT 연결 중",
-  "FreeFall handles each of these for you.":
-    "FreeFall가 모두 알아서 처리합니다.",
+  "KAIN Freefall handles each of these for you.":
+    "KAIN Freefall이 모두 알아서 처리합니다.",
   "{done} of {total} MB": "{done} / {total}MB",
   "{done} of {total} GB": "{done} / {total}GB",
   Added: "추가됨",
   "ChatGPT is connected": "ChatGPT가 연결되었습니다",
-  "FreeFall picked {model}. You can change it in Settings.":
-    "FreeFall가 {model}을(를) 선택했습니다. 설정에서 바꿀 수 있습니다.",
+  "KAIN Freefall picked {model}. You can change it in Settings.":
+    "KAIN Freefall이 {model}을(를) 선택했습니다. 설정에서 바꿀 수 있습니다.",
   "Enough memory": "메모리 충분",
   "Enough storage": "저장 공간 충분",
   "Good at questions and simple steps. ChatGPT does better at longer tasks.":
@@ -121,26 +150,26 @@ const korean = {
     "다운로드가 중단되었습니다. 받은 내용은 보관됩니다. 인터넷 연결을 확인한 뒤 계속하세요.",
   "Check again": "다시 확인",
   Resume: "이어받기",
-  "This needs the FreeFall app for macOS or Windows. Connect Ollama or another server instead.":
-    "macOS 또는 Windows용 FreeFall 앱이 필요합니다. 대신 Ollama나 다른 서버를 연결하세요.",
+  "This needs the KAIN Freefall app for macOS or Windows. Connect Ollama or another server instead.":
+    "macOS 또는 Windows용 KAIN Freefall 앱이 필요합니다. 대신 Ollama나 다른 서버를 연결하세요.",
   "This model needs more memory than {computer} has. ChatGPT or an API key works well here.":
     "이 모델에는 {computer}보다 많은 메모리가 필요합니다. ChatGPT나 API 키를 사용하면 잘 작동합니다.",
   "Paste a key": "키 붙여넣기",
   "Checking…": "확인 중…",
   "Not accepted": "승인되지 않음",
-  "Encrypted on {computer}. Only ever sent to {service}, never to FreeFall.":
-    "{computer}에 암호화되어 저장됩니다. {service}(으)로만 전송되며 FreeFall로는 전송되지 않습니다.",
+  "Encrypted on {computer}. Only ever sent to {service}, never to KAIN Freefall.":
+    "{computer}에 암호화되어 저장됩니다. {service}(으)로만 전송되며 KAIN Freefall로는 전송되지 않습니다.",
   "Encrypted on {computer}. Only ever sent to the service it belongs to.":
     "{computer}에 암호화되어 저장됩니다. 키를 발급한 서비스로만 전송됩니다.",
   "A few services use keys like this. Which one is yours from?":
     "이런 형식의 키를 쓰는 서비스가 여러 곳 있습니다. 어디에서 발급받으셨나요?",
-  "FreeFall doesn’t recognize this key. It works with keys from":
-    "FreeFall에서 인식할 수 없는 키입니다. 다음 서비스의 키를 지원합니다",
+  "KAIN Freefall doesn’t recognize this key. It works with keys from":
+    "KAIN Freefall에서 인식할 수 없는 키입니다. 다음 서비스의 키를 지원합니다",
   "Works with keys from these. Choose one to get a key.":
     "다음 서비스의 키를 지원합니다. 선택하면 키를 발급받을 수 있습니다.",
   "Paste your API key": "API 키를 붙여넣으세요",
-  "FreeFall works out who it’s from and suggests a model. You’ll find more in Settings.":
-    "FreeFall가 발급처를 확인하고 모델을 추천합니다. 설정에서 더 많은 모델을 볼 수 있습니다.",
+  "KAIN Freefall works out who it’s from and suggests a model. You’ll find more in Settings.":
+    "KAIN Freefall이 발급처를 확인하고 모델을 추천합니다. 설정에서 더 많은 모델을 볼 수 있습니다.",
   "Server address": "서버 주소",
   "Key, only if your server needs one": "키(서버에서 요구하는 경우에만)",
   Connect: "연결",
@@ -163,10 +192,10 @@ const korean = {
     "응답이 없습니다. 서버가 켜져 있고 다른 컴퓨터의 연결을 허용하며 같은 네트워크에 있는지 확인하세요.",
   "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.":
     "Ollama, LM Studio, vLLM처럼 OpenAI API를 지원하는 서버라면 모두 사용할 수 있습니다.",
-  "Off. FreeFall can explain and point, but can’t click.":
-    "꺼짐. FreeFall가 설명하고 가리킬 수는 있지만 클릭할 수는 없습니다.",
-  "Off. FreeFall can’t find things on your screen.":
-    "꺼짐. FreeFall가 화면에서 항목을 찾을 수 없습니다.",
+  "Off. KAIN Freefall can explain and point, but can’t click.":
+    "꺼짐. KAIN Freefall이 설명하고 가리킬 수는 있지만 클릭할 수는 없습니다.",
+  "Off. KAIN Freefall can’t find things on your screen.":
+    "꺼짐. KAIN Freefall이 화면에서 항목을 찾을 수 없습니다.",
   "Continue for now": "일단 계속",
   "Open System Settings": "시스템 설정 열기",
   "Choose a screen": "화면 선택",
@@ -199,7 +228,7 @@ const korean = {
   "No AI yet.": "아직 AI가 없습니다.",
   "Screen access": "화면 접근",
   "Screen access is off.": "화면 접근이 꺼져 있습니다.",
-  "FreeFall is ready": "FreeFall가 준비되었습니다",
+  "KAIN Freefall is ready": "KAIN Freefall이 준비되었습니다",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "필요할 때 {keys}를 누르세요. 메뉴 막대와 Dock에도 있습니다.",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
@@ -207,7 +236,7 @@ const korean = {
   "Open it from the tray whenever you need it.": "필요할 때 트레이에서 여세요.",
   "Open it from the menu bar whenever you need it.":
     "필요할 때 메뉴 막대에서 여세요.",
-  "Start using FreeFall": "FreeFall 시작하기",
+  "Start using KAIN Freefall": "KAIN Freefall 시작하기",
   "Voice couldn’t start. You can skip this and type, then try again later.":
     "음성을 시작할 수 없습니다. 건너뛰고 입력한 뒤 나중에 다시 시도할 수 있습니다.",
   "Heard {words}. Now try {phrase}.":
@@ -218,19 +247,20 @@ const korean = {
   "There it is": "바로 이것입니다",
   "Same keys to hide it. You can pick a different shortcut in Settings.":
     "같은 키를 누르면 숨겨집니다. 설정에서 다른 단축키를 선택할 수 있습니다.",
-  "No answer, so FreeFall stopped": "응답이 없어 FreeFall가 중지했습니다",
+  "No answer, so KAIN Freefall stopped":
+    "응답이 없어 KAIN Freefall이 중지했습니다",
   Stopped: "중지됨",
-  "FreeFall waits 24 seconds, then cancels to be safe.":
-    "FreeFall는 24초 동안 기다린 뒤 안전을 위해 취소합니다.",
+  "KAIN Freefall waits 24 seconds, then cancels to be safe.":
+    "KAIN Freefall은 24초 동안 기다린 뒤 안전을 위해 취소합니다.",
   "Everything is still as it was, in case you cancelled by accident.":
     "모든 것이 그대로입니다. 실수로 취소했다면 다시 시도하세요.",
   Discard: "그만두기",
   "Ask me again": "다시 물어보기",
   "Did that work?": "제대로 되었나요?",
-  "FreeFall couldn’t confirm the result. It stopped to avoid a second click.":
-    "FreeFall가 결과를 확인하지 못했습니다. 두 번 클릭하지 않도록 멈췄습니다.",
+  "KAIN Freefall couldn’t confirm the result. It stopped to avoid a second click.":
+    "KAIN Freefall이 결과를 확인하지 못했습니다. 두 번 클릭하지 않도록 멈췄습니다.",
   "Look again": "다시 보기",
-  "Getting FreeFall {version}": "FreeFall {version} 받는 중",
+  "Getting KAIN Freefall {version}": "KAIN Freefall {version} 받는 중",
   "It restarts in a few seconds and keeps your settings.":
     "몇 초 안에 다시 시작되며 설정은 유지됩니다.",
   Restart: "다시 시작",
@@ -248,7 +278,7 @@ const korean = {
   "Connecting to ChatGPT": "ChatGPT에 연결 중",
   "There isn’t enough free space for the ChatGPT connector.":
     "ChatGPT 연결 프로그램을 설치할 공간이 부족합니다.",
-  "The ChatGPT connector didn’t arrive intact, so FreeFall threw it away. Try again.":
+  "The ChatGPT connector didn’t arrive intact, so KAIN Freefall threw it away. Try again.":
     "ChatGPT 연결 프로그램이 온전하게 다운로드되지 않아 삭제했습니다. 다시 시도하세요.",
   "The ChatGPT connector couldn’t be downloaded. Check your internet connection.":
     "ChatGPT 연결 프로그램을 다운로드할 수 없습니다. 인터넷 연결을 확인하세요.",
@@ -258,10 +288,11 @@ const korean = {
   "Sign-in cancelled.": "로그인이 취소되었습니다.",
   "Turn on Voice first.": "먼저 음성을 켜세요.",
   "That setting couldn’t be changed.": "이 설정을 변경할 수 없습니다.",
-  "FreeFall couldn’t see the screen.": "FreeFall가 화면을 볼 수 없습니다.",
-  "FreeFall couldn’t see the screen. Check screen capture in Windows Settings.":
-    "FreeFall가 화면을 볼 수 없습니다. Windows 설정에서 화면 캡처를 확인하세요.",
-  "FreeFall can’t turn this language into text on this computer yet. Type instead, or choose another language.":
+  "KAIN Freefall couldn’t see the screen.":
+    "KAIN Freefall이 화면을 볼 수 없습니다.",
+  "KAIN Freefall couldn’t see the screen. Check screen capture in Windows Settings.":
+    "KAIN Freefall이 화면을 볼 수 없습니다. Windows 설정에서 화면 캡처를 확인하세요.",
+  "KAIN Freefall can’t turn this language into text on this computer yet. Type instead, or choose another language.":
     "아직 이 컴퓨터에서 이 언어를 텍스트로 변환할 수 없습니다. 대신 입력하거나 다른 언어를 선택하세요.",
   "Your plan has no model that can see the screen yet.":
     "현재 요금제에는 화면을 볼 수 있는 모델이 없습니다.",
@@ -310,12 +341,13 @@ const korean = {
   "Your server": "내 서버",
   "On-device AI": "기기 내 AI",
   "Use another AI": "다른 AI 사용",
-  "FreeFall can’t hear you": "FreeFall가 들을 수 없습니다",
-  "Check that the microphone is on and that FreeFall may use it. You can still type.":
-    "마이크가 켜져 있고 FreeFall가 사용할 수 있는지 확인하세요. 계속 입력할 수 있습니다.",
-  "FreeFall isn’t allowed to click": "FreeFall에 클릭 권한이 없습니다",
-  "Turn on “Click and type” and FreeFall will finish this for you.":
-    "“클릭 및 입력”을 켜면 FreeFall가 마무리합니다.",
+  "KAIN Freefall can’t hear you": "KAIN Freefall이 들을 수 없습니다",
+  "Check that the microphone is on and that KAIN Freefall may use it. You can still type.":
+    "마이크가 켜져 있고 KAIN Freefall이 사용할 수 있는지 확인하세요. 계속 입력할 수 있습니다.",
+  "KAIN Freefall isn’t allowed to click":
+    "KAIN Freefall에 클릭 권한이 없습니다",
+  "Turn on “Click and type” and KAIN Freefall will finish this for you.":
+    "“클릭 및 입력”을 켜면 KAIN Freefall이 마무리합니다.",
   "Windows blocked this step": "Windows에서 이 단계를 차단했습니다",
   "This can happen in apps running as administrator. Check the result and finish this step before you carry on.":
     "관리자 권한으로 실행 중인 앱에서 이런 일이 생길 수 있습니다. 결과를 확인하고 이 단계를 직접 마친 뒤 계속하세요.",
@@ -376,14 +408,15 @@ const korean = {
   "Tells you in plain words, and what to do next.":
     "쉬운 말로 설명하고 다음에 할 일을 알려 줍니다.",
   "You’re in control": "언제나 직접 제어합니다",
-  "Say or press Stop at any time to end what FreeFall is doing.":
-    "언제든지 ‘중지’라고 말하거나 눌러 FreeFall의 작업을 끝낼 수 있습니다.",
+  "Say or press Stop at any time to end what KAIN Freefall is doing.":
+    "언제든지 ‘중지’라고 말하거나 눌러 KAIN Freefall의 작업을 끝낼 수 있습니다.",
   "Some access is still off": "일부 권한이 아직 꺼져 있습니다",
   "You can turn it on now, or carry on and do it later.":
     "지금 켜거나 일단 계속하고 나중에 켤 수 있습니다.",
-  "Let FreeFall help on screen": "FreeFall가 화면에서 도울 수 있게 해 주세요",
-  "macOS asks you to allow two things. Drag FreeFall into each list and you’re done.":
-    "macOS에서 두 가지를 허용해야 합니다. 각 목록에 FreeFall를 끌어다 놓으면 끝입니다.",
+  "Let KAIN Freefall help on screen":
+    "KAIN Freefall이 화면에서 도울 수 있게 해 주세요",
+  "macOS asks you to allow two things. Drag KAIN Freefall into each list and you’re done.":
+    "macOS에서 두 가지를 허용해야 합니다. 각 목록에 KAIN Freefall을 끌어다 놓으면 끝입니다.",
   "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.":
     "데스크톱에서 한 번 묻습니다. 화면을 선택하고 원격 상호작용을 켠 뒤 공유를 누르세요.",
   "This one happens on your real computer, and it’s easy to undo.":
@@ -393,13 +426,13 @@ const korean = {
   "How do I make text bigger?": "글자를 크게 하려면 어떻게 해?",
   "Ask how, and it shows you where to click.":
     "방법을 물으면 클릭할 곳을 보여 줍니다.",
-  "Click it yourself, or ask FreeFall to do it.":
-    "직접 클릭하거나 FreeFall에게 부탁하세요.",
+  "Click it yourself, or ask KAIN Freefall to do it.":
+    "직접 클릭하거나 KAIN Freefall에게 부탁하세요.",
   "Before it moves, sends or buys anything, it checks with you.":
     "무언가를 옮기거나 보내거나 구매하기 전에 먼저 확인합니다.",
   "That’s all it takes": "이게 전부입니다",
-  "FreeFall always asks before a step like that.":
-    "FreeFall는 이런 단계 전에 항상 확인합니다.",
+  "KAIN Freefall always asks before a step like that.":
+    "KAIN Freefall은 이런 단계 전에 항상 확인합니다.",
   "Menu bar": "메뉴 막대",
   Dock: "Dock",
   Tray: "트레이",
@@ -411,8 +444,8 @@ const korean = {
   "Then “Click 6”": "그런 다음 “Click 6”",
   "To the clipboard": "클립보드로",
   "Seconds of video": "초 길이의 영상",
-  "The local model isn’t part of this version of FreeFall.":
-    "이 버전의 FreeFall에는 로컬 모델이 포함되어 있지 않습니다.",
+  "The local model isn’t part of this version of KAIN Freefall.":
+    "이 버전의 KAIN Freefall에는 로컬 모델이 포함되어 있지 않습니다.",
   "I couldn’t locate that control.": "해당 항목을 찾을 수 없습니다.",
   "Ask a follow-up…": "이어서 질문하기…",
   Send: "보내기",
@@ -420,15 +453,16 @@ const korean = {
   OK: "확인",
   "Recording, {now} of {total}": "녹화 중, {now} / {total}",
   Answering: "답변 중",
-  "Press + below the list, then choose FreeFall. Finder shows where it is.":
-    "목록 아래의 +를 누르고 FreeFall를 선택하세요. Finder에서 위치를 보여 줍니다.",
-  "Drag FreeFall into the list": "FreeFall를 목록으로 끌어다 놓으세요",
+  "Press + below the list, then choose KAIN Freefall. Finder shows where it is.":
+    "목록 아래의 +를 누르고 KAIN Freefall을 선택하세요. Finder에서 위치를 보여 줍니다.",
+  "Drag KAIN Freefall into the list":
+    "KAIN Freefall을 목록으로 끌어다 놓으세요",
   "This turns on “Click and type”. Your Mac may ask for Touch ID.":
     "“클릭 및 입력”이 켜집니다. Mac에서 Touch ID를 요청할 수 있습니다.",
   "This turns on “See your screen”. If your Mac offers “Quit & Reopen”, choose it.":
     "“화면 보기”가 켜집니다. Mac에 “종료 후 다시 열기”가 나오면 선택하세요.",
   "Not now": "나중에",
-  "Add FreeFall to the list": "FreeFall를 목록에 추가",
+  "Add KAIN Freefall to the list": "KAIN Freefall을 목록에 추가",
   "A key is still held down. Press Ctrl, Shift and Alt once, then choose Carry on.":
     "키가 계속 눌려 있습니다. Ctrl, Shift, Alt를 한 번씩 누른 다음 계속하기를 선택하세요.",
   "Paused. You took over.": "일시 정지됨. 직접 조작하셨습니다.",
@@ -436,8 +470,8 @@ const korean = {
   "Carry on": "계속하기",
   Later: "나중에",
   "You can keep working.": "계속 작업하셔도 됩니다.",
-  "FreeFall asks again": "FreeFall가 다시 확인을 요청합니다",
-  "FreeFall asks less now": "FreeFall가 이제 덜 묻습니다",
+  "KAIN Freefall asks again": "KAIN Freefall이 다시 확인을 요청합니다",
+  "KAIN Freefall asks less now": "KAIN Freefall이 이제 덜 묻습니다",
   "It checks with you only when it matters, like before paying or deleting. You can go back to approving every step.":
     "결제나 삭제처럼 중요한 작업 전에만 확인합니다. 모든 단계를 승인하는 방식으로 되돌릴 수 있습니다.",
   "You switched AI, so it checks with you before anything that matters.":
@@ -462,7 +496,7 @@ const korean = {
   "Try again": "다시 시도",
   "Looking at your screen": "화면을 보는 중",
   "Couldn’t find that on your screen.": "화면에서 찾을 수 없습니다.",
-  "Ask FreeFall": "FreeFall에게 요청",
+  "Ask KAIN Freefall": "KAIN Freefall에게 요청",
   "Stop listening": "듣기 중지",
   "Settings…": "설정…",
   "Check for updates": "업데이트 확인",
@@ -498,7 +532,7 @@ const korean = {
   "Everything is on": "모두 켜져 있습니다",
   Shortcut: "단축키",
   "Not set": "설정되지 않음",
-  "Show FreeFall in": "FreeFall 표시 위치",
+  "Show KAIN Freefall in": "KAIN Freefall 표시 위치",
   Both: "둘 다",
   "Open at login": "로그인할 때 열기",
   More: "더 보기",
@@ -537,7 +571,7 @@ const korean = {
     "새 AI가 작동할 때까지 현재 AI가 유지됩니다.",
   "Say it instead of typing": "입력하는 대신 말하세요",
   "You can still type": "계속 입력할 수 있습니다",
-  "Start listening when FreeFall opens": "FreeFall를 열 때 듣기 시작",
+  "Start listening when KAIN Freefall opens": "KAIN Freefall을 열 때 듣기 시작",
   "{service} hears you directly while you talk.":
     "말하는 동안 {service}에서 음성을 직접 듣습니다.",
   "Turn speech into text on {computer}": "{computer}에서 음성을 텍스트로 변환",
@@ -559,8 +593,8 @@ const korean = {
   "Slower. You approve each step.": "더 느립니다. 단계마다 승인합니다.",
   Never: "안 함",
   "Never asks": "확인하지 않음",
-  "FreeFall acts without checking with you.":
-    "FreeFall가 확인 없이 작업합니다.",
+  "KAIN Freefall acts without checking with you.":
+    "KAIN Freefall이 확인 없이 작업합니다.",
   "A wrong click could send, buy or delete something. Stop still works at any time.":
     "잘못 클릭하면 전송, 구매 또는 삭제될 수 있습니다. 언제든지 중지할 수 있습니다.",
   "You can always say or press Stop.":
@@ -574,8 +608,8 @@ const korean = {
   "The test picture was discarded.": "테스트 화면을 삭제했습니다.",
   "One window only is on. Screen test skipped.":
     "창 하나만 사용 중이라 화면 테스트를 건너뛰었습니다.",
-  "Turn on screen access and reopen FreeFall.":
-    "화면 접근을 허용하고 FreeFall를 다시 여세요.",
+  "Turn on screen access and reopen KAIN Freefall.":
+    "화면 접근을 허용하고 KAIN Freefall을 다시 여세요.",
   Display: "디스플레이",
   "Check your display selection in More.":
     "더보기에서 선택한 디스플레이를 확인하세요.",
@@ -626,14 +660,14 @@ const korean = {
   "Look again only checks the result.": "다시 보기는 결과만 확인합니다.",
   "Scroll sent": "스크롤 명령 전송됨",
   "Testing…": "테스트 중…",
-  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens FreeFall.":
-    "이 데스크톱에서는 앱이 단축키를 설정할 수 없습니다. 키보드 설정에서 FreeFall를 여는 단축키를 추가하세요.",
-  "Opens and hides FreeFall from any app.":
-    "어떤 앱에서든 FreeFall를 열고 숨깁니다.",
+  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens KAIN Freefall.":
+    "이 데스크톱에서는 앱이 단축키를 설정할 수 없습니다. 키보드 설정에서 KAIN Freefall을 여는 단축키를 추가하세요.",
+  "Opens and hides KAIN Freefall from any app.":
+    "어떤 앱에서든 KAIN Freefall을 열고 숨깁니다.",
   "What you can say": "말할 수 있는 명령",
   "Quick commands that skip your AI": "AI를 거치지 않는 빠른 명령",
   Instructions: "지침",
-  "How FreeFall should work with you": "FreeFall가 작업하는 방식",
+  "How KAIN Freefall should work with you": "KAIN Freefall이 작업하는 방식",
   "Pause when I move the mouse": "마우스를 움직이면 일시 정지",
   Easily: "민감하게",
   Less: "둔감하게",
@@ -651,15 +685,15 @@ const korean = {
     "요청과 함께 {service}(으)로 전송됩니다. 비밀번호는 입력하지 마세요.",
   Save: "저장",
   "Check every day": "매일 확인",
-  "FreeFall keeps itself up to date":
-    "FreeFall가 스스로 최신 상태를 유지합니다",
+  "KAIN Freefall keeps itself up to date":
+    "KAIN Freefall이 스스로 최신 상태를 유지합니다",
   "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.":
     "하루에 한 번 GitHub에서 새 버전을 받아 종료할 때 설치합니다. GitHub에는 인터넷 주소만 보이고, 말하거나 하는 일은 전달되지 않습니다.",
   "This copy can’t update itself. Download the new one.":
     "이 앱은 스스로 업데이트할 수 없습니다. 새 버전을 다운로드하세요.",
   "Update automatically": "자동으로 업데이트",
   "Restart to update": "다시 시작하여 업데이트",
-  "FreeFall checks for updates": "FreeFall가 업데이트를 확인합니다",
+  "KAIN Freefall checks for updates": "KAIN Freefall이 업데이트를 확인합니다",
   "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.":
     "하루에 한 번 GitHub에 새 버전이 있는지 확인합니다. GitHub에는 인터넷 주소만 보이고, 말하거나 하는 일은 전달되지 않습니다.",
   "Keep on": "계속 켜 두기",
@@ -681,9 +715,9 @@ const korean = {
   Back: "뒤로",
   "Step {now} of {total}": "{total}단계 중 {now}단계",
   "Your computer, by voice": "목소리로 쓰는 컴퓨터",
-  "Say what you want, or type it. FreeFall sees your screen and does the clicking.":
-    "원하는 것을 말하거나 입력하세요. FreeFall가 화면을 보고 대신 클릭합니다.",
-  "Set up FreeFall": "FreeFall 설정하기",
+  "Say what you want, or type it. KAIN Freefall sees your screen and does the clicking.":
+    "원하는 것을 말하거나 입력하세요. KAIN Freefall이 화면을 보고 대신 클릭합니다.",
+  "Set up KAIN Freefall": "KAIN Freefall 설정하기",
   "Voice needs one more step": "음성을 쓰려면 한 단계가 더 필요합니다",
   "The built-in voice isn’t in the Linux app yet. You can add it with a short guide, or type for now.":
     "Linux 앱에는 아직 내장 음성 기능이 없습니다. 짧은 안내를 따라 추가하거나 지금은 입력하세요.",
@@ -691,11 +725,11 @@ const korean = {
   "Type for now": "지금은 입력하기",
   "The microphone is off": "마이크가 꺼져 있습니다",
   "Microphone is off": "마이크 꺼짐",
-  "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. FreeFall takes you straight to it.":
-    "잘못 누르셨나요? 쉽게 고칠 수 있습니다. macOS는 한 번만 묻기 때문에 이제 시스템 설정에서 켜야 합니다. FreeFall가 바로 열어 드립니다.",
-  "Windows keeps the switch in Settings. FreeFall takes you straight to it.":
-    "Windows에서는 설정에서 켤 수 있습니다. FreeFall가 바로 열어 드립니다.",
-  "Let FreeFall hear you": "FreeFall가 들을 수 있게 해 주세요",
+  "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. KAIN Freefall takes you straight to it.":
+    "잘못 누르셨나요? 쉽게 고칠 수 있습니다. macOS는 한 번만 묻기 때문에 이제 시스템 설정에서 켜야 합니다. KAIN Freefall이 바로 열어 드립니다.",
+  "Windows keeps the switch in Settings. KAIN Freefall takes you straight to it.":
+    "Windows에서는 설정에서 켤 수 있습니다. KAIN Freefall이 바로 열어 드립니다.",
+  "Let KAIN Freefall hear you": "KAIN Freefall이 들을 수 있게 해 주세요",
   "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac.":
     "버튼을 누르고 Mac에서 물으면 ‘허용’을 선택하세요. 음성은 이 Mac에서 바로 텍스트로 변환됩니다.",
   "Press the button and start talking. Your speech turns into text right on this computer.":
@@ -727,14 +761,15 @@ const korean = {
   "Click “{name}”?": "“{name}”을(를) 클릭할까요?",
   "Double-click “{name}”?": "“{name}”을(를) 두 번 클릭할까요?",
   "Right-click “{name}”?": "“{name}”을(를) 마우스 오른쪽 버튼으로 클릭할까요?",
-  "FreeFall will press {keys} in {app}.":
-    "FreeFall가 {app}에서 {keys} 키를 누릅니다.",
-  "FreeFall will press {keys}.": "FreeFall가 {keys} 키를 누릅니다.",
-  "FreeFall will click “{name}” in {app}.":
-    "FreeFall가 {app}에서 “{name}”을(를) 클릭합니다.",
-  "FreeFall will click “{name}”.": "FreeFall가 “{name}”을(를) 클릭합니다.",
-  "FreeFall can’t read what this button does. Check the picture first.":
-    "FreeFall가 이 버튼의 기능을 읽을 수 없습니다. 먼저 그림을 확인하세요.",
+  "KAIN Freefall will press {keys} in {app}.":
+    "KAIN Freefall이 {app}에서 {keys} 키를 누릅니다.",
+  "KAIN Freefall will press {keys}.": "KAIN Freefall이 {keys} 키를 누릅니다.",
+  "KAIN Freefall will click “{name}” in {app}.":
+    "KAIN Freefall이 {app}에서 “{name}”을(를) 클릭합니다.",
+  "KAIN Freefall will click “{name}”.":
+    "KAIN Freefall이 “{name}”을(를) 클릭합니다.",
+  "KAIN Freefall can’t read what this button does. Check the picture first.":
+    "KAIN Freefall이 이 버튼의 기능을 읽을 수 없습니다. 먼저 그림을 확인하세요.",
   "Pay for this?": "결제할까요?",
   "Don’t pay": "결제 안 함",
   "Delete this?": "삭제할까요?",
@@ -769,10 +804,10 @@ const korean = {
   "Scroll to the end first": "먼저 끝까지 스크롤하세요",
   "Starting voice…": "음성 인식 시작 중…",
 
-  "Part of FreeFall’s voice is missing. Install FreeFall again to use it. You can still type.":
-    "FreeFall의 음성 인식 구성 요소가 일부 없습니다. 사용하려면 FreeFall를 다시 설치하세요. 텍스트 입력은 계속 사용할 수 있습니다.",
-  "Voice couldn’t start. Try again, or reopen FreeFall. You can still type.":
-    "음성 인식을 시작하지 못했습니다. 다시 시도하거나 FreeFall를 다시 여세요. 텍스트 입력은 계속 사용할 수 있습니다.",
+  "Part of KAIN Freefall’s voice is missing. Install KAIN Freefall again to use it. You can still type.":
+    "KAIN Freefall의 음성 인식 구성 요소가 일부 없습니다. 사용하려면 KAIN Freefall을 다시 설치하세요. 텍스트 입력은 계속 사용할 수 있습니다.",
+  "Voice couldn’t start. Try again, or reopen KAIN Freefall. You can still type.":
+    "음성 인식을 시작하지 못했습니다. 다시 시도하거나 KAIN Freefall을 다시 여세요. 텍스트 입력은 계속 사용할 수 있습니다.",
   "Voice stopped unexpectedly. Try again.":
     "음성 인식이 예기치 않게 중단되었습니다. 다시 시도하세요.",
   "Choose TrustedRouter for this key.":
@@ -785,8 +820,8 @@ const korean = {
   "Paused · GNOME couldn’t confirm your keyboard layout.":
     "일시 중지 · GNOME에서 키보드 배열을 확인할 수 없습니다.",
 
-  "Focus a window before opening FreeFall.":
-    "FreeFall를 열기 전에 대상 창을 선택하세요.",
+  "Focus a window before opening KAIN Freefall.":
+    "KAIN Freefall을 열기 전에 대상 창을 선택하세요.",
 
   "Use one active display on niri or Sway.":
     "niri 또는 Sway에서는 디스플레이 하나만 활성화하세요.",
@@ -828,8 +863,8 @@ const korean = {
   "X11 input via xdotool.": "xdotool을 통해 X11 입력을 제어합니다.",
   "Install grim to capture your display.":
     "화면을 캡처하려면 grim을 설치하세요.",
-  "Drag to move FreeFall": "드래그하여 FreeFall 이동",
-  "Ask FreeFall…": "FreeFall에 요청하세요…",
+  "Drag to move KAIN Freefall": "드래그하여 KAIN Freefall 이동",
+  "Ask KAIN Freefall…": "KAIN Freefall에 요청하세요…",
   Command: "명령",
   Settings: "설정",
   Close: "닫기",
@@ -858,11 +893,11 @@ const korean = {
   Listening: "듣는 중",
   Working: "작업 중",
 
-  "Quit FreeFall": "FreeFall 종료",
-  "FreeFall · Sharing screen and microphone":
-    "FreeFall · 화면 및 마이크 공유 중",
-  "FreeFall · Listening": "FreeFall · 듣는 중",
-  "FreeFall · Working": "FreeFall · 작업 중",
+  "Quit KAIN Freefall": "KAIN Freefall 종료",
+  "KAIN Freefall · Sharing screen and microphone":
+    "KAIN Freefall · 화면 및 마이크 공유 중",
+  "KAIN Freefall · Listening": "KAIN Freefall · 듣는 중",
+  "KAIN Freefall · Working": "KAIN Freefall · 작업 중",
   "Listening…": "듣는 중…",
 
   "Whisper didn’t recognize a command. Try again or type it.":
@@ -924,16 +959,43 @@ const korean = {
 };
 
 const simplifiedChinese = {
+  "Local first, Gemini for hard tasks": "本地优先，难题交给 Gemini",
+  "Gemini is on": "Gemini 已开启",
+  "Gemini is off": "Gemini 已关闭",
+  "Runs on {computer} with Ollama.": "通过 Ollama 在{computer}上运行。",
+  "Ollama model": "Ollama 模型",
+  "Speech to text": "语音转文字",
+  "Google API key": "Google API 密钥",
+  "Key saved. Paste to replace it.": "密钥已保存。粘贴即可替换。",
+  "Paste a Google API key": "粘贴 Google API 密钥",
+  "Requests stay here. With Gemini on, coding and other hard ones go to Google with your screen and recent messages.":
+    "请求在本机处理。开启 Gemini 后，编程等较难的请求会连同屏幕和近期消息发送给 Google。",
+  "Send hard tasks to Gemini": "将难题发送给 Gemini",
+  "Needs a Google API key": "需要 Google API 密钥",
+  "Set up local AI": "设置本地 AI",
+  Starting: "正在开始",
+  "Not available here": "此处不可用",
+  "Downloading…": "正在下载…",
+  "Asking Gemini…": "正在询问 Gemini…",
+  "Answered by Gemini": "由 Gemini 回答",
+  "Enter your Google API key.": "请输入 Google API 密钥。",
+  "Install Ollama from ollama.com, open it, then try again.":
+    "从 ollama.com 安装 Ollama 并打开，然后重试。",
+  "There isn’t enough free space. Free some, then try again.":
+    "可用空间不足。请清理后重试。",
+  "A file didn’t arrive intact. Try again.": "文件下载不完整。请重试。",
+  "The download stopped. Check Ollama and your internet connection, then try again.":
+    "下载已中断。请检查 Ollama 和网络连接后重试。",
   "Paused · Open the app in Wayland mode to type.":
     "已暂停 · 请以 Wayland 模式打开应用以便输入。",
-  "FreeFall checks one picture of your screen on this computer, then discards it.":
-    "FreeFall 会在这台电脑上检查一张屏幕截图，然后将其删除。",
+  "KAIN Freefall checks one picture of your screen on this computer, then discards it.":
+    "KAIN Freefall 会在这台电脑上检查一张屏幕截图，然后将其删除。",
   "Check screen": "检查屏幕",
   "Replace text in “{name}”?": "替换“{name}”中的文字？",
   "Choose an option for “{name}”?": "为“{name}”选择选项？",
   "Inside “{scope}”.": "位于“{scope}”内。",
-  "FreeFall couldn’t confirm the change. Check the page before continuing.":
-    "FreeFall 无法确认更改。请先检查页面再继续。",
+  "KAIN Freefall couldn’t confirm the change. Check the page before continuing.":
+    "KAIN Freefall 无法确认更改。请先检查页面再继续。",
   "Open a site first. Type “open browser” followed by its https:// address.":
     "请先打开网站。在“open browser”后输入 https:// 地址。",
   "Keep one matching control in view and check its name.":
@@ -954,8 +1016,8 @@ const simplifiedChinese = {
   "Workflow draft discarded.": "已丢弃工作流草稿。",
   "That name is taken. Change it or press Escape to discard the draft.":
     "名称已被使用。请更改名称，或按 Esc 丢弃草稿。",
-  "Couldn’t save the workflow. Check that FreeFall can write to its data folder.":
-    "无法保存工作流。请确认 FreeFall 可以写入其数据文件夹。",
+  "Couldn’t save the workflow. Check that KAIN Freefall can write to its data folder.":
+    "无法保存工作流。请确认 KAIN Freefall 可以写入其数据文件夹。",
   "Check the name and steps. Use {{text}} for typing. Escape discards the draft.":
     "请检查名称和步骤。用 {{text}} 表示要输入的文本。按 Esc 丢弃草稿。",
   "Type commands, then “review workflow”. Text and clicks become placeholders. Escape discards the draft.":
@@ -972,8 +1034,8 @@ const simplifiedChinese = {
   "Type browser commands in the bar.": "请在输入栏中键入浏览器命令。",
   Cancelled: "已取消",
   "Paused · Waiting for a new screen.": "已暂停 · 正在等待新画面。",
-  "FreeFall did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
-    "FreeFall 已完成第一部分，但无法确定是否已全部完成。请查看屏幕，然后提出下一步。",
+  "KAIN Freefall did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
+    "KAIN Freefall 已完成第一部分，但无法确定是否已全部完成。请查看屏幕，然后提出下一步。",
   "Your voice and the screen with the active window go to {service} until you stop.":
     "在你停止前，语音和活动窗口所在的屏幕会发送给 {service}。",
   "Your voice and the screen with the active window go to {service} until you stop. This can cost money.":
@@ -982,8 +1044,8 @@ const simplifiedChinese = {
     "在你停止之前，声音和屏幕会持续发送给 {service}。可能会产生费用。",
   "Encrypted on {computer}. Only ever sent to Google. On its free plan, Google may use what you send to improve its products.":
     "在{computer}上加密保存。只会发送给 Google。使用免费版时，Google 可能会用你发送的内容改进其产品。",
-  "Stop what FreeFall is doing, then check for updates again to restart.":
-    "请先停止 FreeFall 的操作，然后再次检查更新以重新启动。",
+  "Stop what KAIN Freefall is doing, then check for updates again to restart.":
+    "请先停止 KAIN Freefall 的操作，然后再次检查更新以重新启动。",
   "ChatGPT isn’t connected yet": "ChatGPT 尚未连接",
   "Nothing has changed. You can try again or choose another way.":
     "没有任何更改。你可以重试或选择其他方式。",
@@ -995,13 +1057,14 @@ const simplifiedChinese = {
   "Pick the best model on your plan": "选择你套餐中最合适的模型",
   "Needs to see the screen and answer quickly": "需要能看屏幕并快速回答",
   "Connecting ChatGPT": "正在连接 ChatGPT",
-  "FreeFall handles each of these for you.": "FreeFall 会替你完成每一步。",
+  "KAIN Freefall handles each of these for you.":
+    "KAIN Freefall 会替你完成每一步。",
   "{done} of {total} MB": "{done} / {total} MB",
   "{done} of {total} GB": "{done} / {total} GB",
   Added: "已添加",
   "ChatGPT is connected": "ChatGPT 已连接",
-  "FreeFall picked {model}. You can change it in Settings.":
-    "FreeFall 选择了 {model}。你可以在设置中更改。",
+  "KAIN Freefall picked {model}. You can change it in Settings.":
+    "KAIN Freefall 选择了 {model}。你可以在设置中更改。",
   "Enough memory": "内存充足",
   "Enough storage": "存储空间充足",
   "Good at questions and simple steps. ChatGPT does better at longer tasks.":
@@ -1020,26 +1083,26 @@ const simplifiedChinese = {
     "下载已停止。已下载的部分会保留。请检查网络连接，然后继续。",
   "Check again": "重新检查",
   Resume: "继续下载",
-  "This needs the FreeFall app for macOS or Windows. Connect Ollama or another server instead.":
-    "这需要 macOS 或 Windows 版 FreeFall 应用。你可以改为连接 Ollama 或其他服务器。",
+  "This needs the KAIN Freefall app for macOS or Windows. Connect Ollama or another server instead.":
+    "这需要 macOS 或 Windows 版 KAIN Freefall 应用。你可以改为连接 Ollama 或其他服务器。",
   "This model needs more memory than {computer} has. ChatGPT or an API key works well here.":
     "这个模型需要的内存超过了{computer}。使用 ChatGPT 或 API 密钥效果会很好。",
   "Paste a key": "粘贴密钥",
   "Checking…": "正在检查…",
   "Not accepted": "未被接受",
-  "Encrypted on {computer}. Only ever sent to {service}, never to FreeFall.":
-    "在{computer}上加密保存。只会发送给 {service}，绝不会发送给 FreeFall。",
+  "Encrypted on {computer}. Only ever sent to {service}, never to KAIN Freefall.":
+    "在{computer}上加密保存。只会发送给 {service}，绝不会发送给 KAIN Freefall。",
   "Encrypted on {computer}. Only ever sent to the service it belongs to.":
     "在{computer}上加密保存。只会发送给它所属的服务。",
   "A few services use keys like this. Which one is yours from?":
     "有几个服务使用这种密钥。你的来自哪一个？",
-  "FreeFall doesn’t recognize this key. It works with keys from":
-    "FreeFall 无法识别这个密钥。它支持以下服务的密钥",
+  "KAIN Freefall doesn’t recognize this key. It works with keys from":
+    "KAIN Freefall 无法识别这个密钥。它支持以下服务的密钥",
   "Works with keys from these. Choose one to get a key.":
     "支持以下服务的密钥。选择一个即可获取密钥。",
   "Paste your API key": "粘贴你的 API 密钥",
-  "FreeFall works out who it’s from and suggests a model. You’ll find more in Settings.":
-    "FreeFall 会识别它的来源并推荐模型。设置中还有更多选择。",
+  "KAIN Freefall works out who it’s from and suggests a model. You’ll find more in Settings.":
+    "KAIN Freefall 会识别它的来源并推荐模型。设置中还有更多选择。",
   "Server address": "服务器地址",
   "Key, only if your server needs one": "密钥（仅当服务器需要时）",
   Connect: "连接",
@@ -1062,10 +1125,10 @@ const simplifiedChinese = {
     "那里没有响应。请检查服务器是否已开启、是否允许其他电脑连接，以及是否在同一网络中。",
   "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.":
     "任何支持 OpenAI API 的服务器都可以，例如 Ollama、LM Studio 或 vLLM。",
-  "Off. FreeFall can explain and point, but can’t click.":
-    "已关闭。FreeFall 可以讲解和指示，但无法点按。",
-  "Off. FreeFall can’t find things on your screen.":
-    "已关闭。FreeFall 无法在屏幕上查找内容。",
+  "Off. KAIN Freefall can explain and point, but can’t click.":
+    "已关闭。KAIN Freefall 可以讲解和指示，但无法点按。",
+  "Off. KAIN Freefall can’t find things on your screen.":
+    "已关闭。KAIN Freefall 无法在屏幕上查找内容。",
   "Continue for now": "暂时继续",
   "Open System Settings": "打开系统设置",
   "Choose a screen": "选择屏幕",
@@ -1096,14 +1159,14 @@ const simplifiedChinese = {
   "No AI yet.": "尚未选择 AI。",
   "Screen access": "屏幕权限",
   "Screen access is off.": "屏幕权限已关闭。",
-  "FreeFall is ready": "FreeFall 已准备就绪",
+  "KAIN Freefall is ready": "KAIN Freefall 已准备就绪",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "需要时按 {keys}。它也在菜单栏和程序坞中。",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
     "需要时按 {keys}。它也在托盘和任务栏中。",
   "Open it from the tray whenever you need it.": "需要时从托盘打开。",
   "Open it from the menu bar whenever you need it.": "需要时从菜单栏打开。",
-  "Start using FreeFall": "开始使用 FreeFall",
+  "Start using KAIN Freefall": "开始使用 KAIN Freefall",
   "Voice couldn’t start. You can skip this and type, then try again later.":
     "无法启动语音。你可以跳过并打字，稍后再试。",
   "Heard {words}. Now try {phrase}.": "听到了{words}。现在试试{phrase}。",
@@ -1113,19 +1176,19 @@ const simplifiedChinese = {
   "There it is": "就是它",
   "Same keys to hide it. You can pick a different shortcut in Settings.":
     "按相同的键即可隐藏。你可以在设置中更换快捷键。",
-  "No answer, so FreeFall stopped": "没有回应，FreeFall 已停止",
+  "No answer, so KAIN Freefall stopped": "没有回应，KAIN Freefall 已停止",
   Stopped: "已停止",
-  "FreeFall waits 24 seconds, then cancels to be safe.":
-    "FreeFall 会等待 24 秒，然后为安全起见取消。",
+  "KAIN Freefall waits 24 seconds, then cancels to be safe.":
+    "KAIN Freefall 会等待 24 秒，然后为安全起见取消。",
   "Everything is still as it was, in case you cancelled by accident.":
     "一切保持原样，如果你是误取消，可以重试。",
   Discard: "放弃",
   "Ask me again": "再问我一次",
   "Did that work?": "成功了吗？",
-  "FreeFall couldn’t confirm the result. It stopped to avoid a second click.":
-    "FreeFall 无法确认结果。为避免重复点按，它已停止。",
+  "KAIN Freefall couldn’t confirm the result. It stopped to avoid a second click.":
+    "KAIN Freefall 无法确认结果。为避免重复点按，它已停止。",
   "Look again": "再看一次",
-  "Getting FreeFall {version}": "正在下载 FreeFall {version}",
+  "Getting KAIN Freefall {version}": "正在下载 KAIN Freefall {version}",
   "It restarts in a few seconds and keeps your settings.":
     "几秒内会重新启动，并保留你的设置。",
   Restart: "重新启动",
@@ -1143,17 +1206,17 @@ const simplifiedChinese = {
   "Connecting to ChatGPT": "正在连接到 ChatGPT",
   "There isn’t enough free space for the ChatGPT connector.":
     "可用空间不足，无法安装 ChatGPT 连接器。",
-  "The ChatGPT connector didn’t arrive intact, so FreeFall threw it away. Try again.":
-    "ChatGPT 连接器下载不完整，FreeFall 已将其删除。请重试。",
+  "The ChatGPT connector didn’t arrive intact, so KAIN Freefall threw it away. Try again.":
+    "ChatGPT 连接器下载不完整，KAIN Freefall 已将其删除。请重试。",
   "The ChatGPT connector couldn’t be downloaded. Check your internet connection.":
     "无法下载 ChatGPT 连接器。请检查网络连接。",
   "Turn on Voice first.": "请先打开语音。",
   "That setting couldn’t be changed.": "无法更改此设置。",
-  "FreeFall couldn’t see the screen.": "FreeFall 无法看到屏幕。",
-  "FreeFall couldn’t see the screen. Check screen capture in Windows Settings.":
-    "FreeFall 无法看到屏幕。请在 Windows 设置中检查屏幕捕获设置。",
-  "FreeFall can’t turn this language into text on this computer yet. Type instead, or choose another language.":
-    "FreeFall 目前无法在这台电脑上将此语言转成文字。请改用打字，或选择其他语言。",
+  "KAIN Freefall couldn’t see the screen.": "KAIN Freefall 无法看到屏幕。",
+  "KAIN Freefall couldn’t see the screen. Check screen capture in Windows Settings.":
+    "KAIN Freefall 无法看到屏幕。请在 Windows 设置中检查屏幕捕获设置。",
+  "KAIN Freefall can’t turn this language into text on this computer yet. Type instead, or choose another language.":
+    "KAIN Freefall 目前无法在这台电脑上将此语言转成文字。请改用打字，或选择其他语言。",
   "Your plan has no model that can see the screen yet.":
     "你的套餐中还没有能查看屏幕的模型。",
   "None of its models can see pictures. Load one that can, or type its name.":
@@ -1198,12 +1261,12 @@ const simplifiedChinese = {
   "Your server": "你的服务器",
   "On-device AI": "本机 AI",
   "Use another AI": "使用其他 AI",
-  "FreeFall can’t hear you": "FreeFall 听不到你",
-  "Check that the microphone is on and that FreeFall may use it. You can still type.":
-    "请检查麦克风是否已打开，以及 FreeFall 是否可以使用它。你仍可以打字。",
-  "FreeFall isn’t allowed to click": "FreeFall 没有点按权限",
-  "Turn on “Click and type” and FreeFall will finish this for you.":
-    "打开“点按和输入”，FreeFall 就会替你完成。",
+  "KAIN Freefall can’t hear you": "KAIN Freefall 听不到你",
+  "Check that the microphone is on and that KAIN Freefall may use it. You can still type.":
+    "请检查麦克风是否已打开，以及 KAIN Freefall 是否可以使用它。你仍可以打字。",
+  "KAIN Freefall isn’t allowed to click": "KAIN Freefall 没有点按权限",
+  "Turn on “Click and type” and KAIN Freefall will finish this for you.":
+    "打开“点按和输入”，KAIN Freefall 就会替你完成。",
   "Windows blocked this step": "Windows 阻止了这一步操作",
   "This can happen in apps running as administrator. Check the result and finish this step before you carry on.":
     "以管理员身份运行的应用可能会出现这种情况。请检查结果，手动完成这一步后再继续。",
@@ -1263,14 +1326,14 @@ const simplifiedChinese = {
   "Tells you in plain words, and what to do next.":
     "用简单的话解释，并告诉你下一步。",
   "You’re in control": "一切由你掌控",
-  "Say or press Stop at any time to end what FreeFall is doing.":
-    "随时说“停止”或按停止，即可结束 FreeFall 的操作。",
+  "Say or press Stop at any time to end what KAIN Freefall is doing.":
+    "随时说“停止”或按停止，即可结束 KAIN Freefall 的操作。",
   "Some access is still off": "部分权限仍未打开",
   "You can turn it on now, or carry on and do it later.":
     "你可以现在打开，也可以继续，稍后再设置。",
-  "Let FreeFall help on screen": "让 FreeFall 在屏幕上协助你",
-  "macOS asks you to allow two things. Drag FreeFall into each list and you’re done.":
-    "macOS 需要你允许两项权限。将 FreeFall 拖入每个列表即可。",
+  "Let KAIN Freefall help on screen": "让 KAIN Freefall 在屏幕上协助你",
+  "macOS asks you to allow two things. Drag KAIN Freefall into each list and you’re done.":
+    "macOS 需要你允许两项权限。将 KAIN Freefall 拖入每个列表即可。",
   "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.":
     "桌面只会询问一次。选择屏幕，打开远程交互，然后按“共享”。",
   "This one happens on your real computer, and it’s easy to undo.":
@@ -1278,13 +1341,13 @@ const simplifiedChinese = {
   "Ask to switch it back whenever you like.": "随时可以让它切换回来。",
   "How do I make text bigger?": "怎么把文字放大？",
   "Ask how, and it shows you where to click.": "问它怎么做，它会告诉你点哪里。",
-  "Click it yourself, or ask FreeFall to do it.":
-    "你可以自己点按，或让 FreeFall 来做。",
+  "Click it yourself, or ask KAIN Freefall to do it.":
+    "你可以自己点按，或让 KAIN Freefall 来做。",
   "Before it moves, sends or buys anything, it checks with you.":
     "在移动、发送或购买任何内容之前，它会先询问你。",
   "That’s all it takes": "就这么简单",
-  "FreeFall always asks before a step like that.":
-    "执行这类步骤前，FreeFall 总会先询问。",
+  "KAIN Freefall always asks before a step like that.":
+    "执行这类步骤前，KAIN Freefall 总会先询问。",
   "Menu bar": "菜单栏",
   Dock: "程序坞",
   Tray: "托盘",
@@ -1296,31 +1359,31 @@ const simplifiedChinese = {
   "Then “Click 6”": "然后说“Click 6”",
   "To the clipboard": "复制到剪贴板",
   "Seconds of video": "秒视频",
-  "The local model isn’t part of this version of FreeFall.":
-    "此版本的 FreeFall 不包含本地模型。",
+  "The local model isn’t part of this version of KAIN Freefall.":
+    "此版本的 KAIN Freefall 不包含本地模型。",
   "I couldn’t locate that control.": "找不到该控件。",
   "Ask a follow-up…": "继续提问…",
   Send: "发送",
   "That didn’t work": "没有成功",
   "Recording, {now} of {total}": "正在录制，{now} / {total}",
   Answering: "正在回答",
-  "Press + below the list, then choose FreeFall. Finder shows where it is.":
-    "点按列表下方的 +，然后选择 FreeFall。访达会显示它的位置。",
-  "Drag FreeFall into the list": "将 FreeFall 拖到列表中",
+  "Press + below the list, then choose KAIN Freefall. Finder shows where it is.":
+    "点按列表下方的 +，然后选择 KAIN Freefall。访达会显示它的位置。",
+  "Drag KAIN Freefall into the list": "将 KAIN Freefall 拖到列表中",
   "This turns on “Click and type”. Your Mac may ask for Touch ID.":
     "这会打开“点按和输入”。Mac 可能会要求使用触控 ID。",
   "This turns on “See your screen”. If your Mac offers “Quit & Reopen”, choose it.":
     "这会打开“查看屏幕”。如果 Mac 显示“退出并重新打开”，请选择它。",
   "Not now": "暂时不要",
-  "Add FreeFall to the list": "将 FreeFall 添加到列表",
+  "Add KAIN Freefall to the list": "将 KAIN Freefall 添加到列表",
   "A key is still held down. Press Ctrl, Shift and Alt once, then choose Carry on.":
     "有按键仍处于按下状态。请依次按一下 Ctrl、Shift 和 Alt，然后选择“继续”。",
   "Paused. You took over.": "已暂停。你接管了操作。",
   Paused: "已暂停",
   "Carry on": "继续",
   "You can keep working.": "你可以继续工作。",
-  "FreeFall asks again": "FreeFall 会重新询问",
-  "FreeFall asks less now": "FreeFall 现在会少问一些",
+  "KAIN Freefall asks again": "KAIN Freefall 会重新询问",
+  "KAIN Freefall asks less now": "KAIN Freefall 现在会少问一些",
   "It checks with you only when it matters, like before paying or deleting. You can go back to approving every step.":
     "只在重要操作前询问你，例如付款或删除。你可以改回逐步批准。",
   "You switched AI, so it checks with you before anything that matters.":
@@ -1341,7 +1404,7 @@ const simplifiedChinese = {
   "Try again": "重试",
   "Looking at your screen": "正在查看你的屏幕",
   "Couldn’t find that on your screen.": "在屏幕上找不到它。",
-  "Ask FreeFall": "询问 FreeFall",
+  "Ask KAIN Freefall": "询问 KAIN Freefall",
   "Stop listening": "停止聆听",
   "Settings…": "设置…",
   "Check for updates": "检查更新",
@@ -1376,7 +1439,7 @@ const simplifiedChinese = {
   "Everything is on": "全部已打开",
   Shortcut: "快捷键",
   "Not set": "未设置",
-  "Show FreeFall in": "FreeFall 显示在",
+  "Show KAIN Freefall in": "KAIN Freefall 显示在",
   Both: "两者",
   "Open at login": "登录时打开",
   More: "更多",
@@ -1411,7 +1474,7 @@ const simplifiedChinese = {
     "新 AI 可用之前，当前的 AI 会保持连接。",
   "Say it instead of typing": "用说话代替打字",
   "You can still type": "你仍可以打字",
-  "Start listening when FreeFall opens": "打开 FreeFall 时开始聆听",
+  "Start listening when KAIN Freefall opens": "打开 KAIN Freefall 时开始聆听",
   "{service} hears you directly while you talk.":
     "说话时，{service} 会直接听到你的声音。",
   "Turn speech into text on {computer}": "在{computer}上把语音转成文字",
@@ -1433,7 +1496,8 @@ const simplifiedChinese = {
   "Slower. You approve each step.": "较慢。每一步都由你批准。",
   Never: "从不",
   "Never asks": "从不询问",
-  "FreeFall acts without checking with you.": "FreeFall 会直接操作，不再询问。",
+  "KAIN Freefall acts without checking with you.":
+    "KAIN Freefall 会直接操作，不再询问。",
   "A wrong click could send, buy or delete something. Stop still works at any time.":
     "误点可能会发送、购买或删除内容。你仍可随时停止。",
   "You can always say or press Stop.": "你随时可以说“停止”或按停止。",
@@ -1446,8 +1510,8 @@ const simplifiedChinese = {
   "The test picture was discarded.": "测试图片已丢弃。",
   "One window only is on. Screen test skipped.":
     "已启用“仅限一个窗口”。已跳过屏幕测试。",
-  "Turn on screen access and reopen FreeFall.":
-    "请允许访问屏幕并重新打开 FreeFall。",
+  "Turn on screen access and reopen KAIN Freefall.":
+    "请允许访问屏幕并重新打开 KAIN Freefall。",
   Display: "显示器",
   "Check your display selection in More.": "请在“更多”中检查选择的显示器。",
   "This desktop can’t report keyboard focus.": "此桌面无法报告键盘焦点。",
@@ -1493,13 +1557,14 @@ const simplifiedChinese = {
   "Look again only checks the result.": "“再看一次”只会检查结果。",
   "Scroll sent": "已发送滚动命令",
   "Testing…": "正在测试…",
-  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens FreeFall.":
-    "你的桌面不允许应用设置快捷键。请在键盘设置中添加打开 FreeFall 的快捷键。",
-  "Opens and hides FreeFall from any app.": "在任何应用中打开或隐藏 FreeFall。",
+  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens KAIN Freefall.":
+    "你的桌面不允许应用设置快捷键。请在键盘设置中添加打开 KAIN Freefall 的快捷键。",
+  "Opens and hides KAIN Freefall from any app.":
+    "在任何应用中打开或隐藏 KAIN Freefall。",
   "What you can say": "你可以说什么",
   "Quick commands that skip your AI": "无需 AI 的快捷指令",
   Instructions: "指令",
-  "How FreeFall should work with you": "FreeFall 应如何配合你",
+  "How KAIN Freefall should work with you": "KAIN Freefall 应如何配合你",
   "Pause when I move the mouse": "移动鼠标时暂停",
   Easily: "灵敏",
   Less: "迟缓",
@@ -1517,14 +1582,14 @@ const simplifiedChinese = {
     "会随你的请求发送给 {service}。请勿填写密码。",
   Save: "保存",
   "Check every day": "每天检查",
-  "FreeFall keeps itself up to date": "FreeFall 会自动保持最新",
+  "KAIN Freefall keeps itself up to date": "KAIN Freefall 会自动保持最新",
   "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.":
     "每天从 GitHub 获取一次新版本，并在你退出时安装。GitHub 能看到你的网络地址，但看不到你说了什么或做了什么。",
   "This copy can’t update itself. Download the new one.":
     "这个副本无法自行更新。请下载新版本。",
   "Update automatically": "自动更新",
   "Restart to update": "重新启动以更新",
-  "FreeFall checks for updates": "FreeFall 会检查更新",
+  "KAIN Freefall checks for updates": "KAIN Freefall 会检查更新",
   "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.":
     "每天向 GitHub 询问一次是否有新版本。GitHub 能看到你的网络地址，但看不到你说了什么或做了什么。",
   "Keep on": "保持开启",
@@ -1545,9 +1610,9 @@ const simplifiedChinese = {
   Back: "返回",
   "Step {now} of {total}": "第 {now} 步，共 {total} 步",
   "Your computer, by voice": "用声音操作电脑",
-  "Say what you want, or type it. FreeFall sees your screen and does the clicking.":
-    "说出或输入你的需求。FreeFall 会查看屏幕并替你点按。",
-  "Set up FreeFall": "设置 FreeFall",
+  "Say what you want, or type it. KAIN Freefall sees your screen and does the clicking.":
+    "说出或输入你的需求。KAIN Freefall 会查看屏幕并替你点按。",
+  "Set up KAIN Freefall": "设置 KAIN Freefall",
   "Voice needs one more step": "语音还需要一步",
   "The built-in voice isn’t in the Linux app yet. You can add it with a short guide, or type for now.":
     "Linux 应用尚未内置语音。你可以按简短指南添加，或者先用打字。",
@@ -1555,11 +1620,11 @@ const simplifiedChinese = {
   "Type for now": "先用打字",
   "The microphone is off": "麦克风已关闭",
   "Microphone is off": "麦克风已关闭",
-  "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. FreeFall takes you straight to it.":
-    "按错了？很容易解决。macOS 只询问一次，开关现在在“系统设置”中。FreeFall 会直接带你过去。",
-  "Windows keeps the switch in Settings. FreeFall takes you straight to it.":
-    "Windows 的开关在“设置”中。FreeFall 会直接带你过去。",
-  "Let FreeFall hear you": "让 FreeFall 听到你",
+  "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. KAIN Freefall takes you straight to it.":
+    "按错了？很容易解决。macOS 只询问一次，开关现在在“系统设置”中。KAIN Freefall 会直接带你过去。",
+  "Windows keeps the switch in Settings. KAIN Freefall takes you straight to it.":
+    "Windows 的开关在“设置”中。KAIN Freefall 会直接带你过去。",
+  "Let KAIN Freefall hear you": "让 KAIN Freefall 听到你",
   "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac.":
     "按下按钮，当 Mac 询问时选择“允许”。你的语音会直接在这台 Mac 上转成文字。",
   "Press the button and start talking. Your speech turns into text right on this computer.":
@@ -1591,13 +1656,14 @@ const simplifiedChinese = {
   "Click “{name}”?": "点按“{name}”？",
   "Double-click “{name}”?": "双击“{name}”？",
   "Right-click “{name}”?": "右键点按“{name}”？",
-  "FreeFall will press {keys} in {app}.": "FreeFall 将在 {app} 中按下 {keys}。",
-  "FreeFall will press {keys}.": "FreeFall 将按下 {keys}。",
-  "FreeFall will click “{name}” in {app}.":
-    "FreeFall 将在 {app} 中点按“{name}”。",
-  "FreeFall will click “{name}”.": "FreeFall 将点按“{name}”。",
-  "FreeFall can’t read what this button does. Check the picture first.":
-    "FreeFall 无法识别这个按钮的作用。请先查看图片。",
+  "KAIN Freefall will press {keys} in {app}.":
+    "KAIN Freefall 将在 {app} 中按下 {keys}。",
+  "KAIN Freefall will press {keys}.": "KAIN Freefall 将按下 {keys}。",
+  "KAIN Freefall will click “{name}” in {app}.":
+    "KAIN Freefall 将在 {app} 中点按“{name}”。",
+  "KAIN Freefall will click “{name}”.": "KAIN Freefall 将点按“{name}”。",
+  "KAIN Freefall can’t read what this button does. Check the picture first.":
+    "KAIN Freefall 无法识别这个按钮的作用。请先查看图片。",
   "Pay for this?": "要付款吗？",
   "Don’t pay": "不付款",
   "Delete this?": "要删除吗？",
@@ -1630,10 +1696,10 @@ const simplifiedChinese = {
   "Scroll to the end first": "请先滚动到末尾",
   "Starting voice…": "正在启动语音识别…",
 
-  "Part of FreeFall’s voice is missing. Install FreeFall again to use it. You can still type.":
-    "FreeFall 的语音识别组件不完整。要使用语音，请重新安装 FreeFall。仍可输入文字。",
-  "Voice couldn’t start. Try again, or reopen FreeFall. You can still type.":
-    "无法启动语音识别。请重试或重新打开 FreeFall。仍可输入文字。",
+  "Part of KAIN Freefall’s voice is missing. Install KAIN Freefall again to use it. You can still type.":
+    "KAIN Freefall 的语音识别组件不完整。要使用语音，请重新安装 KAIN Freefall。仍可输入文字。",
+  "Voice couldn’t start. Try again, or reopen KAIN Freefall. You can still type.":
+    "无法启动语音识别。请重试或重新打开 KAIN Freefall。仍可输入文字。",
   "Voice stopped unexpectedly. Try again.": "语音识别意外停止。请重试。",
   "Choose TrustedRouter for this key.": "要使用此密钥，请选择 TrustedRouter。",
 
@@ -1644,8 +1710,8 @@ const simplifiedChinese = {
   "Paused · GNOME couldn’t confirm your keyboard layout.":
     "已暂停 · GNOME 无法确认当前的键盘布局。",
 
-  "Focus a window before opening FreeFall.":
-    "打开 FreeFall 前，请先选中目标窗口。",
+  "Focus a window before opening KAIN Freefall.":
+    "打开 KAIN Freefall 前，请先选中目标窗口。",
 
   "Use one active display on niri or Sway.":
     "在 niri 或 Sway 中，请只启用一台显示器。",
@@ -1684,8 +1750,8 @@ const simplifiedChinese = {
     "已找到 Hyprland 工具。请仅使用一台显示器。",
   "X11 input via xdotool.": "通过 xdotool 在 X11 中输入。",
   "Install grim to capture your display.": "请安装 grim 以截取屏幕画面。",
-  "Drag to move FreeFall": "拖动以移动 FreeFall",
-  "Ask FreeFall…": "问问 FreeFall…",
+  "Drag to move KAIN Freefall": "拖动以移动 KAIN Freefall",
+  "Ask KAIN Freefall…": "问问 KAIN Freefall…",
   Command: "指令",
   Settings: "设置",
   Close: "关闭",
@@ -1714,10 +1780,11 @@ const simplifiedChinese = {
   Listening: "正在聆听",
   Working: "正在处理",
 
-  "Quit FreeFall": "退出 FreeFall",
-  "FreeFall · Sharing screen and microphone": "FreeFall · 正在共享屏幕和麦克风",
-  "FreeFall · Listening": "FreeFall · 正在聆听",
-  "FreeFall · Working": "FreeFall · 正在处理",
+  "Quit KAIN Freefall": "退出 KAIN Freefall",
+  "KAIN Freefall · Sharing screen and microphone":
+    "KAIN Freefall · 正在共享屏幕和麦克风",
+  "KAIN Freefall · Listening": "KAIN Freefall · 正在聆听",
+  "KAIN Freefall · Working": "KAIN Freefall · 正在处理",
   "Listening…": "正在聆听…",
 
   "Whisper didn’t recognize a command. Try again or type it.":
@@ -1785,10 +1852,10 @@ const simplifiedChinese = {
   Later: "稍后",
   OK: "确定",
   "Checking for updates…": "正在检查更新…",
-  "FreeFall is up to date": "FreeFall 已是最新版本",
+  "KAIN Freefall is up to date": "KAIN Freefall 已是最新版本",
   "You’re running {version}. No newer compatible download is available.":
     "当前版本为 {version}，没有可用的兼容更新。",
-  "FreeFall {version} is available": "FreeFall {version} 已发布",
+  "KAIN Freefall {version} is available": "KAIN Freefall {version} 已发布",
   "Current version {version}. Download the update now? You’ll choose when to restart.":
     "当前版本为 {version}。现在下载更新吗？你可以自行选择重启时间。",
   "Current version {version}. Open the release page to update this installation manually.":
@@ -1797,7 +1864,7 @@ const simplifiedChinese = {
   "View release": "查看版本",
   "Update downloaded": "更新已下载",
 
-  "FreeFall {version} is ready": "FreeFall {version} 已准备就绪",
+  "KAIN Freefall {version} is ready": "KAIN Freefall {version} 已准备就绪",
 
   "A session is active": "会话正在进行中",
   "Stop the session before restarting.": "请先停止会话，再重启。",
@@ -1828,8 +1895,8 @@ const simplifiedChinese = {
   "Sign-in cancelled.": "登录已取消。",
   "Microphone access is restricted by this Mac’s policy.":
     "这台 Mac 的策略限制了麦克风访问。",
-  "Turn on FreeFall in System Settings → Privacy & Security → Microphone. Then quit and reopen FreeFall.":
-    "请在“系统设置 → 隐私与安全性 → 麦克风”中启用 FreeFall，然后退出并重新打开 FreeFall。",
+  "Turn on KAIN Freefall in System Settings → Privacy & Security → Microphone. Then quit and reopen KAIN Freefall.":
+    "请在“系统设置 → 隐私与安全性 → 麦克风”中启用 KAIN Freefall，然后退出并重新打开 KAIN Freefall。",
 
   "Choose a connection in Settings and save before sharing your screen.":
     "请先在设置中选择连接方式并保存，再共享屏幕。",
@@ -1843,16 +1910,43 @@ const simplifiedChinese = {
 };
 
 const traditionalChinese = {
+  "Local first, Gemini for hard tasks": "本機優先，難題交給 Gemini",
+  "Gemini is on": "Gemini 已開啟",
+  "Gemini is off": "Gemini 已關閉",
+  "Runs on {computer} with Ollama.": "透過 Ollama 在{computer}上執行。",
+  "Ollama model": "Ollama 模型",
+  "Speech to text": "語音轉文字",
+  "Google API key": "Google API 金鑰",
+  "Key saved. Paste to replace it.": "金鑰已儲存。貼上即可取代。",
+  "Paste a Google API key": "貼上 Google API 金鑰",
+  "Requests stay here. With Gemini on, coding and other hard ones go to Google with your screen and recent messages.":
+    "要求在本機處理。開啟 Gemini 後，程式設計等較難的要求會連同螢幕和近期訊息傳送給 Google。",
+  "Send hard tasks to Gemini": "將難題傳送給 Gemini",
+  "Needs a Google API key": "需要 Google API 金鑰",
+  "Set up local AI": "設定本機 AI",
+  Starting: "正在開始",
+  "Not available here": "此處無法使用",
+  "Downloading…": "正在下載…",
+  "Asking Gemini…": "正在詢問 Gemini…",
+  "Answered by Gemini": "由 Gemini 回答",
+  "Enter your Google API key.": "請輸入 Google API 金鑰。",
+  "Install Ollama from ollama.com, open it, then try again.":
+    "從 ollama.com 安裝 Ollama 並開啟，然後重試。",
+  "There isn’t enough free space. Free some, then try again.":
+    "可用空間不足。請清理後重試。",
+  "A file didn’t arrive intact. Try again.": "檔案下載不完整。請重試。",
+  "The download stopped. Check Ollama and your internet connection, then try again.":
+    "下載已中斷。請檢查 Ollama 和網路連線後重試。",
   "Paused · Open the app in Wayland mode to type.":
     "已暫停 · 請以 Wayland 模式開啟應用程式以便輸入。",
-  "FreeFall checks one picture of your screen on this computer, then discards it.":
-    "FreeFall 會在這部電腦上檢查一張螢幕截圖，然後將其刪除。",
+  "KAIN Freefall checks one picture of your screen on this computer, then discards it.":
+    "KAIN Freefall 會在這部電腦上檢查一張螢幕截圖，然後將其刪除。",
   "Check screen": "檢查螢幕",
   "Replace text in “{name}”?": "取代「{name}」中的文字？",
   "Choose an option for “{name}”?": "為「{name}」選擇選項？",
   "Inside “{scope}”.": "位於「{scope}」內。",
-  "FreeFall couldn’t confirm the change. Check the page before continuing.":
-    "FreeFall 無法確認變更。請先檢查頁面再繼續。",
+  "KAIN Freefall couldn’t confirm the change. Check the page before continuing.":
+    "KAIN Freefall 無法確認變更。請先檢查頁面再繼續。",
   "Open a site first. Type “open browser” followed by its https:// address.":
     "請先開啟網站。在「open browser」後輸入 https:// 網址。",
   "Keep one matching control in view and check its name.":
@@ -1873,8 +1967,8 @@ const traditionalChinese = {
   "Workflow draft discarded.": "已捨棄工作流程草稿。",
   "That name is taken. Change it or press Escape to discard the draft.":
     "名稱已有人使用。請變更名稱，或按 Esc 捨棄草稿。",
-  "Couldn’t save the workflow. Check that FreeFall can write to its data folder.":
-    "無法儲存工作流程。請確認 FreeFall 可以寫入其資料夾。",
+  "Couldn’t save the workflow. Check that KAIN Freefall can write to its data folder.":
+    "無法儲存工作流程。請確認 KAIN Freefall 可以寫入其資料夾。",
   "Check the name and steps. Use {{text}} for typing. Escape discards the draft.":
     "請檢查名稱和步驟。用 {{text}} 表示要輸入的文字。按 Esc 捨棄草稿。",
   "Type commands, then “review workflow”. Text and clicks become placeholders. Escape discards the draft.":
@@ -1891,8 +1985,8 @@ const traditionalChinese = {
   "Type browser commands in the bar.": "請在輸入列中鍵入瀏覽器指令。",
   Cancelled: "已取消",
   "Paused · Waiting for a new screen.": "已暫停 · 正在等候新畫面。",
-  "FreeFall did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
-    "FreeFall 已完成第一部分，但無法確定是否已全部完成。請查看螢幕，然後提出下一步。",
+  "KAIN Freefall did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
+    "KAIN Freefall 已完成第一部分，但無法確定是否已全部完成。請查看螢幕，然後提出下一步。",
   "Your voice and the screen with the active window go to {service} until you stop.":
     "在你停止前，語音和使用中視窗所在的螢幕會傳送給 {service}。",
   "Your voice and the screen with the active window go to {service} until you stop. This can cost money.":
@@ -1901,8 +1995,8 @@ const traditionalChinese = {
     "在你停止之前，聲音和螢幕會持續傳送給 {service}。可能會產生費用。",
   "Encrypted on {computer}. Only ever sent to Google. On its free plan, Google may use what you send to improve its products.":
     "在{computer}上加密儲存。只會傳送給 Google。使用免費版時，Google 可能會用你傳送的內容改進其產品。",
-  "Stop what FreeFall is doing, then check for updates again to restart.":
-    "請先停止 FreeFall 的操作，然後再次檢查更新以重新啟動。",
+  "Stop what KAIN Freefall is doing, then check for updates again to restart.":
+    "請先停止 KAIN Freefall 的操作，然後再次檢查更新以重新啟動。",
   "ChatGPT isn’t connected yet": "ChatGPT 尚未連接",
   "Nothing has changed. You can try again or choose another way.":
     "沒有任何變更。你可以重試或選擇其他方式。",
@@ -1914,13 +2008,14 @@ const traditionalChinese = {
   "Pick the best model on your plan": "選擇你方案中最合適的模型",
   "Needs to see the screen and answer quickly": "需要能看螢幕並快速回答",
   "Connecting ChatGPT": "正在連接 ChatGPT",
-  "FreeFall handles each of these for you.": "FreeFall 會替你完成每一步。",
+  "KAIN Freefall handles each of these for you.":
+    "KAIN Freefall 會替你完成每一步。",
   "{done} of {total} MB": "{done} / {total} MB",
   "{done} of {total} GB": "{done} / {total} GB",
   Added: "已加入",
   "ChatGPT is connected": "ChatGPT 已連接",
-  "FreeFall picked {model}. You can change it in Settings.":
-    "FreeFall 選擇了 {model}。你可以在設定中更改。",
+  "KAIN Freefall picked {model}. You can change it in Settings.":
+    "KAIN Freefall 選擇了 {model}。你可以在設定中更改。",
   "Enough memory": "記憶體充足",
   "Enough storage": "儲存空間充足",
   "Good at questions and simple steps. ChatGPT does better at longer tasks.":
@@ -1939,26 +2034,26 @@ const traditionalChinese = {
     "下載已停止。已下載的部分會保留。請檢查網路連線，然後繼續。",
   "Check again": "重新檢查",
   Resume: "繼續下載",
-  "This needs the FreeFall app for macOS or Windows. Connect Ollama or another server instead.":
-    "這需要 macOS 或 Windows 版 FreeFall 應用程式。你可以改為連接 Ollama 或其他伺服器。",
+  "This needs the KAIN Freefall app for macOS or Windows. Connect Ollama or another server instead.":
+    "這需要 macOS 或 Windows 版 KAIN Freefall 應用程式。你可以改為連接 Ollama 或其他伺服器。",
   "This model needs more memory than {computer} has. ChatGPT or an API key works well here.":
     "{computer}的記憶體不足以執行這個模型。改用 ChatGPT 或 API 金鑰會更合適。",
   "Paste a key": "貼上金鑰",
   "Checking…": "正在檢查…",
   "Not accepted": "未獲接受",
-  "Encrypted on {computer}. Only ever sent to {service}, never to FreeFall.":
-    "在{computer}上加密儲存。只會傳送給 {service}，絕不會傳送給 FreeFall。",
+  "Encrypted on {computer}. Only ever sent to {service}, never to KAIN Freefall.":
+    "在{computer}上加密儲存。只會傳送給 {service}，絕不會傳送給 KAIN Freefall。",
   "Encrypted on {computer}. Only ever sent to the service it belongs to.":
     "在{computer}上加密儲存。只會傳送給它所屬的服務。",
   "A few services use keys like this. Which one is yours from?":
     "有幾個服務使用這種金鑰。你的來自哪一個？",
-  "FreeFall doesn’t recognize this key. It works with keys from":
-    "FreeFall 無法辨識這個金鑰。它支援以下服務的金鑰",
+  "KAIN Freefall doesn’t recognize this key. It works with keys from":
+    "KAIN Freefall 無法辨識這個金鑰。它支援以下服務的金鑰",
   "Works with keys from these. Choose one to get a key.":
     "支援以下服務的金鑰。選擇一個即可取得金鑰。",
   "Paste your API key": "貼上你的 API 金鑰",
-  "FreeFall works out who it’s from and suggests a model. You’ll find more in Settings.":
-    "FreeFall 會辨識它的來源並建議模型。設定中還有更多選擇。",
+  "KAIN Freefall works out who it’s from and suggests a model. You’ll find more in Settings.":
+    "KAIN Freefall 會辨識它的來源並建議模型。設定中還有更多選擇。",
   "Server address": "伺服器位址",
   "Key, only if your server needs one": "金鑰（僅當伺服器需要時）",
   Connect: "連接",
@@ -1981,10 +2076,10 @@ const traditionalChinese = {
     "那裡沒有回應。請檢查伺服器是否已開啟、是否允許其他電腦連線，以及是否在同一網路中。",
   "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.":
     "任何支援 OpenAI API 的伺服器都可以，例如 Ollama、LM Studio 或 vLLM。",
-  "Off. FreeFall can explain and point, but can’t click.":
-    "已關閉。FreeFall 可以說明並指出位置，但無法點按。",
-  "Off. FreeFall can’t find things on your screen.":
-    "已關閉。FreeFall 無法在螢幕上尋找內容。",
+  "Off. KAIN Freefall can explain and point, but can’t click.":
+    "已關閉。KAIN Freefall 可以說明並指出位置，但無法點按。",
+  "Off. KAIN Freefall can’t find things on your screen.":
+    "已關閉。KAIN Freefall 無法在螢幕上尋找內容。",
   "Continue for now": "暫時繼續",
   "Open System Settings": "開啟系統設定",
   "Choose a screen": "選擇螢幕",
@@ -2015,14 +2110,14 @@ const traditionalChinese = {
   "No AI yet.": "尚未選擇 AI。",
   "Screen access": "螢幕權限",
   "Screen access is off.": "螢幕權限已關閉。",
-  "FreeFall is ready": "FreeFall 已準備就緒",
+  "KAIN Freefall is ready": "KAIN Freefall 已準備就緒",
   "Press {keys} whenever you need it. It’s also in your menu bar and Dock.":
     "需要時按 {keys}。它也在選單列和 Dock 中。",
   "Press {keys} whenever you need it. It’s also in your tray and taskbar.":
     "需要時按 {keys}。它也在系統匣和工作列中。",
   "Open it from the tray whenever you need it.": "需要時從系統匣開啟。",
   "Open it from the menu bar whenever you need it.": "需要時從選單列開啟。",
-  "Start using FreeFall": "開始使用 FreeFall",
+  "Start using KAIN Freefall": "開始使用 KAIN Freefall",
   "Voice couldn’t start. You can skip this and type, then try again later.":
     "無法啟動語音。你可以略過並打字，稍後再試。",
   "Heard {words}. Now try {phrase}.": "聽到了{words}。現在試試{phrase}。",
@@ -2032,19 +2127,19 @@ const traditionalChinese = {
   "There it is": "就在這裡",
   "Same keys to hide it. You can pick a different shortcut in Settings.":
     "按相同的鍵即可隱藏。你可以在設定中更換快速鍵。",
-  "No answer, so FreeFall stopped": "沒有回應，FreeFall 已停止",
+  "No answer, so KAIN Freefall stopped": "沒有回應，KAIN Freefall 已停止",
   Stopped: "已停止",
-  "FreeFall waits 24 seconds, then cancels to be safe.":
-    "FreeFall 會等待 24 秒，然後基於安全考量取消。",
+  "KAIN Freefall waits 24 seconds, then cancels to be safe.":
+    "KAIN Freefall 會等待 24 秒，然後基於安全考量取消。",
   "Everything is still as it was, in case you cancelled by accident.":
     "一切保持原樣，以防你是不小心取消的。",
   Discard: "放棄",
   "Ask me again": "再問我一次",
   "Did that work?": "成功了嗎？",
-  "FreeFall couldn’t confirm the result. It stopped to avoid a second click.":
-    "FreeFall 無法確認結果。為避免重複點按，它已停止。",
+  "KAIN Freefall couldn’t confirm the result. It stopped to avoid a second click.":
+    "KAIN Freefall 無法確認結果。為避免重複點按，它已停止。",
   "Look again": "再看一次",
-  "Getting FreeFall {version}": "正在下載 FreeFall {version}",
+  "Getting KAIN Freefall {version}": "正在下載 KAIN Freefall {version}",
   "It restarts in a few seconds and keeps your settings.":
     "幾秒內會重新啟動，並保留你的設定。",
   Restart: "重新啟動",
@@ -2062,17 +2157,17 @@ const traditionalChinese = {
   "Connecting to ChatGPT": "正在連接到 ChatGPT",
   "There isn’t enough free space for the ChatGPT connector.":
     "可用空間不足，無法安裝 ChatGPT 連接器。",
-  "The ChatGPT connector didn’t arrive intact, so FreeFall threw it away. Try again.":
-    "ChatGPT 連接器下載不完整，FreeFall 已將其刪除。請重試。",
+  "The ChatGPT connector didn’t arrive intact, so KAIN Freefall threw it away. Try again.":
+    "ChatGPT 連接器下載不完整，KAIN Freefall 已將其刪除。請重試。",
   "The ChatGPT connector couldn’t be downloaded. Check your internet connection.":
     "無法下載 ChatGPT 連接器。請檢查網路連線。",
   "Turn on Voice first.": "請先開啟語音。",
   "That setting couldn’t be changed.": "無法更改此設定。",
-  "FreeFall couldn’t see the screen.": "FreeFall 無法看到螢幕。",
-  "FreeFall couldn’t see the screen. Check screen capture in Windows Settings.":
-    "FreeFall 無法看到螢幕。請在 Windows 設定中檢查螢幕擷取設定。",
-  "FreeFall can’t turn this language into text on this computer yet. Type instead, or choose another language.":
-    "FreeFall 目前無法在這台電腦上將此語言轉成文字。請改用打字，或選擇其他語言。",
+  "KAIN Freefall couldn’t see the screen.": "KAIN Freefall 無法看到螢幕。",
+  "KAIN Freefall couldn’t see the screen. Check screen capture in Windows Settings.":
+    "KAIN Freefall 無法看到螢幕。請在 Windows 設定中檢查螢幕擷取設定。",
+  "KAIN Freefall can’t turn this language into text on this computer yet. Type instead, or choose another language.":
+    "KAIN Freefall 目前無法在這台電腦上將此語言轉成文字。請改用打字，或選擇其他語言。",
   "Your plan has no model that can see the screen yet.":
     "你的方案中還沒有能查看螢幕的模型。",
   "None of its models can see pictures. Load one that can, or type its name.":
@@ -2117,12 +2212,12 @@ const traditionalChinese = {
   "Your server": "你的伺服器",
   "On-device AI": "裝置端 AI",
   "Use another AI": "使用其他 AI",
-  "FreeFall can’t hear you": "FreeFall 聽不到你",
-  "Check that the microphone is on and that FreeFall may use it. You can still type.":
-    "請檢查麥克風是否已開啟，以及 FreeFall 是否可以使用它。你仍可以打字。",
-  "FreeFall isn’t allowed to click": "FreeFall 沒有點按權限",
-  "Turn on “Click and type” and FreeFall will finish this for you.":
-    "開啟「點按與輸入」，FreeFall 就會替你完成。",
+  "KAIN Freefall can’t hear you": "KAIN Freefall 聽不到你",
+  "Check that the microphone is on and that KAIN Freefall may use it. You can still type.":
+    "請檢查麥克風是否已開啟，以及 KAIN Freefall 是否可以使用它。你仍可以打字。",
+  "KAIN Freefall isn’t allowed to click": "KAIN Freefall 沒有點按權限",
+  "Turn on “Click and type” and KAIN Freefall will finish this for you.":
+    "開啟「點按與輸入」，KAIN Freefall 就會替你完成。",
   "Windows blocked this step": "Windows 已阻止這一步操作",
   "This can happen in apps running as administrator. Check the result and finish this step before you carry on.":
     "以系統管理員身分執行的應用程式可能會遇到這種情況。請檢查結果，手動完成這一步後再繼續。",
@@ -2182,14 +2277,14 @@ const traditionalChinese = {
   "Tells you in plain words, and what to do next.":
     "用簡單的話解釋，並告訴你下一步。",
   "You’re in control": "一切由你掌控",
-  "Say or press Stop at any time to end what FreeFall is doing.":
-    "隨時說「停止」或按停止，即可結束 FreeFall 的操作。",
+  "Say or press Stop at any time to end what KAIN Freefall is doing.":
+    "隨時說「停止」或按停止，即可結束 KAIN Freefall 的操作。",
   "Some access is still off": "部分權限仍未開啟",
   "You can turn it on now, or carry on and do it later.":
     "你可以現在開啟，也可以繼續，稍後再設定。",
-  "Let FreeFall help on screen": "讓 FreeFall 在螢幕上協助你",
-  "macOS asks you to allow two things. Drag FreeFall into each list and you’re done.":
-    "macOS 需要你允許兩項權限。將 FreeFall 拖入每個清單即可。",
+  "Let KAIN Freefall help on screen": "讓 KAIN Freefall 在螢幕上協助你",
+  "macOS asks you to allow two things. Drag KAIN Freefall into each list and you’re done.":
+    "macOS 需要你允許兩項權限。將 KAIN Freefall 拖入每個清單即可。",
   "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.":
     "桌面只會詢問一次。選擇螢幕，開啟遠端互動，然後按「分享」。",
   "This one happens on your real computer, and it’s easy to undo.":
@@ -2197,13 +2292,13 @@ const traditionalChinese = {
   "Ask to switch it back whenever you like.": "隨時可以讓它切換回來。",
   "How do I make text bigger?": "怎麼把文字放大？",
   "Ask how, and it shows you where to click.": "問它怎麼做，它會告訴你按哪裡。",
-  "Click it yourself, or ask FreeFall to do it.":
-    "你可以自己點按，或讓 FreeFall 來做。",
+  "Click it yourself, or ask KAIN Freefall to do it.":
+    "你可以自己點按，或讓 KAIN Freefall 來做。",
   "Before it moves, sends or buys anything, it checks with you.":
     "在移動、傳送或購買任何內容之前，它會先詢問你。",
   "That’s all it takes": "就這麼簡單",
-  "FreeFall always asks before a step like that.":
-    "執行這類步驟前，FreeFall 總會先詢問。",
+  "KAIN Freefall always asks before a step like that.":
+    "執行這類步驟前，KAIN Freefall 總會先詢問。",
   "Menu bar": "選單列",
   Dock: "Dock",
   Tray: "系統匣",
@@ -2215,31 +2310,31 @@ const traditionalChinese = {
   "Then “Click 6”": "然後說「Click 6」",
   "To the clipboard": "複製到剪貼簿",
   "Seconds of video": "錄影秒數",
-  "The local model isn’t part of this version of FreeFall.":
-    "此版本的 FreeFall 不包含本機模型。",
+  "The local model isn’t part of this version of KAIN Freefall.":
+    "此版本的 KAIN Freefall 不包含本機模型。",
   "I couldn’t locate that control.": "找不到該控制項。",
   "Ask a follow-up…": "繼續提問…",
   Send: "傳送",
   "That didn’t work": "沒有成功",
   "Recording, {now} of {total}": "正在錄製，{now} / {total}",
   Answering: "正在回答",
-  "Press + below the list, then choose FreeFall. Finder shows where it is.":
-    "按一下清單下方的 +，然後選擇 FreeFall。Finder 會顯示它的位置。",
-  "Drag FreeFall into the list": "將 FreeFall 拖到清單中",
+  "Press + below the list, then choose KAIN Freefall. Finder shows where it is.":
+    "按一下清單下方的 +，然後選擇 KAIN Freefall。Finder 會顯示它的位置。",
+  "Drag KAIN Freefall into the list": "將 KAIN Freefall 拖到清單中",
   "This turns on “Click and type”. Your Mac may ask for Touch ID.":
     "這會開啟「點按與輸入」。Mac 可能會要求使用 Touch ID。",
   "This turns on “See your screen”. If your Mac offers “Quit & Reopen”, choose it.":
     "這會開啟「查看螢幕」。如果 Mac 顯示「結束並重新打開」，請選擇它。",
   "Not now": "暫時不要",
-  "Add FreeFall to the list": "將 FreeFall 加入清單",
+  "Add KAIN Freefall to the list": "將 KAIN Freefall 加入清單",
   "A key is still held down. Press Ctrl, Shift and Alt once, then choose Carry on.":
     "有按鍵仍處於按下狀態。請依序按一下 Ctrl、Shift 和 Alt，然後選擇「繼續」。",
   "Paused. You took over.": "已暫停。你接手了操作。",
   Paused: "已暫停",
   "Carry on": "繼續",
   "You can keep working.": "你可以繼續工作。",
-  "FreeFall asks again": "FreeFall 會重新詢問",
-  "FreeFall asks less now": "FreeFall 現在會少問一些",
+  "KAIN Freefall asks again": "KAIN Freefall 會重新詢問",
+  "KAIN Freefall asks less now": "KAIN Freefall 現在會少問一些",
   "It checks with you only when it matters, like before paying or deleting. You can go back to approving every step.":
     "只在重要操作前詢問你，例如付款或刪除。你可以改回逐步核准。",
   "You switched AI, so it checks with you before anything that matters.":
@@ -2260,7 +2355,7 @@ const traditionalChinese = {
   "Try again": "重試",
   "Looking at your screen": "正在查看你的螢幕",
   "Couldn’t find that on your screen.": "在螢幕上找不到它。",
-  "Ask FreeFall": "詢問 FreeFall",
+  "Ask KAIN Freefall": "詢問 KAIN Freefall",
   "Stop listening": "停止聆聽",
   "Settings…": "設定…",
   "Check for updates": "檢查更新",
@@ -2295,7 +2390,7 @@ const traditionalChinese = {
   "Everything is on": "全部已開啟",
   Shortcut: "快速鍵",
   "Not set": "未設定",
-  "Show FreeFall in": "FreeFall 顯示位置",
+  "Show KAIN Freefall in": "KAIN Freefall 顯示位置",
   Both: "兩者",
   "Open at login": "登入時開啟",
   More: "更多",
@@ -2330,7 +2425,7 @@ const traditionalChinese = {
     "新 AI 可用之前，目前的 AI 會保持連接。",
   "Say it instead of typing": "以語音代替打字",
   "You can still type": "你仍可以打字",
-  "Start listening when FreeFall opens": "開啟 FreeFall 時開始聆聽",
+  "Start listening when KAIN Freefall opens": "開啟 KAIN Freefall 時開始聆聽",
   "{service} hears you directly while you talk.":
     "說話時，{service} 會直接聽到你的聲音。",
   "Turn speech into text on {computer}": "在{computer}上把語音轉成文字",
@@ -2352,7 +2447,8 @@ const traditionalChinese = {
   "Slower. You approve each step.": "較慢，每一步都由你核准。",
   Never: "從不",
   "Never asks": "從不詢問",
-  "FreeFall acts without checking with you.": "FreeFall 會直接操作，不再詢問。",
+  "KAIN Freefall acts without checking with you.":
+    "KAIN Freefall 會直接操作，不再詢問。",
   "A wrong click could send, buy or delete something. Stop still works at any time.":
     "誤按可能會傳送、購買或刪除內容。你仍可隨時停止。",
   "You can always say or press Stop.": "你隨時可以說「停止」或按停止。",
@@ -2365,8 +2461,8 @@ const traditionalChinese = {
   "The test picture was discarded.": "測試圖片已捨棄。",
   "One window only is on. Screen test skipped.":
     "已開啟「僅限一個視窗」。已略過螢幕測試。",
-  "Turn on screen access and reopen FreeFall.":
-    "請允許存取螢幕並重新開啟 FreeFall。",
+  "Turn on screen access and reopen KAIN Freefall.":
+    "請允許存取螢幕並重新開啟 KAIN Freefall。",
   Display: "顯示器",
   "Check your display selection in More.": "請在「更多」中檢查選取的顯示器。",
   "This desktop can’t report keyboard focus.": "此桌面無法回報鍵盤焦點。",
@@ -2412,14 +2508,14 @@ const traditionalChinese = {
   "Look again only checks the result.": "「再看一次」只會檢查結果。",
   "Scroll sent": "已送出捲動指令",
   "Testing…": "正在測試…",
-  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens FreeFall.":
-    "你的桌面不允許應用程式設定快速鍵。請在鍵盤設定中加入開啟 FreeFall 的快速鍵。",
-  "Opens and hides FreeFall from any app.":
-    "在任何應用程式中開啟或隱藏 FreeFall。",
+  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens KAIN Freefall.":
+    "你的桌面不允許應用程式設定快速鍵。請在鍵盤設定中加入開啟 KAIN Freefall 的快速鍵。",
+  "Opens and hides KAIN Freefall from any app.":
+    "在任何應用程式中開啟或隱藏 KAIN Freefall。",
   "What you can say": "你可以說什麼",
   "Quick commands that skip your AI": "不需 AI 的快速指令",
   Instructions: "指示",
-  "How FreeFall should work with you": "FreeFall 應如何配合你",
+  "How KAIN Freefall should work with you": "KAIN Freefall 應如何配合你",
   "Pause when I move the mouse": "移動滑鼠時暫停",
   Easily: "靈敏",
   Less: "較不靈敏",
@@ -2437,14 +2533,14 @@ const traditionalChinese = {
     "會隨你的請求傳送給 {service}。請勿在此輸入密碼。",
   Save: "儲存",
   "Check every day": "每天檢查",
-  "FreeFall keeps itself up to date": "FreeFall 會自動保持最新",
+  "KAIN Freefall keeps itself up to date": "KAIN Freefall 會自動保持最新",
   "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.":
-    "每天從 GitHub 取得一次新版本，並在你結束 FreeFall 時安裝。GitHub 能看到你的 IP 位址，但看不到你說了什麼或做了什麼。",
+    "每天從 GitHub 取得一次新版本，並在你結束 KAIN Freefall 時安裝。GitHub 能看到你的 IP 位址，但看不到你說了什麼或做了什麼。",
   "This copy can’t update itself. Download the new one.":
     "這個副本無法自行更新。請下載新版本。",
   "Update automatically": "自動更新",
   "Restart to update": "重新啟動以更新",
-  "FreeFall checks for updates": "FreeFall 會檢查更新",
+  "KAIN Freefall checks for updates": "KAIN Freefall 會檢查更新",
   "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.":
     "每天向 GitHub 詢問一次是否有新版本。GitHub 能看到你的 IP 位址，但看不到你說了什麼或做了什麼。",
   "Keep on": "保持開啟",
@@ -2465,9 +2561,9 @@ const traditionalChinese = {
   Back: "返回",
   "Step {now} of {total}": "第 {now} 步，共 {total} 步",
   "Your computer, by voice": "用聲音操作電腦",
-  "Say what you want, or type it. FreeFall sees your screen and does the clicking.":
-    "說出或輸入你的需求。FreeFall 會查看螢幕並替你點按。",
-  "Set up FreeFall": "設定 FreeFall",
+  "Say what you want, or type it. KAIN Freefall sees your screen and does the clicking.":
+    "說出或輸入你的需求。KAIN Freefall 會查看螢幕並替你點按。",
+  "Set up KAIN Freefall": "設定 KAIN Freefall",
   "Voice needs one more step": "語音還需要一步",
   "The built-in voice isn’t in the Linux app yet. You can add it with a short guide, or type for now.":
     "Linux 應用程式尚未內建語音。你可以依簡短指南加入，或先用打字。",
@@ -2475,11 +2571,11 @@ const traditionalChinese = {
   "Type for now": "先改用打字",
   "The microphone is off": "麥克風已關閉",
   "Microphone is off": "麥克風已關閉",
-  "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. FreeFall takes you straight to it.":
-    "按錯了？很容易解決。macOS 只詢問一次，開關現在在「系統設定」中。FreeFall 會直接帶你過去。",
-  "Windows keeps the switch in Settings. FreeFall takes you straight to it.":
-    "Windows 的開關在「設定」中。FreeFall 會直接帶你過去。",
-  "Let FreeFall hear you": "讓 FreeFall 聽到你",
+  "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. KAIN Freefall takes you straight to it.":
+    "按錯了？很容易解決。macOS 只詢問一次，開關現在在「系統設定」中。KAIN Freefall 會直接帶你過去。",
+  "Windows keeps the switch in Settings. KAIN Freefall takes you straight to it.":
+    "Windows 的開關在「設定」中。KAIN Freefall 會直接帶你過去。",
+  "Let KAIN Freefall hear you": "讓 KAIN Freefall 聽到你",
   "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac.":
     "按下按鈕，當 Mac 詢問時選擇「允許」。你的語音會直接在這台 Mac 上轉成文字。",
   "Press the button and start talking. Your speech turns into text right on this computer.":
@@ -2511,13 +2607,14 @@ const traditionalChinese = {
   "Click “{name}”?": "要按一下「{name}」嗎？",
   "Double-click “{name}”?": "要按兩下「{name}」嗎？",
   "Right-click “{name}”?": "要在「{name}」上按右鍵嗎？",
-  "FreeFall will press {keys} in {app}.": "FreeFall 會在 {app} 中按下 {keys}。",
-  "FreeFall will press {keys}.": "FreeFall 會按下 {keys}。",
-  "FreeFall will click “{name}” in {app}.":
-    "FreeFall 會在 {app} 中按一下「{name}」。",
-  "FreeFall will click “{name}”.": "FreeFall 會按一下「{name}」。",
-  "FreeFall can’t read what this button does. Check the picture first.":
-    "FreeFall 無法辨識這個按鈕的作用。請先查看圖片。",
+  "KAIN Freefall will press {keys} in {app}.":
+    "KAIN Freefall 會在 {app} 中按下 {keys}。",
+  "KAIN Freefall will press {keys}.": "KAIN Freefall 會按下 {keys}。",
+  "KAIN Freefall will click “{name}” in {app}.":
+    "KAIN Freefall 會在 {app} 中按一下「{name}」。",
+  "KAIN Freefall will click “{name}”.": "KAIN Freefall 會按一下「{name}」。",
+  "KAIN Freefall can’t read what this button does. Check the picture first.":
+    "KAIN Freefall 無法辨識這個按鈕的作用。請先查看圖片。",
   "Pay for this?": "要付款嗎？",
   "Don’t pay": "不付款",
   "Delete this?": "要刪除嗎？",
@@ -2550,10 +2647,10 @@ const traditionalChinese = {
   "Scroll to the end first": "請先捲動到最後",
   "Starting voice…": "正在啟動語音辨識…",
 
-  "Part of FreeFall’s voice is missing. Install FreeFall again to use it. You can still type.":
-    "FreeFall 的語音辨識元件不完整。若要使用語音，請重新安裝 FreeFall。仍可輸入文字。",
-  "Voice couldn’t start. Try again, or reopen FreeFall. You can still type.":
-    "無法啟動語音辨識。請再試一次或重新開啟 FreeFall。仍可輸入文字。",
+  "Part of KAIN Freefall’s voice is missing. Install KAIN Freefall again to use it. You can still type.":
+    "KAIN Freefall 的語音辨識元件不完整。若要使用語音，請重新安裝 KAIN Freefall。仍可輸入文字。",
+  "Voice couldn’t start. Try again, or reopen KAIN Freefall. You can still type.":
+    "無法啟動語音辨識。請再試一次或重新開啟 KAIN Freefall。仍可輸入文字。",
   "Voice stopped unexpectedly. Try again.": "語音辨識意外停止。請再試一次。",
   "Choose TrustedRouter for this key.": "要使用此金鑰，請選擇 TrustedRouter。",
 
@@ -2564,8 +2661,8 @@ const traditionalChinese = {
   "Paused · GNOME couldn’t confirm your keyboard layout.":
     "已暫停 · GNOME 無法確認目前的鍵盤配置。",
 
-  "Focus a window before opening FreeFall.":
-    "開啟 FreeFall 前，請先選取目標視窗。",
+  "Focus a window before opening KAIN Freefall.":
+    "開啟 KAIN Freefall 前，請先選取目標視窗。",
 
   "Use one active display on niri or Sway.":
     "在 niri 或 Sway 中，請只啟用一台顯示器。",
@@ -2604,8 +2701,8 @@ const traditionalChinese = {
     "已找到 Hyprland 工具。請只使用一台顯示器。",
   "X11 input via xdotool.": "透過 xdotool 在 X11 中輸入。",
   "Install grim to capture your display.": "請安裝 grim 以擷取螢幕畫面。",
-  "Drag to move FreeFall": "拖曳以移動 FreeFall",
-  "Ask FreeFall…": "問問 FreeFall…",
+  "Drag to move KAIN Freefall": "拖曳以移動 KAIN Freefall",
+  "Ask KAIN Freefall…": "問問 KAIN Freefall…",
   Command: "指令",
   Settings: "設定",
   Close: "關閉",
@@ -2634,10 +2731,11 @@ const traditionalChinese = {
   Listening: "正在聆聽",
   Working: "正在處理",
 
-  "Quit FreeFall": "結束 FreeFall",
-  "FreeFall · Sharing screen and microphone": "FreeFall · 正在分享螢幕與麥克風",
-  "FreeFall · Listening": "FreeFall · 正在聆聽",
-  "FreeFall · Working": "FreeFall · 正在處理",
+  "Quit KAIN Freefall": "結束 KAIN Freefall",
+  "KAIN Freefall · Sharing screen and microphone":
+    "KAIN Freefall · 正在分享螢幕與麥克風",
+  "KAIN Freefall · Listening": "KAIN Freefall · 正在聆聽",
+  "KAIN Freefall · Working": "KAIN Freefall · 正在處理",
   "Listening…": "正在聆聽…",
 
   "Whisper didn’t recognize a command. Try again or type it.":
@@ -2705,10 +2803,10 @@ const traditionalChinese = {
   Later: "稍後",
   OK: "確定",
   "Checking for updates…": "正在檢查更新…",
-  "FreeFall is up to date": "FreeFall 已是最新版本",
+  "KAIN Freefall is up to date": "KAIN Freefall 已是最新版本",
   "You’re running {version}. No newer compatible download is available.":
     "目前版本為 {version}，沒有可用的相容更新。",
-  "FreeFall {version} is available": "FreeFall {version} 已推出",
+  "KAIN Freefall {version} is available": "KAIN Freefall {version} 已推出",
   "Current version {version}. Download the update now? You’ll choose when to restart.":
     "目前版本為 {version}。要立即下載更新嗎？你可以自行選擇重新啟動的時間。",
   "Current version {version}. Open the release page to update this installation manually.":
@@ -2717,7 +2815,7 @@ const traditionalChinese = {
   "View release": "檢視版本",
   "Update downloaded": "更新已下載",
 
-  "FreeFall {version} is ready": "FreeFall {version} 已準備就緒",
+  "KAIN Freefall {version} is ready": "KAIN Freefall {version} 已準備就緒",
 
   "A session is active": "工作階段正在進行中",
   "Stop the session before restarting.": "請先停止工作階段，再重新啟動。",
@@ -2748,8 +2846,8 @@ const traditionalChinese = {
   "Sign-in cancelled.": "已取消登入。",
   "Microphone access is restricted by this Mac’s policy.":
     "這台 Mac 的政策限制了麥克風存取權限。",
-  "Turn on FreeFall in System Settings → Privacy & Security → Microphone. Then quit and reopen FreeFall.":
-    "請在「系統設定 → 隱私權與安全性 → 麥克風」中開啟 FreeFall，然後結束並重新開啟 FreeFall。",
+  "Turn on KAIN Freefall in System Settings → Privacy & Security → Microphone. Then quit and reopen KAIN Freefall.":
+    "請在「系統設定 → 隱私權與安全性 → 麥克風」中開啟 KAIN Freefall，然後結束並重新開啟 KAIN Freefall。",
 
   "Choose a connection in Settings and save before sharing your screen.":
     "請先在設定中選擇連線方式並儲存，再分享螢幕。",

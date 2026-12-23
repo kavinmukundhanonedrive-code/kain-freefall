@@ -128,7 +128,7 @@ async function bindTarget(steps, screen, { signal, review = true } = {}) {
           );
         if (answered === window)
           throw Error(
-            "Paused · This would type into the terminal running FreeFall. Nothing was sent.",
+            "Paused · This would type into the terminal running KAIN Freefall. Nothing was sent.",
           );
       }
       for (let waited = false; ; waited = true) {

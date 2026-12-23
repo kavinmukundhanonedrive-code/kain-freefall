@@ -1,4 +1,4 @@
-// Small stand-ins for the apps people ask FreeFall to use. Every page keeps its
+// Small stand-ins for the apps people ask KAIN Freefall to use. Every page keeps its
 // own record of what happened, and each task says which record is right. The
 // tasks follow published examples of what people do with Skydive.
 const style = `*{box-sizing:border-box}body{margin:0;font:15px system-ui;color:#1d1d1f;background:#f5f5f7}
@@ -434,7 +434,7 @@ const moved = (day, afternoon) => (s) => {
   );
 };
 // `say` is what the speech recognizer wrote down, mistakes included. A list is a
-// request the person corrects while FreeFall is working on it.
+// request the person corrects while KAIN Freefall is working on it.
 const tasks = [
   {
     id: "send-email",

@@ -447,10 +447,10 @@ test("with no free shortcut, setup names the menu bar on a Mac", () => {
     context.go("shortcut");
     assert.equal(context.heading, "Open it from the " + place, platform);
     context.go("ready");
-    assert.equal(context.heading, "FreeFall is ready", platform);
+    assert.equal(context.heading, "KAIN Freefall is ready", platform);
     assert(
       live.textContent.startsWith(
-        "FreeFall is ready. Open it from the " +
+        "KAIN Freefall is ready. Open it from the " +
           place +
           " whenever you need it.",
       ),

@@ -294,7 +294,7 @@ test("closed LocalVision client ignores ask, audio, and repeated fail calls", as
   assert.deepEqual(errors, []);
 });
 
-test("LocalVision gives the model one retry when FreeFall rejects its steps", async () => {
+test("LocalVision gives the model one retry when KAIN Freefall rejects its steps", async () => {
   const replies = [
     {
       answer: "",

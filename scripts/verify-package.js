@@ -117,7 +117,7 @@ function verifyResources(root, electronPlatformName, cpu, projectDir) {
     );
   if (electronPlatformName === "win32") {
     for (const file of [
-      join(root, "..", "FreeFall.exe"),
+      join(root, "..", require("../package.json").productName + ".exe"),
       binding,
       join(root, "llama", "llama-server.exe"),
       ...require("../app/whisper")
