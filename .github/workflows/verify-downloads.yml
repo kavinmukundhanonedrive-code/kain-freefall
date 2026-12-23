@@ -189,7 +189,7 @@ jobs:
           & .\scripts\verify-windows.ps1 -Path $portable
           & .\scripts\test-windows-launch.ps1 -Root $portable
           Invoke-Installer $setup
-          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter KAIN Freefall.exe -File
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'KAIN Freefall.exe' -File
           if (@($exe).Count -ne 1) { throw "Expected one per-user installation" }
           $root = $exe.DirectoryName
           & .\scripts\verify-windows.ps1 -Path $root
