@@ -1,0 +1,34 @@
+name: Build KAIN Freefall Windows installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [kain-local-first]
+    paths: [".github/workflows/windows-installer.yml", "app/**", "assets/**", "package*.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: node scripts/check-lockfile.js
+      - run: npm ci --ignore-scripts
+      - run: npm run servers
+      - name: Package the installer (unsigned)
+        run: npx electron-builder --win nsis --x64 --publish never "--config.nsis.artifactName=KAIN-Freefall-Setup.exe"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: KAIN-Freefall-Windows
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+          path: dist/KAIN-Freefall-Setup.exe
