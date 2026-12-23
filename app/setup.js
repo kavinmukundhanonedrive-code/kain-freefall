@@ -268,11 +268,16 @@ const screens = {
             )
           : copy(
               tr("Let KAIN Freefall hear you"),
-              tr(
-                mac()
-                  ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac."
-                  : "Press the button and start talking. Your speech turns into text right on this computer.",
-              ),
+              // The AI is chosen by now. Say so when it will hear the voice.
+              prefs.hears === "ai" && prefs.configured
+                ? tr("{service} hears you directly while you talk.", {
+                    service: tr(serviceName(prefs.provider)),
+                  })
+                : tr(
+                    mac()
+                      ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac."
+                      : "Press the button and start talking. Your speech turns into text right on this computer.",
+                  ),
             ),
       foot(
         link(tr(off ? "Type instead" : "Continue without voice"), withoutVoice),
@@ -1375,7 +1380,7 @@ async function withoutVoice() {
   const saved = await sky.invoke("set", "voice", false);
   if (visit !== token) return;
   prefs = saved;
-  go("ai");
+  after();
 }
 async function askMicrophone() {
   const visit = ++token;

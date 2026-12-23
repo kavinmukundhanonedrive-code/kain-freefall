@@ -52,40 +52,8 @@ module.exports = async function checkSetup({
   assert(win.isVisible() && !find("coach"));
   assert.equal(await run("step"), "welcome");
 
-  // Voice. A “no” keeps typing available and never traps anyone.
-  if (process.platform === "linux") {
-    const originalFetch = global.fetch;
-    const health = [];
-    try {
-      global.fetch = async (url) => {
-        health.push(url);
-        return Response.json({ status: "loading" });
-      };
-      await next();
-      await title("Voice needs one more step");
-      await sees(
-        '!$("next").disabled && $("next").textContent === "Type for now"',
-      );
-      assert.deepEqual(health, [
-        require("../app/local-services").endpoint("whisper") + "/health",
-      ]);
-      await next();
-    } finally {
-      global.fetch = originalFetch;
-    }
-  } else {
-    await next();
-    await title("Let KAIN Freefall hear you");
-    if (mac) {
-      access.refuse = true;
-      await next();
-      await title("The microphone is off");
-      access.refuse = false;
-    }
-    await run('view.querySelector(".foot .link").click()');
-  }
+  await next();
   await title("Choose your AI");
-  assert.equal(await run("prefs.voice"), false);
 
   // Every way in has its own screen, and each one leads back.
   for (const [step, text] of [
@@ -143,17 +111,53 @@ module.exports = async function checkSetup({
   await sees('view.querySelector("[role=alert]")?.textContent.length > 0');
   assert.equal(await run("prefs.configured"), false);
   keys.refuse = "";
-  await next();
-  await sees('step !== "key"');
-  assert.deepEqual(
-    keys.seen.map(([id]) => id),
-    ["openrouter", "openrouter"],
-  );
-  assert.equal(await run("prefs.provider"), "openrouter");
-  assert(
-    !(await run("JSON.stringify(prefs).includes('sk-or-v1')")),
-    "The key must stay in the main process",
-  );
+  // The AI comes first, so a connected key leads on to the microphone. A “no”
+  // there keeps typing available and never traps anyone.
+  const originalFetch = global.fetch;
+  const health = [];
+  try {
+    if (process.platform === "linux")
+      global.fetch = async (url, options) => {
+        if (!String(url).endsWith("/health"))
+          return originalFetch(url, options);
+        health.push(url);
+        return Response.json({ status: "loading" });
+      };
+    await next();
+    await sees('step === "mic"');
+    assert.deepEqual(
+      keys.seen.map(([id]) => id),
+      ["openrouter", "openrouter"],
+    );
+    assert.equal(await run("prefs.provider"), "openrouter");
+    assert(
+      !(await run("JSON.stringify(prefs).includes('sk-or-v1')")),
+      "The key must stay in the main process",
+    );
+    if (process.platform === "linux") {
+      await title("Voice needs one more step");
+      await sees(
+        '!$("next").disabled && $("next").textContent === "Type for now"',
+      );
+      assert.deepEqual(health, [
+        require("../app/local-services").endpoint("whisper") + "/health",
+      ]);
+      await next();
+    } else {
+      await title("Let KAIN Freefall hear you");
+      if (mac) {
+        access.refuse = true;
+        await next();
+        await title("The microphone is off");
+        access.refuse = false;
+      }
+      await run('view.querySelector(".foot .link").click()');
+    }
+  } finally {
+    global.fetch = originalFetch;
+  }
+  await sees('step !== "mic"');
+  assert.equal(await run("prefs.voice"), false);
   console.log("Setup recognizes a key, checks it and keeps it private");
 
   if (process.platform !== "win32") {

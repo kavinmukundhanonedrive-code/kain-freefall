@@ -2,13 +2,15 @@
 $ErrorActionPreference = "Stop"
 $verify = Join-Path $PSScriptRoot '../scripts/verify-windows.ps1'
 $fixture = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+# A made-up signer. This project has no signing certificate of its own.
+$fixtureSigner = 'Fixture Publisher'
 $native = 'resources\app.asar.unpacked\node_modules\@koromix\koffi-win32-x64\win32_x64\koffi.node'
 $koffi = Join-Path $fixture $native
 $speech = 'resources\whisper\whisper-server.exe'
 
 function Get-AuthenticodeSignature([string]$LiteralPath) {
   $kind = Get-Content -LiteralPath $LiteralPath
-  $signer = [pscustomobject]@{ Subject = "" }
+  $signer = [pscustomobject]@{ Subject = $fixtureSigner }
   if ($kind -eq 'Vendor') { $signer.Subject = "Microsoft Corporation" }
   $signer | Add-Member ScriptMethod GetNameInfo { $this.Subject }
   [pscustomobject]@{
@@ -21,7 +23,7 @@ function Get-AuthenticodeSignature([string]$LiteralPath) {
 
 function Expect-Failure([string]$Pattern) {
   try {
-    & $verify -Path $fixture
+    & $verify -Path $fixture -Publisher $fixtureSigner
   } catch {
     if ($_.Exception.Message -notmatch $Pattern) { throw }
     return
@@ -96,8 +98,14 @@ try {
     Set-Content -LiteralPath (Join-Path $fixture $name) -Value 'Valid'
   }
   Set-Content -LiteralPath (Join-Path $fixture 'd3dcompiler_47.dll') -Value 'Vendor'
-  & $verify -Path $fixture
-  & $verify -Path (Join-Path $fixture 'KAIN Freefall.exe')
+  & $verify -Path $fixture -Publisher $fixtureSigner
+  & $verify -Path (Join-Path $fixture 'KAIN Freefall.exe') -Publisher $fixtureSigner
+  try {
+    & $verify -Path (Join-Path $fixture 'KAIN Freefall.exe')
+    throw 'Verification unexpectedly passed without a publisher'
+  } catch {
+    if ($_.Exception.Message -notmatch 'Expected a timestamped signature') { throw }
+  }
   Test-Launch 'Ready'
   if ($IsWindows) {
     Test-Launch 'BriefLock'
@@ -110,13 +118,13 @@ try {
   Test-Launch 'Block' 'event 3077'
   $nested = Join-Path $fixture 'resources\d3dcompiler_47.dll'
   Set-Content -LiteralPath $nested -Value 'Vendor'
-  Expect-Failure 'Monstar Lab.*d3dcompiler_47'
+  Expect-Failure 'Fixture Publisher.*d3dcompiler_47'
   Remove-Item -LiteralPath $nested
   foreach ($name in $native, 'dxcompiler.dll', 'vk_swiftshader.dll') {
     $component = Join-Path $fixture $name
     foreach ($kind in 'Unsigned', 'Untimed', 'Vendor') {
       Set-Content -LiteralPath $component -Value $kind
-      Expect-Failure ('Monstar Lab.*' + [regex]::Escape((Split-Path $name -Leaf)))
+      Expect-Failure ('Fixture Publisher.*' + [regex]::Escape((Split-Path $name -Leaf)))
     }
     Set-Content -LiteralPath $component -Value 'Valid'
   }
