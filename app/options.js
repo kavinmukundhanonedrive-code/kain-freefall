@@ -10,6 +10,7 @@ const options = {
   localVoice: flag,
   slow: flag,
   shareControls: flag,
+  wakeWord: flag,
   oneWindow: flag,
   automaticUpdates: flag,
   reviewMode: (value) => ["matters", "all", "never"].includes(value),

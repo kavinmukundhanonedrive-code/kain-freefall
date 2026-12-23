@@ -106,6 +106,7 @@ const codex = require("./codex");
 const { OnDevice } = require("./on-device");
 const { LocalModels } = require("./local-models");
 const { Tiered } = require("./tiered");
+const { WakeWord } = require("./wake-word");
 const { Setup } = require("./setup-window");
 const { Presence } = require("./presence");
 const { normalizeBaseUrl } = require("./gateway-url");
@@ -870,6 +871,8 @@ function settings() {
     reviewMode: reviewMode(),
     shareControls: config.shareControls === true,
     cloudAssist: config.cloudAssist === true,
+    canWake: canWake(),
+    wakeWord: config.wakeWord === true && config.voice !== false && canWake(),
     // Only these desktops can name their buttons.
     controlNames: !driver.hypr && !driver.gnome,
     pointerMode: pointerMode(config.pointerMode),
@@ -3330,6 +3333,38 @@ ipcMain.on("audio", (_, bytes) => {
   // While a question is open, nothing said reaches the AI.
   if (reviewing()) answer?.audio(bytes);
   else live?.audio(bytes);
+});
+// Off until someone turns it on, and only with speech that stays here.
+const canWake = () => !waylandOnly && (!!whisper || linux);
+const wakeIdle = () =>
+  config.wakeWord === true &&
+  config.voice !== false &&
+  configured() &&
+  !voice &&
+  !busy &&
+  !lesson &&
+  !setup?.active &&
+  !reviewing();
+const wake = new WakeWord({
+  recognize: (audio, signal) => transcribe(audio, fetch, signal, "en", tr),
+  active: wakeIdle,
+  woke: async (command) => {
+    await show({ listen: false });
+    // Commands that can't be spoken in a conversation can't follow the name
+    // either. Then listen, as if only the name had been said.
+    const typedOnly =
+      isWorkflow(command) ||
+      learningCommand(command) ||
+      desktopCommand(command) ||
+      browserCommand(command);
+    if (!command || typedOnly) return ui("listen");
+    if (spokenStop(command)) return stop();
+    rememberRequest(command);
+    await run(command);
+  },
+});
+ipcMain.on("wake", (event, bytes) => {
+  if (event.sender === bar?.webContents && canWake()) wake.audio(bytes);
 });
 ipcMain.handle("voice", async (event, automatic = false, trialId) => {
   if (event.sender !== bar?.webContents) return;

@@ -256,3 +256,7 @@ See the [MIT license](LICENSE) for warranty terms.
 Off by default. It applies when the connection is Ollama and “Send hard tasks to Gemini” is on. Coding and other demanding requests, and requests the local model fails on before doing anything, go to Google. Google receives the request, pictures of the screen, up to the last eight messages and your preferences. Speech is transcribed on this computer. The bar names Gemini while it works and marks its answers. The key is stored like other API keys.
 
 “Set up local AI” downloads `qwen3-vl:2b-instruct` through your own Ollama and `ggml-small-q5_1.bin` from a pinned Hugging Face revision, checked against its SHA-256.
+
+## Wake word (KAIN Freefall)
+
+Off by default, under Settings → Voice. While it’s on, the microphone stays open. Whisper on this computer turns speech into text; anything that doesn’t start with “Hey KAIN” or “Hey FreeFall” is dropped, and nothing is saved or sent. It is ignored while a request, conversation, approval or setup is under way. Words after the name run as a request, which goes to your chosen AI.

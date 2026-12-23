@@ -430,6 +430,17 @@ const pages = {
           prefs.autoListen,
           attempt((on) => set("autoListen", on)),
         ),
+      prefs.voice &&
+        prefs.canWake &&
+        toggles(
+          tr("Wake word"),
+          tr(
+            "Say “Hey KAIN” or “Hey FreeFall”. The microphone stays on, and speech is checked on {computer}.",
+            { computer: here() },
+          ),
+          prefs.wakeWord,
+          attempt((on) => set("wakeWord", on)),
+        ),
       hearing(),
     ];
   },

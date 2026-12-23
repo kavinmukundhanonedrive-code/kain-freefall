@@ -1,4 +1,7 @@
 const korean = {
+  "Wake word": "호출어",
+  "Say “Hey KAIN” or “Hey FreeFall”. The microphone stays on, and speech is checked on {computer}.":
+    "“Hey KAIN” 또는 “Hey FreeFall”이라고 말하세요. 마이크는 계속 켜져 있으며 음성은 {computer}에서 확인합니다.",
   "Local first, Gemini for hard tasks": "로컬 우선, 어려운 작업은 Gemini",
   "Gemini is on": "Gemini 켜짐",
   "Gemini is off": "Gemini 꺼짐",
@@ -959,6 +962,9 @@ const korean = {
 };
 
 const simplifiedChinese = {
+  "Wake word": "唤醒词",
+  "Say “Hey KAIN” or “Hey FreeFall”. The microphone stays on, and speech is checked on {computer}.":
+    "说“Hey KAIN”或“Hey FreeFall”。麦克风保持开启，语音在{computer}上识别。",
   "Local first, Gemini for hard tasks": "本地优先，难题交给 Gemini",
   "Gemini is on": "Gemini 已开启",
   "Gemini is off": "Gemini 已关闭",
@@ -1910,6 +1916,9 @@ const simplifiedChinese = {
 };
 
 const traditionalChinese = {
+  "Wake word": "喚醒詞",
+  "Say “Hey KAIN” or “Hey FreeFall”. The microphone stays on, and speech is checked on {computer}.":
+    "說「Hey KAIN」或「Hey FreeFall」。麥克風保持開啟，語音在{computer}上辨識。",
   "Local first, Gemini for hard tasks": "本機優先，難題交給 Gemini",
   "Gemini is on": "Gemini 已開啟",
   "Gemini is off": "Gemini 已關閉",
