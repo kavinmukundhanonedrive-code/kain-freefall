@@ -30,14 +30,14 @@ const here = () =>
   );
 const heights = {
   welcome: 0,
-  mic: 0.12,
-  voice: 0.12,
-  ai: 0.24,
-  chatgpt: 0.24,
-  local: 0.24,
-  smart: 0.24,
-  key: 0.24,
-  server: 0.24,
+  ai: 0.12,
+  chatgpt: 0.12,
+  local: 0.12,
+  smart: 0.12,
+  key: 0.12,
+  server: 0.12,
+  mic: 0.24,
+  voice: 0.24,
   access: 0.36,
   shortcut: 0.47,
   practice: 0.56,
@@ -45,8 +45,8 @@ const heights = {
 };
 const path = () => [
   "welcome",
-  "mic",
   "ai",
+  "mic",
   ...(prefs.platform === "win32" ? [] : ["access"]),
   "shortcut",
   "practice",

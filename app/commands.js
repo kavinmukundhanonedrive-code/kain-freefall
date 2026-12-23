@@ -1,6 +1,6 @@
 const { quickCommand, withoutTrailingPunctuation } = require("./languages");
 const { shortcut } = require("./shortcuts");
-const { windowsApps } = require("./windows-apps");
+const { windowsApps, findInstalledApp } = require("./windows-apps");
 const folders = ["desktop", "downloads", "documents", "pictures", "videos"];
 const programs = {
   calendar: ["Calendar", "outlookcal:"],
@@ -52,7 +52,7 @@ function appName(text) {
 }
 // Keep the initial instructions and first-call correction in sync.
 const openHint =
-  "Use open only for listed app and folder names. It cannot search. For an unlisted app, use a clearly identified icon on the current screen or explain the limitation. Never substitute a different app.";
+  "Use open only for listed app and folder names, or on Windows the exact Start menu name of an installed app. It cannot search. For an unlisted app, use a clearly identified icon on the current screen or explain the limitation. Never substitute a different app.";
 const shortcutHint =
   "Use press for one key or chord such as down, enter, primary+l or primary+c. Modifiers (primary for Cmd or Ctrl, ctrl, alt, shift, meta) cannot be pressed alone.";
 
@@ -185,7 +185,9 @@ function local(input, language, platform = process.platform) {
   const text = spoken(input);
   // "Open up Safari", "open the calculator app" and "open my pictures folder".
   const open =
-    /^open (?:up )?(?:(?:my|the) )?([a-z ]+?)(?: (app|folder))?$/.exec(text);
+    /^open (?:up )?(?:(?:my|the) )?([a-z0-9 .+-]+?)(?: (app|folder))?$/.exec(
+      text,
+    );
   if (open) {
     const name = appName(open[1]);
     const kind = open[2];
@@ -196,6 +198,9 @@ function local(input, language, platform = process.platform) {
           (platform === "win32" && windowsApps.includes(name))))
     )
       return { action: "open", text: name };
+    const found =
+      platform === "win32" && kind !== "folder" && findInstalledApp(name);
+    if (found) return { action: "open", text: found };
   }
   const step = shortcut(text, platform);
   if (step) return step;
@@ -434,9 +439,9 @@ function validate(steps) {
       throw Error("Invalid text");
     if (a === "open") {
       const name = appName(s.text);
-      if (!appNames.includes(name))
-        throw new UnsupportedCommand("Unsupported app", openHint);
-      s.text = name;
+      const found = appNames.includes(name) ? name : findInstalledApp(name);
+      if (!found) throw new UnsupportedCommand("Unsupported app", openHint);
+      s.text = found;
     }
     if (a === "press") {
       s.text = normalizeShortcut(s.text);

@@ -52,7 +52,13 @@ const {
   whisperLanguage,
 } = require("./languages");
 const { LocalCommands, folders, programs, validate } = require("./commands");
-const { windowsApps, openWindowsApp } = require("./windows-apps");
+const {
+  windowsApps,
+  openWindowsApp,
+  loadInstalledApps,
+  findInstalledApp,
+  openInstalledApp,
+} = require("./windows-apps");
 const Live = require("./realtime");
 const { Gemini } = require("./gemini");
 const LocalVision = require("./local-vision");
@@ -2259,6 +2265,8 @@ async function openProgram(name) {
   }
   if (process.platform === "win32" && windowsApps.includes(name))
     return openWindowsApp(name);
+  if (process.platform === "win32" && !Object.hasOwn(programs, name))
+    return openInstalledApp(findInstalledApp(name));
   const target = programs[name][mac ? 0 : 1];
   if (mac) {
     await promisify(execFile)("/usr/bin/open", ["-a", target]);
@@ -4110,6 +4118,7 @@ else
       });
     if (!waylandOnly) {
       onDevice = new OnDevice({
+        retries: [1000, 3000, 8000],
         programs: packagedPrograms("llama"),
         folder: path.join(app.getPath("userData"), "models"),
         changed: (state) => setup?.send("onDevice", state),
@@ -4234,6 +4243,7 @@ else
           ui("listen");
         },
       });
+    loadInstalledApps();
     // A login launch waits in the tray; the shortcut and tray menu still work.
     bar.once("ready-to-show", () => {
       barReady = true;

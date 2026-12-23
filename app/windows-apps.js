@@ -1,4 +1,4 @@
-const { spawn } = require("node:child_process");
+const { spawn, execFile } = require("node:child_process");
 const { once } = require("node:events");
 const { statSync, realpathSync } = require("node:fs");
 const { win32: path } = require("node:path");
@@ -109,4 +109,73 @@ async function openWindowsApp(
   }
 }
 
-module.exports = { windowsApps, openWindowsApp };
+// Everything in the Start menu, apart from tools that would run typed commands.
+const risky =
+  /powershell|command prompt|terminal|^cmd|^run$|registry|wsl|ubuntu|debian|bash|python|node\.js|uninstall|windows tools|task scheduler/i;
+const installed = new Map();
+function remember(list) {
+  installed.clear();
+  for (const item of [list].flat()) {
+    const name = String(item?.Name || "")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+    const id = String(item?.AppID || "");
+    if (name && id && !risky.test(name) && !risky.test(id))
+      installed.set(name, id);
+  }
+}
+function loadInstalledApps() {
+  if (process.platform !== "win32") return;
+  execFile(
+    path.join(
+      process.env.SystemRoot || "C:\\Windows",
+      "System32/WindowsPowerShell/v1.0/powershell.exe",
+    ),
+    [
+      "-NoProfile",
+      "-NonInteractive",
+      "-Command",
+      "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-StartApps | ConvertTo-Json -Compress",
+    ],
+    { windowsHide: true, timeout: 20000 },
+    (error, output) => {
+      if (error) return;
+      try {
+        remember(JSON.parse(output));
+      } catch {
+        // Keep the built-in list if Windows returns something unexpected.
+      }
+    },
+  );
+}
+// "writer" finds "libreoffice writer", as long as only one app ends that way.
+function findInstalledApp(name) {
+  if (installed.has(name)) return name;
+  const close = [...installed.keys()].filter((key) => key.endsWith(" " + name));
+  return close.length === 1 ? close[0] : undefined;
+}
+async function openInstalledApp(name, { run = spawn } = {}) {
+  const id = installed.get(name);
+  if (!id) throw Error("Unsupported app");
+  const explorer = path.join(
+    process.env.SystemRoot || "C:\\Windows",
+    "explorer.exe",
+  );
+  const child = run(explorer, ["shell:AppsFolder\\" + id], {
+    detached: true,
+    stdio: "ignore",
+    shell: false,
+  });
+  await once(child, "spawn");
+  child.unref();
+}
+
+module.exports = {
+  windowsApps,
+  openWindowsApp,
+  loadInstalledApps,
+  remember,
+  findInstalledApp,
+  openInstalledApp,
+};

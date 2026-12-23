@@ -3,6 +3,7 @@
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
+const { setTimeout: wait } = require("node:timers/promises");
 const { PackagedServer } = require("./whisper");
 const { download } = require("./download");
 
@@ -65,8 +66,9 @@ class OnDevice {
     request,
     memory = os.totalmem(),
     server,
+    retries = [],
   }) {
-    Object.assign(this, { folder, changed, request, memory });
+    Object.assign(this, { folder, changed, request, memory, retries });
     this.server = server || new ModelServer(programs, folder);
     this.phase = "idle";
   }
@@ -140,21 +142,36 @@ class OnDevice {
     this.job = (async () => {
       let before = 0;
       for (const item of model.files) {
-        await download(
-          { ...item, url: source + item.name },
-          this.file(item.name),
-          {
-            signal: controller.signal,
-            request: this.request,
-            progress: (done, size) => {
-              this.done = before + done;
-              if (done === size) return this.report("checking");
-              if (Date.now() - last < 250) return;
-              last = Date.now();
-              this.report("getting");
-            },
-          },
-        );
+        // Model hosts drop out now and then. Carry on from the saved bytes.
+        for (let attempt = 0; ; attempt++) {
+          try {
+            await download(
+              { ...item, url: source + item.name },
+              this.file(item.name),
+              {
+                signal: controller.signal,
+                request: this.request,
+                progress: (done, size) => {
+                  this.done = before + done;
+                  if (done === size) return this.report("checking");
+                  if (Date.now() - last < 250) return;
+                  last = Date.now();
+                  this.report("getting");
+                },
+              },
+            );
+            break;
+          } catch (error) {
+            const delay = this.retries[attempt];
+            if (!["stopped", "failed"].includes(error.kind) || !delay)
+              throw error;
+            await wait(delay, undefined, { signal: controller.signal }).catch(
+              () => {
+                throw Object.assign(Error(), { kind: "cancelled" });
+              },
+            );
+          }
+        }
         before += item.size;
       }
     })()
