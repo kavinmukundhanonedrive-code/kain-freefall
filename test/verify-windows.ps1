@@ -8,7 +8,7 @@ $speech = 'resources\whisper\whisper-server.exe'
 
 function Get-AuthenticodeSignature([string]$LiteralPath) {
   $kind = Get-Content -LiteralPath $LiteralPath
-  $signer = [pscustomobject]@{ Subject = "Monstar Lab Pte Ltd" }
+  $signer = [pscustomobject]@{ Subject = "" }
   if ($kind -eq 'Vendor') { $signer.Subject = "Microsoft Corporation" }
   $signer | Add-Member ScriptMethod GetNameInfo { $this.Subject }
   [pscustomobject]@{
@@ -49,7 +49,7 @@ function Test-Launch([string]$Scenario, [string]$Failure) {
     $mock = [pscustomobject]@{
       HasExited = $false
       MainWindowHandle = [IntPtr]1
-      MainWindowTitle = if ($Scenario -eq 'NoWindow') { '' } else { 'Opensky' }
+      MainWindowTitle = if ($Scenario -eq 'NoWindow') { '' } else { 'FreeFall' }
       Modules = @([pscustomobject]@{ FileName = if ($Scenario -eq 'WrongModule') { 'other' } else { $koffi } })
     }
     $mock | Add-Member ScriptMethod Refresh {}
@@ -88,16 +88,16 @@ try {
   [IO.Directory]::CreateDirectory((Join-Path $fixture (Split-Path $speech))) | Out-Null
   [IO.Directory]::CreateDirectory((Join-Path $fixture 'resources\llama')) | Out-Null
   [IO.Directory]::CreateDirectory((Join-Path $fixture 'resources\controls')) | Out-Null
-  foreach ($name in 'Opensky.exe', 'dxcompiler.dll', 'ffmpeg.dll', 'Opensky_wer.dll',
+  foreach ($name in 'FreeFall.exe', 'dxcompiler.dll', 'ffmpeg.dll', 'FreeFall_wer.dll',
                      'vk_swiftshader.dll', 'vulkan-1.dll', $speech,
                      'resources\whisper\whisper-server-compat.exe',
                      'resources\llama\llama-server.exe',
-                     'resources\controls\opensky-controls.exe', $native) {
+                     'resources\controls\freefall-controls.exe', $native) {
     Set-Content -LiteralPath (Join-Path $fixture $name) -Value 'Valid'
   }
   Set-Content -LiteralPath (Join-Path $fixture 'd3dcompiler_47.dll') -Value 'Vendor'
   & $verify -Path $fixture
-  & $verify -Path (Join-Path $fixture 'Opensky.exe')
+  & $verify -Path (Join-Path $fixture 'FreeFall.exe')
   Test-Launch 'Ready'
   if ($IsWindows) {
     Test-Launch 'BriefLock'

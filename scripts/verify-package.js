@@ -41,7 +41,7 @@ function verifyResources(root, electronPlatformName, cpu, projectDir) {
     join(root, "app.asar"),
     projectDir,
     electronPlatformName === "linux"
-      ? ["assets/icon.png", "packaging/omarchy/opensky.lua"]
+      ? ["assets/icon.png", "packaging/omarchy/freefall.lua"]
       : [],
   );
   const extra = entries.find(
@@ -117,7 +117,7 @@ function verifyResources(root, electronPlatformName, cpu, projectDir) {
     );
   if (electronPlatformName === "win32") {
     for (const file of [
-      join(root, "..", "Opensky.exe"),
+      join(root, "..", "FreeFall.exe"),
       binding,
       join(root, "llama", "llama-server.exe"),
       ...require("../app/whisper")

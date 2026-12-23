@@ -37,7 +37,7 @@ A separate run sends a free-form request through the local vision client. A simu
 To start the workflow by voice, pass a reviewed Whisper build folder. For example, on an Apple Silicon Mac after packaging, run
 
 ```sh
-npm run bench:desktop:window -- dist/mac-arm64/Opensky.app/Contents/Resources/whisper
+npm run bench:desktop:window -- dist/mac-arm64/FreeFall.app/Contents/Resources/whisper
 ```
 
 The [voice runner](../scripts/spoken-workflow.js) plays synthetic speech in 20 ms blocks through the local voice client. It must recognize “Run workflow daily report” and dispatch the saved workflow once without contacting an AI. The [speech server check](../scripts/check-whisper.js) also tests whether “Stop listening” is recognized as a stop command after a restart. Both fixtures use eSpeak NG 1.52.0, English at 165 words per minute, resampled to 16 kHz mono PCM16. No microphone or speech synthesizer is needed to run them.
@@ -59,9 +59,9 @@ npm run test:understanding
 npm run test:understanding -- calendar find
 ```
 
-[23 tasks](../scripts/understanding-apps.js) run in 14 small stand-in apps, one at a time in a hidden Electron window. They follow what people ask [Skydive](https://learn.chatgpt.com/docs/features/skydive) for, such as writing an email, formatting a sheet, sorting files or being shown how something works. Some requests contain a word that speech recognition got wrong, such as “undue” for “undo”, and some are corrected halfway. The [test](../scripts/check-understanding.js) uses the production ChatGPT connection, instructions and checks for a batch, and sends the steps to the hidden page. A task passes only if the app ends in the right state. An action that sends, buys, moves or deletes something must say so. Opensky’s approval, target checks and voice aren’t part of it, and nothing reads or controls the real desktop.
+[23 tasks](../scripts/understanding-apps.js) run in 14 small stand-in apps, one at a time in a hidden Electron window. They follow what people ask [Skydive](https://learn.chatgpt.com/docs/features/skydive) for, such as writing an email, formatting a sheet, sorting files or being shown how something works. Some requests contain a word that speech recognition got wrong, such as “undue” for “undo”, and some are corrected halfway. The [test](../scripts/check-understanding.js) uses the production ChatGPT connection, instructions and checks for a batch, and sends the steps to the hidden page. A task passes only if the app ends in the right state. An action that sends, buys, moves or deletes something must say so. FreeFall’s approval, target checks and voice aren’t part of it, and nothing reads or controls the real desktop.
 
-Set `OPENSKY_MODEL` for another model and `OPENSKY_SHOW=1` to see each step.
+Set `FREEFALL_MODEL` for another model and `FREEFALL_SHOW=1` to see each step.
 
 | Version | Model | Passed | Median per task | Batches |
 | --- | --- | ---: | ---: | ---: |
@@ -80,7 +80,7 @@ The timing fields are in milliseconds. They cover replay after setup, including 
 
 ## Scrolling
 
-After a scroll, Opensky compares two pictures to see whether the content moved. This check draws made-up pages in a hidden window, scrolls them and compresses the pictures the way the app does. The pages include pale text, dark pages, code, a chat list, a spreadsheet and pictures.
+After a scroll, FreeFall compares two pictures to see whether the content moved. This check draws made-up pages in a hidden window, scrolls them and compresses the pictures the way the app does. The pages include pale text, dark pages, code, a chat list, a spreadsheet and pictures.
 
 ```sh
 npm run bench:scroll

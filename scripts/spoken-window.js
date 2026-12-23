@@ -16,12 +16,12 @@ const profile = process.argv[2];
 const mac = process.platform === "darwin";
 const windows = process.platform === "win32";
 const linux = process.platform === "linux";
-app.setPath("userData", path.join(profile, "opensky"));
+app.setPath("userData", path.join(profile, "freefall"));
 fs.mkdirSync(app.getPath("userData"), { recursive: true });
 app.getPreferredSystemLanguages = () => ["en-US"];
-env.OPENSKY_CUSTOM_API_KEY = "synthetic";
-env.OPENSKY_CUSTOM_BASE_URL = "https://gateway.example.com/v1/";
-env.OPENSKY_WHISPER_PORT = "8178";
+env.FREEFALL_CUSTOM_API_KEY = "synthetic";
+env.FREEFALL_CUSTOM_BASE_URL = "https://gateway.example.com/v1/";
+env.FREEFALL_WHISPER_PORT = "8178";
 fs.writeFileSync(
   path.join(app.getPath("userData"), "preferences.json"),
   JSON.stringify({
@@ -361,7 +361,7 @@ async function verify() {
       );
       await wait(400);
       bar.hide();
-      app.emit("second-instance", {}, ["opensky"], profile, {
+      app.emit("second-instance", {}, ["freefall"], profile, {
         waylandOnly: false,
       });
       await until(() => bar.isVisible(), "the bar again");
@@ -423,7 +423,7 @@ async function verify() {
       await person.click(editor);
       await wait(300);
       bar.hide();
-      app.emit("second-instance", {}, ["opensky"], profile, {
+      app.emit("second-instance", {}, ["freefall"], profile, {
         waylandOnly: false,
       });
       await until(() => bar.isVisible(), "the bar again");

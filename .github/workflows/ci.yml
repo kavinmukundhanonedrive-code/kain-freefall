@@ -54,12 +54,12 @@ jobs:
           sudo -n apt-get update -qq
           sudo -n apt-get install -y --no-install-recommends xdotool python3-tk gir1.2-gtk-3.0 \
             python3-gi gir1.2-gst-plugins-base-1.0 gsettings-desktop-schemas libxkbcommon0 xkb-data
-          env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 OPENSKY_TEST_XVFB=1 \
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 FREEFALL_TEST_XVFB=1 \
             xvfb-run -a node --test test/keyboard-approval.test.js test/gnome.test.js
       - name: Measure GTK scrolling through an isolated X11 adapter
         if: runner.os == 'Linux'
         run: |
-          env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 OPENSKY_TEST_GTK=1 \
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 FREEFALL_TEST_GTK=1 \
             xvfb-run -a -s "-screen 0 1648x1030x24 -nolisten tcp" node --test test/gnome.test.js
       - name: Exercise Electron on the native desktop
         if: runner.os != 'Linux'
@@ -68,13 +68,13 @@ jobs:
         if: >-
           runner.os == 'Windows' && runner.arch == 'X64' &&
           runner.environment == 'github-hosted' &&
-          github.repository == 'saadkamal/opensky' &&
+          github.repository == 'kavinmukundhanonedrive-code/kain-freefall' &&
           ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
            (github.event_name == 'pull_request' && github.base_ref == 'main' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
             contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
         env:
-          OPENSKY_ARROW_SOURCE: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          FREEFALL_ARROW_SOURCE: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
         shell: bash
         run: |
           node scripts/run-window.js windows-arrows
@@ -82,7 +82,7 @@ jobs:
       - name: Speak, click and type in the real app on a hosted desktop
         if: >-
           runner.environment == 'github-hosted' &&
-          github.repository == 'saadkamal/opensky' &&
+          github.repository == 'kavinmukundhanonedrive-code/kain-freefall' &&
           ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
            (github.event_name == 'pull_request' && github.base_ref == 'main' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
@@ -127,18 +127,18 @@ jobs:
       - name: Launch the built AppImage and archive on X11 and check GNOME relaunch
         if: >-
           runner.os == 'Linux' && runner.environment == 'github-hosted' &&
-          github.repository == 'saadkamal/opensky' &&
+          github.repository == 'kavinmukundhanonedrive-code/kain-freefall' &&
           ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
            (github.event_name == 'pull_request' && github.base_ref == 'main' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
             contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
         env:
-          OPENSKY_LINUX_SOURCE: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          FREEFALL_LINUX_SOURCE: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
         run: |
           set -euo pipefail
           env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 XDG_SESSION_TYPE=x11 \
             GITHUB_ACTIONS="$GITHUB_ACTIONS" GITHUB_REPOSITORY="$GITHUB_REPOSITORY" \
-            RUNNER_ENVIRONMENT="$RUNNER_ENVIRONMENT" OPENSKY_LINUX_SOURCE="$OPENSKY_LINUX_SOURCE" \
+            RUNNER_ENVIRONMENT="$RUNNER_ENVIRONMENT" FREEFALL_LINUX_SOURCE="$FREEFALL_LINUX_SOURCE" \
             xvfb-run -a -s "-screen 0 1920x1200x24 -nolisten tcp" node scripts/run-window.js x11-capture
           sudo -n apt-get install -y --no-install-recommends libfuse2
           npm run dist:linux
@@ -148,12 +148,12 @@ jobs:
       - name: Compare the macOS source launch and development bundle identities
         if: >-
           runner.os == 'macOS' && runner.environment == 'github-hosted' &&
-          github.repository == 'saadkamal/opensky' &&
+          github.repository == 'kavinmukundhanonedrive-code/kain-freefall' &&
           ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
            (github.event_name == 'pull_request' && github.base_ref == 'main' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
             contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
-        run: node scripts/check-mac-launch.js dist/mac*/Opensky.app
+        run: node scripts/check-mac-launch.js dist/mac*/FreeFall.app
       - name: Build a local speech server for the Linux tests
         if: runner.os == 'Linux'
         run: npm run whisper -- --test-linux
@@ -161,7 +161,7 @@ jobs:
         shell: bash
         run: |
           case "$RUNNER_OS" in
-            macOS) folder=(dist/mac*/Opensky.app/Contents/Resources/whisper) ;;
+            macOS) folder=(dist/mac*/FreeFall.app/Contents/Resources/whisper) ;;
             Windows) folder=(dist/win-unpacked/resources/whisper) ;;
             Linux) folder=(vendor/whisper/linux-*) ;;
           esac
@@ -176,7 +176,7 @@ jobs:
   two-screens:
     name: Two screens · ubuntu-24.04
     if: >-
-      github.repository == 'saadkamal/opensky' &&
+      github.repository == 'kavinmukundhanonedrive-code/kain-freefall' &&
       ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
        (github.event_name == 'pull_request' && github.base_ref == 'main' &&
         github.event.pull_request.head.repo.full_name == github.repository &&

@@ -104,7 +104,7 @@ class Setup {
       fullscreenable: false,
       hasShadow: mac,
       show: false,
-      title: "Opensky",
+      title: "FreeFall",
       webPreferences: {
         preload: path.join(__dirname, "setup-preload.js"),
         sandbox: true,
@@ -246,7 +246,7 @@ class Setup {
     this.stopListening();
   }
 
-  /* Dragging Opensky into a list in System Settings. macOS decides. Opensky
+  /* Dragging FreeFall into a list in System Settings. macOS decides. FreeFall
      only watches whether the permission changed. */
   bundle() {
     const program = app.getPath("exe");

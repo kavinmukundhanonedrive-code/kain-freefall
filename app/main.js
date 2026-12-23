@@ -15,13 +15,13 @@ const {
 } = require("electron");
 // The request must survive failed session detection. Exit before registering
 // provider handlers or loading saved auto-listen preferences on any fallback.
-const waylandOnly = process.env.OPENSKY_WAYLAND_LOCAL === "1";
+const waylandOnly = process.env.FREEFALL_WAYLAND_LOCAL === "1";
 const linux = process.platform === "linux";
 const driver = linux ? require("./linux").linux() : require("./native");
 const { wayland } = driver;
 if (waylandOnly && !wayland) {
   console.error(
-    "OPENSKY_WAYLAND_LOCAL requires a niri or Sway Wayland session.",
+    "FREEFALL_WAYLAND_LOCAL requires a niri or Sway Wayland session.",
   );
   return app.exit(1);
 }
@@ -69,6 +69,7 @@ const {
   WhisperUnavailable,
 } = require("./local-services");
 const { WhisperServer } = require("./whisper");
+const { watchWakeWord } = require("./wake-word");
 const { Subscription, Server } = require("./codex");
 const { OpenRouter, OpenRouterText, catalog } = require("./openrouter");
 const { OpenAI, Google } = require("./openai");
@@ -241,6 +242,7 @@ let bar,
   stopActiveWatch;
 // A custom port means someone runs their own speech server.
 let whisper = null;
+let stopWakeWord = null;
 const packagedPrograms = (name) =>
   app.isPackaged
     ? path.join(process.resourcesPath, name)
@@ -251,7 +253,7 @@ const packagedPrograms = (name) =>
         (mac ? "mac" : "win") + "-" + process.arch,
       );
 function packagedWhisper() {
-  if (linux || process.env.OPENSKY_WHISPER_PORT) return;
+  if (linux || process.env.FREEFALL_WHISPER_PORT) return;
   const server = new WhisperServer(packagedPrograms("whisper"));
   server.incomplete = !server.available();
   // From source, people may not have built it. An installed app always has it.
@@ -589,7 +591,7 @@ const guard = new Guard({
       });
       // Only a click in the question moves the keyboard. After a timeout the
       // person may be typing in the bar.
-      // Clicking its text brings Opensky forward too, whatever answers it.
+      // Clicking its text brings FreeFall forward too, whatever answers it.
       const forward = () => !bar.isFocused() && frontApp()?.pid === process.pid;
       if (front && (touched || forward())) {
         await front.restore(proposal.signal);
@@ -732,7 +734,7 @@ function tellNews() {
   if (quietOpen) return void (quietOpen = false);
   if (config.asksLess === false)
     return ui("offer", {
-      title: tr("Opensky asks less now"),
+      title: tr("FreeFall asks less now"),
       text: tr(
         "It checks with you only when it matters, like before paying or deleting. You can go back to approving every step.",
       ),
@@ -744,13 +746,13 @@ function tellNews() {
     return ui("offer", {
       ...(updates.installs()
         ? {
-            title: tr("Opensky keeps itself up to date"),
+            title: tr("FreeFall keeps itself up to date"),
             text: tr(
               "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.",
             ),
           }
         : {
-            title: tr("Opensky checks for updates"),
+            title: tr("FreeFall checks for updates"),
             text: tr(
               "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.",
             ),
@@ -765,12 +767,12 @@ function tellNews() {
   ui("offer", {
     ...(updates.ready
       ? {
-          title: tr("Opensky {version} is ready", { version }),
+          title: tr("FreeFall {version} is ready", { version }),
           text: tr("It restarts in a few seconds and keeps your settings."),
           right: { label: tr("Restart"), act: "update:restart" },
         }
       : {
-          title: tr("Opensky {version} is available", { version }),
+          title: tr("FreeFall {version} is available", { version }),
           text: tr("This copy can’t update itself. Download the new one."),
           right: { label: tr("View release"), act: "update:page" },
         }),
@@ -909,7 +911,7 @@ function refreshSettings() {
   ui("prefs", data);
   setup?.send("prefs", data);
 }
-// Handlers answer only Opensky's own bar and setup window, never a frame
+// Handlers answer only FreeFall's own bar and setup window, never a frame
 // inside them.
 const fromBar = (event) =>
   bar &&
@@ -942,11 +944,11 @@ handle("startAtLogin", (enabled) => {
 handle("openLink", (address) => {
   const url = URL.parse(address);
   if (url?.protocol !== "https:" || url.username || url.password)
-    throw Error("Opensky only opens secure web addresses.");
+    throw Error("FreeFall only opens secure web addresses.");
   return shell.openExternal(url.href);
 });
 handle("openSetup", (step) => setup.open(step));
-// Setup reports where it is. Once somebody reaches the practice, Opensky is
+// Setup reports where it is. Once somebody reaches the practice, FreeFall is
 // ready to use, so closing the window there doesn't start it over next time.
 const onboard = (next) => ({
   ...next,
@@ -1004,7 +1006,7 @@ handle("connector", async () => {
         {
           space: "There isn’t enough free space for the ChatGPT connector.",
           changed:
-            "The ChatGPT connector didn’t arrive intact, so Opensky threw it away. Try again.",
+            "The ChatGPT connector didn’t arrive intact, so FreeFall threw it away. Try again.",
         }[error.kind] ||
           "The ChatGPT connector couldn’t be downloaded. Check your internet connection.",
       );
@@ -1102,7 +1104,7 @@ handle("connect", async (choice) => {
   // A new AI never inherits permission to be sent sound as soon as the
   // bar opens. A “no” to listening stays a no.
   if (!same && next.autoListen) delete next.autoListen;
-  // Speech stays here whenever Opensky brings its own speech server.
+  // Speech stays here whenever FreeFall brings its own speech server.
   next.routerAudio =
     connection === "openrouter" &&
     !whisper &&
@@ -1116,7 +1118,7 @@ handle("connect", async (choice) => {
   // “Never ask” was a choice for the AI they had. Say that it ended.
   if (next.reviewMode !== before)
     end("notice", {
-      title: tr("Opensky asks again"),
+      title: tr("FreeFall asks again"),
       text: tr(
         "You switched AI, so it checks with you before anything that matters.",
       ),
@@ -1207,7 +1209,7 @@ handle("permissions", async (action) => {
     const { signal } = guard;
     try {
       if (!(await testFrame(signal)))
-        throw Error("Opensky couldn’t see the screen.");
+        throw Error("FreeFall couldn’t see the screen.");
       signal.throwIfAborted();
     } finally {
       checkingComputer = false;
@@ -1230,7 +1232,7 @@ handle("permissions", async (action) => {
     shell.openExternal("ms-settings:privacy-microphone");
   if (action === "help" && linux)
     shell.openExternal(
-      "https://github.com/saadkamal/opensky/blob/main/docs/linux.md",
+      "https://github.com/kavinmukundhanonedrive-code/kain-freefall/blob/main/docs/linux.md",
     );
   return permissionState();
 });
@@ -1382,7 +1384,7 @@ function choose(id) {
   if (id === "access") return setup.open("access");
   if (id === "mic") return openMicrophone();
   if (id === "show") return open();
-  // Settings has boxes to type in, such as for a key. While Opensky listens,
+  // Settings has boxes to type in, such as for a key. While FreeFall listens,
   // the bar would give the keyboard back to another app at the first sound.
   if (id === "settings" && voice) stop();
   show({ listen: false });
@@ -1441,12 +1443,12 @@ const lastApp =
     top: () => require("./controls/window-mac").topApp(process.pid),
     delay,
   });
-// Without this, the keyboard stays with Opensky after somebody clicked the bar.
+// Without this, the keyboard stays with FreeFall after somebody clicked the bar.
 function hideBar() {
   bar.hide();
   if (mac) lastApp.restore(guard.signal, 1).catch(() => {});
 }
-// The window that gets the keyboard back. A click on Opensky's icon puts the
+// The window that gets the keyboard back. A click on FreeFall's icon puts the
 // taskbar in front, and text typed there would go to Windows Search. People mean
 // the window from before, unless that's gone.
 function noteWindow() {
@@ -1506,7 +1508,7 @@ async function testSharing(inspect) {
     }
   }
 }
-// While Opensky waits for the first words, the bar keeps the keyboard, so
+// While FreeFall waits for the first words, the bar keeps the keyboard, so
 // people can type instead. It hands it back as soon as they speak.
 let holding = false;
 // They're still speaking, so there's no work to pause yet.
@@ -1551,7 +1553,7 @@ function handBack() {
   if (!holding || holding === "interrupted") return;
   holding = false;
   if (!bar || bar.isDestroyed()) return;
-  // macOS doesn't always tell Opensky that a click brought it forward.
+  // macOS doesn't always tell FreeFall that a click brought it forward.
   if (!bar.isFocused() && !(mac && lastApp.forward)) return;
   handedBack = performance.now();
   const version = barFocusVersion;
@@ -1811,7 +1813,7 @@ function workOn(display) {
   return true;
 }
 // An app can open on another screen, or a link can bring a window forward there.
-// Opensky did that itself, so it goes on there, unless the person did something.
+// FreeFall did that itself, so it goes on there, unless the person did something.
 // It never opens or clicks anything again.
 async function followedStep(action, { hand, atApp }) {
   const from = shared().id;
@@ -1821,7 +1823,7 @@ async function followedStep(action, { hand, atApp }) {
       (k) => hand[k] != null && now[k] - hand[k] > (hand.own[k] ?? 0),
     );
   };
-  // Linux doesn't say what the person clicked. Only an app that Opensky just
+  // Linux doesn't say what the person clicked. Only an app that FreeFall just
   // opened is surely its own doing.
   if (hand.clicks == null && action !== "open") return false;
   const { signal } = guard;
@@ -1874,7 +1876,7 @@ function stop(message = "") {
   voice = busy = holding = false;
   visibility?.cancelFocus?.();
   visibility?.restore(false);
-  presence?.setToolTip("Opensky");
+  presence?.setToolTip("FreeFall");
   globalShortcut.unregister("Escape");
   ui("reset");
   if (blocked) {
@@ -1884,8 +1886,8 @@ function stop(message = "") {
 }
 function listeningTip() {
   return liveModels[provider()] || provider() === "minicpm"
-    ? tr("Opensky · Sharing screen and microphone")
-    : tr("Opensky · Listening");
+    ? tr("FreeFall · Sharing screen and microphone")
+    : tr("FreeFall · Listening");
 }
 function finish(message, kind = "done") {
   clearThinkingBar();
@@ -1925,7 +1927,7 @@ function finish(message, kind = "done") {
   guard.reset(numbers.active, { keepWarm: true });
   restPointer();
   visibility?.restore();
-  presence?.setToolTip(voice ? listeningTip() : "Opensky");
+  presence?.setToolTip(voice ? listeningTip() : "FreeFall");
   disarm();
   voiceHandoff = undefined;
   placed = undefined;
@@ -1946,7 +1948,7 @@ function finish(message, kind = "done") {
 // Only monitor physical input while a model is deciding what to do.
 const cursor = () =>
   compositor ? driver.cursor() : screen.getCursorScreenPoint();
-// On a Mac and on Windows, Opensky has its own pointer, so people can keep
+// On a Mac and on Windows, FreeFall has its own pointer, so people can keep
 // using their mouse. On Linux it still drives the only one there is. It waits
 // until that rests, and a hand on the mouse during a click takes over.
 const ownPointer = !linux;
@@ -1960,7 +1962,7 @@ const tookMouse = (from, to) =>
 // When the person last moved the shared pointer, as far as we saw.
 let mouseMoved = -Infinity;
 let strayed;
-// Its next move counts from here. Opensky's own moves aren't the person's.
+// Its next move counts from here. FreeFall's own moves aren't the person's.
 function watchPointer(place) {
   strayed = watchMovement(config.pointerMode);
   strayed(place);
@@ -1972,7 +1974,7 @@ function sawPointer(place) {
   watchPointer(place);
 }
 // Somebody can be dragging a file, and Linux doesn't say if a button is down.
-// Opensky takes the pointer only once it rests, and gives up after 5 seconds.
+// FreeFall takes the pointer only once it rests, and gives up after 5 seconds.
 async function pointerRests(check) {
   const deadline = performance.now() + 5000;
   for (;;) {
@@ -2093,7 +2095,7 @@ async function capture(signal) {
   if (img.isEmpty()) throw Error("No screen image from the desktop.");
   return img;
 }
-// Every picture of the screen, without Opensky's own pointer in it.
+// Every picture of the screen, without FreeFall's own pointer in it.
 const media = (kind, arg) =>
   unseen && kind !== "record"
     ? unseen.read(() => takeMedia(kind, arg))
@@ -2175,7 +2177,7 @@ function mark(s, center) {
   clearTimeout(pointerTimer);
   if (s.action !== "numbers") clearMarks = setTimeout(clearOverlay, 7000);
 }
-// Opensky's own pointer glides to where it's about to act. It's kept out of
+// FreeFall's own pointer glides to where it's about to act. It's kept out of
 // screenshots, or the check that nothing changed there would see it.
 let pointing = false,
   pointerTimer,
@@ -2489,7 +2491,7 @@ async function execute(steps, localOnly, resolveStep, checkCapture) {
   let background = false,
     physical = false,
     away = false,
-    // On Linux, the shared pointer is Opensky's until this step is done.
+    // On Linux, the shared pointer is FreeFall's until this step is done.
     steering = false;
   let atApp,
     typedIn,
@@ -2671,7 +2673,7 @@ async function execute(steps, localOnly, resolveStep, checkCapture) {
     if (background && !before.pressed) throw Error(needsFocus);
     let arrived = false;
     // What the person does from here on isn't part of this step. `own` is what
-    // Opensky is about to add to the counts. A Mac counts its shortcuts too.
+    // FreeFall is about to add to the counts. A Mac counts its shortcuts too.
     let hand;
     const starts = (own = {}) => {
       hand = {
@@ -2755,7 +2757,7 @@ async function execute(steps, localOnly, resolveStep, checkCapture) {
       if (token !== epoch) return;
       const file = path.join(
         app.getPath("videos"),
-        "Opensky-" + Date.now() + ".webm",
+        "FreeFall-" + Date.now() + ".webm",
       );
       await fs.promises.writeFile(file, Buffer.from(data));
       result = localOnly
@@ -3015,7 +3017,7 @@ function connect() {
   // bar stays, with Stop in reach.
   function prepare() {
     if (!reviewing() && visibility.park()) {
-      presence?.setToolTip(voice ? listeningTip() : tr("Opensky · Working"));
+      presence?.setToolTip(voice ? listeningTip() : tr("FreeFall · Working"));
       // A button's name shows below it, in a window of its own. Hyprland fades
       // that out for 0.15 seconds after the bar is gone.
       const named =
@@ -3246,7 +3248,7 @@ const links = {
   deepseek: "https://platform.deepseek.com/api_keys",
   trustedrouter: "https://trustedrouter.com/console/api-keys",
   voiceGuide:
-    "https://github.com/saadkamal/opensky/blob/main/docs/local.md#add-voice-with-whisper",
+    "https://github.com/kavinmukundhanonedrive-code/kain-freefall/blob/main/docs/local.md#add-voice-with-whisper",
 };
 handle("getKey", (id) => {
   if (Object.hasOwn(links, id)) return shell.openExternal(links[id]);
@@ -3322,7 +3324,7 @@ async function startListening(requested, automatic) {
   }
   if (!hearsDirectly() && !whisperLanguage(config.language))
     throw Error(
-      "Opensky can’t turn this language into text on this computer yet. Type instead, or choose another language.",
+      "FreeFall can’t turn this language into text on this computer yet. Type instead, or choose another language.",
     );
   if (mac)
     await requestMicrophone(systemPreferences, null).catch((error) => {
@@ -3454,7 +3456,7 @@ async function waylandCommand(event, input) {
       else mark(step);
     } else {
       if (previous?.error) throw previous.error;
-      if (!previous) throw Error("Focus a window before opening Opensky.");
+      if (!previous) throw Error("Focus a window before opening FreeFall.");
       await wayland.send(step, previous, guard.signal, () => {
         if (!bar.isFocused() || !previous)
           throw Error("Paused · The target changed. Ask again.");
@@ -3614,7 +3616,7 @@ async function saveLesson(input, current) {
           )
         : error.code
           ? tr(
-              "Couldn’t save the workflow. Check that Opensky can write to its data folder.",
+              "Couldn’t save the workflow. Check that FreeFall can write to its data folder.",
             )
           : tr(
               "Check the name and steps. Use {{text}} for typing. Escape discards the draft.",
@@ -3969,6 +3971,8 @@ function cleanup() {
   live = null;
   auth?.close();
   auth = null;
+  stopWakeWord?.();
+  stopWakeWord = null;
   whisper?.close();
   onDevice?.close();
   setup?.close();
@@ -4148,6 +4152,27 @@ else
       displayChanged(event, display);
     });
     if (manyScreens || waylandOnly) screen.on("display-added", displayChanged);
+    // Off unless asked for, because it keeps the microphone on.
+    if (process.env.FREEFALL_WAKE_WORD === "1" && !waylandOnly)
+      stopWakeWord = watchWakeWord({
+        idle: () =>
+          !busy &&
+          !voice &&
+          !lesson &&
+          !setup?.active &&
+          !reviewing() &&
+          !windowOnly.active &&
+          config.voice !== false &&
+          configured(),
+        transcribe: async (audio, signal) => {
+          await ready("whisper", fetch, signal);
+          return transcribe(audio, fetch, signal, "en", tr);
+        },
+        wake: async () => {
+          await show({ listen: false });
+          ui("listen");
+        },
+      });
     // A login launch waits in the tray; the shortcut and tray menu still work.
     bar.once("ready-to-show", () => {
       barReady = true;

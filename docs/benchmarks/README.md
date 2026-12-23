@@ -1,4 +1,4 @@
-# Opensky test data
+# FreeFall test data
 
 [Methods and limits](../latency.md) · [Scoring code](../../scripts/results.js) · [Original screenshots](screenshots/) · [Local setup](../local.md)
 
