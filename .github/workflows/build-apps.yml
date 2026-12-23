@@ -13,8 +13,6 @@ jobs:
       matrix:
         include:
           - { name: windows-x64, os: windows-latest }
-          - { name: mac-apple-silicon, os: macos-latest }
-          - { name: mac-intel, os: macos-15-intel }
           - { name: linux-x64, os: ubuntu-22.04 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
@@ -28,10 +26,14 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - if: runner.os == 'Windows'
-        run: npm run servers && npx electron-builder --win --x64 --publish never
-      # Ad-hoc signed: there is no Apple developer certificate.
-      - if: runner.os == 'macOS'
-        run: npm run servers && npx electron-builder --mac --publish never -c.mac.identity=-
+        shell: bash
+        run: |
+          set -o pipefail
+          { npm run servers && npx electron-builder --win --x64 --publish never; } 2>&1 | tee build.log || {
+            msg=$(tail -n 40 build.log | tail -c 3500 | sed 's/%/%25/g; s/\r//g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=Windows build::$msg"
+            exit 1
+          }
       - if: runner.os == 'Linux'
         run: npm run dist:linux
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
