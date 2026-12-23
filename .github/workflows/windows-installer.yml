@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [kain-local-first]
-    paths: [".github/workflows/windows-installer.yml", "app/**", "assets/**", "package*.json"]
+    paths: [".github/workflows/windows-installer.yml", "scripts/**", "app/**", "assets/**", "package*.json"]
 
 permissions:
   contents: read
