@@ -85,8 +85,8 @@ const defaults = {
   trustedrouter: "anthropic/claude-haiku-5.5",
   gemini: liveModels.gemini[0],
   routerlive: liveModels.routerlive[0],
-  here: "qwen3-vl-2b",
-  ollama: "qwen3-vl:2b-instruct",
+  here: "qwen3-vl-4b",
+  ollama: "qwen3-vl:4b-instruct",
   studio: "",
   minicpm: "MiniCPM-o 4.5",
   chatgpt: "",
@@ -109,6 +109,8 @@ function modelSettings(config, env = process.env) {
     ollama: config.model || defaults.ollama,
     api: env.FREEFALL_MODEL || defaults.api,
     ...config.models,
+    // There is one built-in model. An older saved name means the current one.
+    here: defaults.here,
   };
 }
 // A custom key only applies to its configured root, including any tenant path.

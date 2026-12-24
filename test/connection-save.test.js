@@ -150,7 +150,7 @@ test("a ChatGPT model change requires a current, available vision model", async 
   assert.equal((await pending).model, "available");
   const late = choose("current");
   await Promise.resolve();
-  await invoke("connect", { connection: "here", model: "qwen3-vl-2b" });
+  await invoke("connect", { connection: "here", model: "qwen3-vl-4b" });
   catalogs
     .shift()
     .resolve({ data: [{ model: "current", inputModalities: ["image"] }] });
@@ -360,11 +360,18 @@ test("forgetting a key or selecting a local model cancels an earlier check", asy
     });
     const pending = connect("replacement");
     if (forget) await invoke("forgetKey");
-    else await invoke("connect", { connection: "here", model: "qwen3-vl-2b" });
+    else await invoke("connect", { connection: "here", model: "qwen3-vl-4b" });
     checks[0].resolve();
     await pending;
     assert.equal(writes.length, 1);
     if (forget) assert.equal(writes[0].secret, undefined);
     else assert.equal(writes[0].provider, "here");
   }
+});
+
+test("an older saved built-in model name means the current one", () => {
+  assert.equal(
+    modelSettings({ models: { here: "qwen3-vl-2b" } }, {}).here,
+    "qwen3-vl-4b",
+  );
 });

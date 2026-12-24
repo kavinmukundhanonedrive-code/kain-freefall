@@ -10,26 +10,26 @@ const { download } = require("./download");
 const program = (platform) =>
   platform === "win32" ? "llama-server.exe" : "llama-server";
 const source =
-  "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/";
+  "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/1cd86afb9a95c410a6038ab3b40d8b578c892266/";
 const model = {
-  id: "qwen3-vl-2b",
+  id: "qwen3-vl-4b",
   files: [
     {
-      name: "Qwen3VL-2B-Instruct-Q4_K_M.gguf",
-      size: 1107409952,
+      name: "Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+      size: 2497281664,
       digest:
-        "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae",
+        "66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a",
     },
     {
-      name: "mmproj-Qwen3VL-2B-Instruct-F16.gguf",
-      size: 819394848,
+      name: "mmproj-Qwen3VL-4B-Instruct-F16.gguf",
+      size: 836180256,
       digest:
-        "c3d5afbef5287953acd57b4043d2269456e5761a4eaccb3b71b062996970aea5",
+        "256f3a43bd4205ffef48d6b92715e1e70b5b0e9aef06522584967513a9985331",
     },
   ],
 };
 const total = model.files.reduce((sum, file) => sum + file.size, 0);
-const needs = { memory: 8, storage: 3 };
+const needs = { memory: 8, storage: 5 };
 
 class ModelServer extends PackagedServer {
   constructor(dir, models, options = {}) {

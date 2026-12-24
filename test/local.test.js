@@ -56,7 +56,7 @@ test("Whisper health checks distinguish connection, timeout and readiness failur
   }
 });
 
-test("setup verifies local vision metadata and prefers the tested small model", async () => {
+test("setup verifies local vision metadata and prefers the default model", async () => {
   const checked = [];
   const result = await localSetup(async (url, options) => {
     assert.equal(new URL(url).hostname, "127.0.0.1");
@@ -81,7 +81,7 @@ test("setup verifies local vision metadata and prefers the tested small model", 
   assert(!checked.includes("vision:cloud"));
   assert.deepEqual(result, {
     speech: true,
-    ollama: "qwen3-vl:2b-instruct",
+    ollama: "qwen3-vl:4b-instruct",
     studio: "Qwen 4+test",
   });
 });

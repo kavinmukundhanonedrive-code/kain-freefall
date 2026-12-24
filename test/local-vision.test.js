@@ -391,7 +391,7 @@ function onDevice(replies, overrides) {
   const { client, errors, done } = setup(
     {
       provider: "here",
-      model: "qwen3-vl-2b",
+      model: "qwen3-vl-4b",
       server: async () => "http://127.0.0.1:1/secret",
       act: async (steps) => void actions.push(...steps),
       ...overrides,

@@ -5,7 +5,7 @@ const path = require("node:path");
 const { download } = require("./download");
 const { endpoint } = require("./local-services");
 
-const visionModel = "qwen3-vl:2b-instruct";
+const visionModel = "qwen3-vl:4b-instruct";
 // Multilingual and about 190 MB. Pinned to the same revision as the built-in one.
 const speechModel = {
   name: "ggml-small-q5_1.bin",

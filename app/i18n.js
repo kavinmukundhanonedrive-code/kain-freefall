@@ -558,8 +558,12 @@ const korean = {
   "Nothing found. Only models that can see are listed.":
     "찾을 수 없습니다. 이미지를 볼 수 있는 모델만 표시됩니다.",
   "Uses the plan you already have": "이미 사용 중인 요금제를 사용합니다",
-  "Private and free. One 1.9 GB download.":
-    "비공개이며 무료입니다. 1.9GB를 한 번 다운로드합니다.",
+  "Wake on “Hey KAIN” or “Hey FreeFall”":
+    "“Hey KAIN” 또는 “Hey FreeFall”로 깨우기",
+  "Keeps the microphone on. What it hears is checked on {computer} and thrown away.":
+    "마이크가 계속 켜져 있습니다. 들은 소리는 {computer}에서 확인한 뒤 버립니다.",
+  "Private and free. One 3.3 GB download.":
+    "비공개이며 무료입니다. 3.3GB를 한 번 다운로드합니다.",
   "API key": "API 키",
   "OpenAI, Google, OpenRouter, Vercel and more":
     "OpenAI, Google, OpenRouter, Vercel 등",
@@ -1462,7 +1466,10 @@ const simplifiedChinese = {
   "Nothing found. Only models that can see are listed.":
     "未找到。仅列出能看图的模型。",
   "Uses the plan you already have": "使用你已有的套餐",
-  "Private and free. One 1.9 GB download.": "私密且免费。只需下载一次 1.9 GB。",
+  "Wake on “Hey KAIN” or “Hey FreeFall”": "说“Hey KAIN”或“Hey FreeFall”唤醒",
+  "Keeps the microphone on. What it hears is checked on {computer} and thrown away.":
+    "麦克风会一直开启。听到的声音在{computer}上检查后即丢弃。",
+  "Private and free. One 3.3 GB download.": "私密且免费。只需下载一次 3.3 GB。",
   "API key": "API 密钥",
   "OpenAI, Google, OpenRouter, Vercel and more":
     "OpenAI、Google、OpenRouter、Vercel 等",
@@ -2412,7 +2419,11 @@ const traditionalChinese = {
   "Nothing found. Only models that can see are listed.":
     "找不到。僅列出能看圖的模型。",
   "Uses the plan you already have": "使用你現有的方案",
-  "Private and free. One 1.9 GB download.": "私密且免費，只需下載一次 1.9 GB。",
+  "Wake on “Hey KAIN” or “Hey FreeFall”":
+    "說「Hey KAIN」或「Hey FreeFall」喚醒",
+  "Keeps the microphone on. What it hears is checked on {computer} and thrown away.":
+    "麥克風會一直開啟。聽到的聲音在{computer}上檢查後即捨棄。",
+  "Private and free. One 3.3 GB download.": "私密且免費，只需下載一次 3.3 GB。",
   "API key": "API 金鑰",
   "OpenAI, Google, OpenRouter, Vercel and more":
     "OpenAI、Google、OpenRouter、Vercel 等",

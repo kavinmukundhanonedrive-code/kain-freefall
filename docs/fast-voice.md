@@ -33,7 +33,7 @@ Audio stays on your computer while **Settings → Voice → Turn speech into tex
 
 ### I want speech and vision to stay on my computer
 
-On Mac or Windows, choose **Keep it on this Mac** or **this PC** in setup. It downloads Qwen3-VL 2B once, 1.9 GB, and uses it with the speech recognition that’s already included. To keep everything offline after that, turn off **Settings → More → Updates → Check every day**.
+On Mac or Windows, choose **Keep it on this Mac** or **this PC** in setup. It downloads Qwen3-VL 4B once, 3.3 GB, and uses it with the speech recognition that’s already included. To keep everything offline after that, turn off **Settings → More → Updates → Check every day**.
 
 On Linux, or to use your own model, set up [Ollama](local.md#ollama) or [MonstarX Studio](local.md#monstarx-studio) and choose **Connect your own server**.
 

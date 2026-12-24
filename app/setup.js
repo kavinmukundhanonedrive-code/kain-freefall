@@ -379,7 +379,7 @@ const screens = {
           "",
           "here",
           tr("Keep it on {computer}", { computer: here() }),
-          tr("Private and free. One 1.9 GB download."),
+          tr("Private and free. One 3.3 GB download."),
           "local",
         ),
         way(
@@ -497,11 +497,11 @@ const screens = {
     const storage = line("", tr("Enough storage"), " ");
     const model = line(
       "",
-      "Qwen3-VL 2B",
+      "Qwen3-VL 4B",
       tr(
         "Good at questions and simple steps. ChatGPT does better at longer tasks.",
       ),
-      "1.9 GB",
+      "3.3 GB",
     );
     const bar = h("i");
     const next = primary(tr("Download"), null, { disabled: true });
@@ -611,7 +611,7 @@ const screens = {
       try {
         const saved = await sky.invoke("connect", {
           connection: "here",
-          model: "qwen3-vl-2b",
+          model: "qwen3-vl-4b",
         });
         if (mine !== token) return;
         prefs = saved;
@@ -627,7 +627,7 @@ const screens = {
     await change("check");
   },
   async smart() {
-    const vision = line("", "Qwen3-VL 2B", tr("Ollama model"), "1.9 GB");
+    const vision = line("", "Qwen3-VL 4B", tr("Ollama model"), "3.3 GB");
     const speech = line("", "Whisper small", tr("Speech to text"), "190 MB");
     const bar = h("i");
     const field = h("input.field", {
@@ -672,7 +672,7 @@ const screens = {
       try {
         const saved = await sky.invoke("connect", {
           connection: "ollama",
-          model: "qwen3-vl:2b-instruct",
+          model: "qwen3-vl:4b-instruct",
         });
         if (mine !== token) return;
         prefs = saved;

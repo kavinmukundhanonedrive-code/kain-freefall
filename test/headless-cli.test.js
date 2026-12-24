@@ -93,7 +93,7 @@ test("a custom gateway needs a base URL and a model, and the key is optional", (
 
 test("local providers are only used when chosen", () => {
   const ollama = selectProvider({ provider: "ollama" }, {});
-  assert.equal(ollama.model, "qwen3-vl:2b-instruct");
+  assert.equal(ollama.model, "qwen3-vl:4b-instruct");
   assert.equal(ollama.key, "");
   assert.equal(selectProvider({ provider: "chatgpt" }, {}).model, "");
   assert.throws(

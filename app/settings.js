@@ -388,7 +388,7 @@ const pages = {
       opens("ChatGPT", tr("Uses the plan you already have"), setup("chatgpt")),
       opens(
         tr("On {computer}", { computer: here() }),
-        tr("Private and free. One 1.9 GB download."),
+        tr("Private and free. One 3.3 GB download."),
         setup("local"),
       ),
       router,
@@ -414,6 +414,17 @@ const pages = {
         attempt((on) => set("voice", on)),
       ),
       section("language", tr("Language"), languageName(prefs.language)),
+      prefs.voice &&
+        prefs.packagedVoice &&
+        toggles(
+          tr("Wake on “Hey KAIN” or “Hey FreeFall”"),
+          tr(
+            "Keeps the microphone on. What it hears is checked on {computer} and thrown away.",
+            { computer: here() },
+          ),
+          prefs.wakeWord,
+          attempt((on) => set("wakeWord", on)),
+        ),
       prefs.voice &&
         toggles(
           tr("Start listening when KAIN Freefall opens"),

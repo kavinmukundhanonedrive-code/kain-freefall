@@ -894,6 +894,7 @@ function settings() {
     startAtLoginError: loginStatus.error,
     startedAtLogin,
     voice: config.voice !== false,
+    wakeWord: config.wakeWord !== false,
     autoListen: listensOnOpen(config, {
       voiceHere: !!whisper,
       direct: hearsDirectly(),
@@ -4222,18 +4223,30 @@ else
       displayChanged(event, display);
     });
     if (manyScreens || waylandOnly) screen.on("display-added", displayChanged);
-    // Off unless asked for, because it keeps the microphone on.
-    if (process.env.FREEFALL_WAKE_WORD === "1" && !waylandOnly)
+    // On unless turned off in Settings. Only speech that stays on this computer
+    // can listen for it, and a launch at login waits for the bar (VOICE-5).
+    let opened = !startedAtLogin;
+    if (
+      !waylandOnly &&
+      (whisper ? !whisper.incomplete : process.env.FREEFALL_WHISPER_PORT)
+    )
       stopWakeWord = watchWakeWord({
-        idle: () =>
-          !busy &&
-          !voice &&
-          !lesson &&
-          !setup?.active &&
-          !reviewing() &&
-          !windowOnly.active &&
-          config.voice !== false &&
-          configured(),
+        idle: () => {
+          opened ||= bar.isVisible();
+          return (
+            opened &&
+            config.wakeWord !== false &&
+            config.voice !== false &&
+            config.onboarded &&
+            !busy &&
+            !voice &&
+            !lesson &&
+            !setup?.active &&
+            !reviewing() &&
+            !windowOnly.active &&
+            configured()
+          );
+        },
         transcribe: async (audio, signal) => {
           await ready("whisper", fetch, signal);
           return transcribe(audio, fetch, signal, "en", tr);

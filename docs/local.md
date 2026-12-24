@@ -1,13 +1,13 @@
 # Run KAIN Freefall locally
 
-**On a Mac or Windows PC, choose Keep it on this Mac or this PC in setup.** KAIN Freefall downloads a vision model once, 1.9 GB, and runs it together with the speech recognition that’s already included. There’s nothing else to install, no account, no API key and no charge. After that it works with the internet disconnected.
+**On a Mac or Windows PC, choose Keep it on this Mac or this PC in setup.** KAIN Freefall downloads a vision model once, 3.3 GB, and runs it together with the speech recognition that’s already included. There’s nothing else to install, no account, no API key and no charge. After that it works with the internet disconnected.
 
 The rest of this page is for Linux, or for running a model of your own with **Ollama**, [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) or **Rapid-MLX**. Those servers run separately from KAIN Freefall. Choose one and connect it with **Connect your own server**.
 
 ## Ollama
 
 1. Install [Ollama](https://ollama.com/download), disable its cloud features and start it. Keep the server on this computer.
-2. Run `ollama pull qwen3-vl:2b-instruct`. This was the quickest model in my [pointing test](latency.md#local-models).
+2. Run `ollama pull qwen3-vl:4b-instruct`. It is slower than the 2B model in the [pointing test](latency.md#local-models).
 3. In setup, or under **Settings → Your AI → Switch**, choose **Connect your own server** and enter `http://localhost:11434/v1`. Press **Connect**, pick the model and press **Continue**. Try `point to the mute button` while the call controls are visible. This phrasing draws a label. It won’t click a guessed coordinate.
 
 On this computer or your local network, **Connect** asks for the list without asking the server to load a model. **Continue** sends just the model you picked a tiny test picture. If it can’t identify the colors, choose another model. If yours isn’t listed, type its name and press **Connect** to test it directly. For speech on Linux, add Whisper below.

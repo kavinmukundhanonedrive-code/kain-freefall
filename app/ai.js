@@ -183,7 +183,7 @@ const serviceName = (connection) =>
 const known = [
   ...services.flatMap((s) => s.models),
   ...chatModels,
-  { id: "qwen3-vl-2b", name: "Qwen3-VL 2B" },
+  { id: "qwen3-vl-4b", name: "Qwen3-VL 4B" },
 ];
 const modelName = (id) => known.find((m) => m.id === id)?.name || id || "";
 const isLive = (connection) =>

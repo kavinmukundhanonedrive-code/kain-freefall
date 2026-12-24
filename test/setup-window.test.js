@@ -291,20 +291,20 @@ test("setup credits only completed model files and checks the remaining space", 
   });
   page.emit("go", "local");
   await new Promise(setImmediate);
-  assert.equal(device.state().needs.storage, 3);
+  assert.equal(device.state().needs.storage, 5);
   assert.equal(page.button.textContent, "Check again");
   sizes.set(first.name + ".part", first.size);
   sizes.set(first.name, first.size - 1);
   await page.button.onclick();
-  assert.equal(device.state().needs.storage, 3);
+  assert.equal(device.state().needs.storage, 5);
   assert.equal(page.button.textContent, "Check again");
   sizes.clear();
   sizes.set(first.name, first.size);
-  device.free = () => 1.8;
+  device.free = () => 2.5;
   await page.button.onclick();
-  assert.equal(device.state().needs.storage, 1.9);
+  assert.equal(device.state().needs.storage, 2.6);
   assert.equal(page.button.textContent, "Check again");
-  device.free = () => 1.9;
+  device.free = () => 2.6;
   await page.button.onclick();
   assert.equal(page.button.textContent, "Resume");
   await page.button.onclick();
@@ -337,7 +337,7 @@ for (const states of [["checking"], ["getting"], ["getting", "checking"]])
     page.emit("onDevice", { ...model, state: "ready" });
     assert.equal(page.button.disabled, true);
     await clicked;
-    assert.deepEqual(requests, ["check", ["here", "qwen3-vl-2b"]]);
+    assert.deepEqual(requests, ["check", ["here", "qwen3-vl-4b"]]);
     assert.deepEqual(page.sent, [["step", "local"], ["close"]]);
   });
 

@@ -151,7 +151,7 @@ async function localSetup(request = fetch) {
     discover("studio", request, false),
     whisperReady(request),
   ]);
-  const preferred = ["qwen3-vl:2b-instruct", "qwen3-vl:4b-instruct"];
+  const preferred = ["qwen3-vl:4b-instruct", "qwen3-vl:2b-instruct"];
   const tags = [
     ...new Set([
       ...preferred.filter((id) => ollama.models.includes(id)),
