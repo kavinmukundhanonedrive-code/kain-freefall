@@ -640,7 +640,7 @@ const screens = {
       spellcheck: "false",
     });
     const description = tr(
-      "Requests stay here. With Gemini on, coding and other hard ones go to Google with your screen and recent messages.",
+      "Requests stay here. With Gemini on, multi-step tasks, coding and other hard ones go to Google with your screen and recent messages.",
     );
     let wanted = prefs.cloudAssist;
     const gemini = toggles(

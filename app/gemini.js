@@ -1,7 +1,13 @@
 const WebSocket = require("ws");
 const { isDeepStrictEqual } = require("node:util");
 const { setTimeout: delay } = require("node:timers/promises");
-const { validate, local, modelTool, modelSteps } = require("./commands");
+const {
+  validate,
+  local,
+  modelTool,
+  modelSteps,
+  maxRounds,
+} = require("./commands");
 const { matchLabel, readWords } = require("./pointing");
 const { isLoud } = require("./speech");
 const { google, router } = require("./gemini-wire");
@@ -483,7 +489,7 @@ class Gemini {
     if (calls.every((c) => this.seen.has(c.id))) return;
     const single = !!(turn.builtin || turn.target);
     if (single && turn.pending) return;
-    if (turn.pending || turn.rounds + calls.length > 20)
+    if (turn.pending || turn.rounds + calls.length > maxRounds)
       throw Error("Paused. Ask to continue.");
     const ids = new Set();
     const batches = calls.map((c) => {

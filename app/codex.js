@@ -13,6 +13,7 @@ const {
 const {
   validate,
   maxSteps,
+  maxRounds,
   navigation,
   LocalCommands,
   InvalidPosition,
@@ -426,7 +427,7 @@ class Subscription {
       if (active.pending || id == null || active.seen?.has(id))
         throw Error("Paused · Duplicate or overlapping tool request.");
       (active.seen ??= new Set()).add(id);
-      if (p.tool !== "desktop" || ++active.rounds > 20)
+      if (p.tool !== "desktop" || ++active.rounds > maxRounds)
         throw Error("Paused. Ask to continue.");
       const steps = p.arguments?.steps;
       // Keep the turn blocked if validation fails. Another event can

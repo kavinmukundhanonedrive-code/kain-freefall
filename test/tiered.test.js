@@ -10,6 +10,11 @@ test("only demanding requests are sent to Gemini up front", () => {
     "Why is this traceback happening?",
     "Compare these two plans step by step",
     "Ask Gemini what this is",
+    "open Word and write a letter to my landlord",
+    "opening office suite and working on it",
+    "open Chrome, then search for train times",
+    "Write an email to Sam saying I'll be late",
+    "please fill in this form",
   ])
     assert.equal(needsCloud(text), true, text);
   for (const text of [
@@ -18,6 +23,8 @@ test("only demanding requests are sent to Gemini up front", () => {
     "scroll down",
     "what is on my screen",
     "click the blue button",
+    "open the Rock and Roll app",
+    "what does this email say",
   ])
     assert.equal(needsCloud(text), false, text);
 });

@@ -5,6 +5,7 @@ const {
   tool,
   supportsReferences,
   usesReference,
+  maxRounds,
 } = require("./commands");
 const { View, desktopTool, zoomInstructions } = require("./zoom");
 const { complete } = require("./complete");
@@ -358,8 +359,9 @@ class LocalVision {
       let box,
         rejected = false,
         last,
+        repeated = 0,
         retry;
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < maxRounds; i++) {
         this.arm();
         this.status(dialogue ? "Thinking locally…" : "Looking…");
         if (this.here) await this.server();
@@ -470,7 +472,11 @@ class LocalVision {
         // Compare full-screen coordinates, even when the model used a
         // close-up for one of the attempts. Never repeat an uncertain click.
         const comparison = this.here && view.forComparison(checked);
-        if (this.here && last && repeats(last, comparison))
+        const again = this.here && last && repeats(last, comparison);
+        const harmless =
+          again && checked.every((s) => ["scroll", "press"].includes(s.action));
+        repeated = again ? repeated + 1 : 0;
+        if (again && (!harmless || repeated >= 5))
           return this.answer(
             text,
             "KAIN Freefall did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.",
@@ -481,7 +487,7 @@ class LocalVision {
         acted = true;
         if (result) messages.push({ role: "user", content: result });
       }
-      throw Error("Paused after 20 steps. Ask to continue.");
+      throw Error("Paused after 100 steps. Ask to continue.");
     } catch (e) {
       if (!signal.aborted && e.struggle && !acted && asked)
         try {

@@ -325,7 +325,7 @@ test("DeepSeek discards a correction after Stop or a change of target", async ()
   }
 });
 
-test("DeepSeek counts the correction toward the 20-round limit", async () => {
+test("DeepSeek counts the correction toward the 100-round limit", async () => {
   let calls = 0,
     actions = 0;
   const errors = [];
@@ -339,9 +339,9 @@ test("DeepSeek counts the correction toward the 20-round limit", async () => {
       error: (message) => errors.push(message),
     },
   ).ask("Wait for the page");
-  assert.deepEqual(errors, ["Paused after 20 steps."]);
-  assert.equal(calls, 20);
-  assert.equal(actions, 19);
+  assert.deepEqual(errors, ["Paused after 100 steps."]);
+  assert.equal(calls, 100);
+  assert.equal(actions, 99);
 });
 
 test("DeepSeek failures name DeepSeek", async () => {

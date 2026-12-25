@@ -303,6 +303,8 @@ const actions = [
 const { effects } = require("./controls/cost");
 const number = { type: "number", minimum: 0, maximum: 1000 };
 const maxSteps = 8;
+// How many times a task may go back to the AI before it pauses.
+const maxRounds = 100;
 const tool = {
   type: "function",
   name: "desktop",
@@ -510,4 +512,5 @@ module.exports = {
   validateModel,
   tool,
   maxSteps,
+  maxRounds,
 };

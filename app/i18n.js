@@ -8,8 +8,8 @@ const korean = {
   "Google API key": "Google API 키",
   "Key saved. Paste to replace it.": "키가 저장됨. 바꾸려면 붙여넣으세요.",
   "Paste a Google API key": "Google API 키 붙여넣기",
-  "Requests stay here. With Gemini on, coding and other hard ones go to Google with your screen and recent messages.":
-    "요청은 이 컴퓨터에서 처리됩니다. Gemini를 켜면 코딩 등 어려운 요청은 화면과 최근 메시지와 함께 Google로 전송됩니다.",
+  "Requests stay here. With Gemini on, multi-step tasks, coding and other hard ones go to Google with your screen and recent messages.":
+    "요청은 이 컴퓨터에서 처리됩니다. Gemini를 켜면 여러 단계 작업, 코딩 등 어려운 요청은 화면과 최근 메시지와 함께 Google로 전송됩니다.",
   "Send hard tasks to Gemini": "어려운 작업을 Gemini로 보내기",
   "Needs a Google API key": "Google API 키 필요",
   "Set up local AI": "로컬 AI 설정",
@@ -972,8 +972,8 @@ const simplifiedChinese = {
   "Google API key": "Google API 密钥",
   "Key saved. Paste to replace it.": "密钥已保存。粘贴即可替换。",
   "Paste a Google API key": "粘贴 Google API 密钥",
-  "Requests stay here. With Gemini on, coding and other hard ones go to Google with your screen and recent messages.":
-    "请求在本机处理。开启 Gemini 后，编程等较难的请求会连同屏幕和近期消息发送给 Google。",
+  "Requests stay here. With Gemini on, multi-step tasks, coding and other hard ones go to Google with your screen and recent messages.":
+    "请求在本机处理。开启 Gemini 后，多步骤任务、编程等较难的请求会连同屏幕和近期消息发送给 Google。",
   "Send hard tasks to Gemini": "将难题发送给 Gemini",
   "Needs a Google API key": "需要 Google API 密钥",
   "Set up local AI": "设置本地 AI",
@@ -1925,8 +1925,8 @@ const traditionalChinese = {
   "Google API key": "Google API 金鑰",
   "Key saved. Paste to replace it.": "金鑰已儲存。貼上即可取代。",
   "Paste a Google API key": "貼上 Google API 金鑰",
-  "Requests stay here. With Gemini on, coding and other hard ones go to Google with your screen and recent messages.":
-    "要求在本機處理。開啟 Gemini 後，程式設計等較難的要求會連同螢幕和近期訊息傳送給 Google。",
+  "Requests stay here. With Gemini on, multi-step tasks, coding and other hard ones go to Google with your screen and recent messages.":
+    "要求在本機處理。開啟 Gemini 後，多步驟工作、程式設計等較難的要求會連同螢幕和近期訊息傳送給 Google。",
   "Send hard tasks to Gemini": "將難題傳送給 Gemini",
   "Needs a Google API key": "需要 Google API 金鑰",
   "Set up local AI": "設定本機 AI",

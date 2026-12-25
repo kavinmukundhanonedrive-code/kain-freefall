@@ -109,9 +109,7 @@ async function openWindowsApp(
   }
 }
 
-// Everything in the Start menu, apart from tools that would run typed commands.
-const risky =
-  /powershell|command prompt|terminal|^cmd|^run$|registry|wsl|ubuntu|debian|bash|python|node\.js|uninstall|windows tools|task scheduler/i;
+// Everything in the Start menu.
 const installed = new Map();
 function remember(list) {
   installed.clear();
@@ -121,8 +119,7 @@ function remember(list) {
       .replace(/\s+/g, " ")
       .trim();
     const id = String(item?.AppID || "");
-    if (name && id && !risky.test(name) && !risky.test(id))
-      installed.set(name, id);
+    if (name && id) installed.set(name, id);
   }
 }
 function loadInstalledApps() {

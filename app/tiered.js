@@ -1,5 +1,5 @@
 // Local first. The model on this computer takes every request, and Gemini gets
-// only the ones that need more: coding and other demanding work, or a request
+// only the ones that need more: multi-step tasks, coding, or a request
 // the local model couldn't make sense of before it touched anything.
 const LocalVision = require("./local-vision");
 const { Google } = require("./openai");
@@ -13,9 +13,15 @@ const demanding =
   /\b(essay|report|proposal|analy[sz]e|compare|prove|derive|step[- ]by[- ]step|in detail|architecture)\b/i;
 const asked = /\b(use|ask)\s+(gemini|the cloud)\b/i;
 
+// A task with more than one step, which the small model often leaves half done.
+const chained =
+  /(\band\b|\bthen\b|,)\s*(then\s+)?(writ|typ|work|search|click|send|sav|fill|creat|mak|edit|add|go|open|copy|paste|play|repl|clos|format|check)(e|ing|ting|ning|y|ying)?\b/i;
+const work =
+  /^\s*((please|can you|could you)\s+)?(write|draft|compose|fill|edit|format|prepare|organi[sz]e|set ?up|send|reply|email|message|work on)\b/i;
+
 function needsCloud(text) {
   if (typeof text !== "string") return false;
-  if (asked.test(text)) return true;
+  if (asked.test(text) || chained.test(text) || work.test(text)) return true;
   if (simple.test(text)) return false;
   return (
     coding.test(text) || demanding.test(text) || text.split(/\s+/).length > 60
