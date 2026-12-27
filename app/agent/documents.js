@@ -75,6 +75,10 @@ const escape = (text) =>
     .replace(/"/g, "&quot;");
 const unescape = (text) =>
   text
+    .replace(/&#(x[\da-f]+|\d+);/gi, (all, n) => {
+      const at = Number(n[0] === "x" || n[0] === "X" ? "0" + n : n);
+      return at <= 0x10ffff ? String.fromCodePoint(at) : all;
+    })
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
@@ -134,26 +138,57 @@ function createDocx(markdown) {
     ]),
   );
 }
-const paragraphs = /<w:p[ >][\s\S]*?<\/w:p>|<w:p>[\s\S]*?<\/w:p>/g;
-const texts = /(<w:t(?: [^>]*)?>)([^<]*)(<\/w:t>)/g;
+// Paragraph edges, words, tabs and line breaks. Tab stops and page breaks
+// carry settings, so only the bare forms count as text.
+const tokens =
+  /<w:p(?=[ />])[^>]*?(\/?)>|(<\/w:p>)|<w:t(?: [^>]*[^/>])?>([^<]*)<\/w:t>|<w:(tab|br|cr)\s*\/>/g;
 function documentXml(entries) {
   const xml = entries.get("word/document.xml");
   if (!xml) throw Error("That isn’t a readable Word document.");
   return xml.toString("utf8");
 }
+// A text box puts paragraphs inside a paragraph, so each keeps its own words.
+function paragraphsOf(xml) {
+  const all = [],
+    open = [];
+  for (const match of xml.matchAll(tokens)) {
+    const [found, empty, close, words, mark] = match;
+    if (empty !== undefined) {
+      const pieces = [];
+      all.push(pieces);
+      if (!empty) open.push(pieces);
+    } else if (close) open.pop();
+    else
+      open.at(-1)?.push({
+        at: match.index,
+        length: found.length,
+        mark,
+        text: mark ? (mark === "tab" ? "\t" : "\n") : unescape(words),
+      });
+  }
+  return all;
+}
+const joinedText = (pieces) => pieces.map((p) => p.text).join("");
 function readDocx(data) {
-  return (documentXml(unzip(data)).match(paragraphs) || [])
-    .map((p) => [...p.matchAll(texts)].map((m) => unescape(m[2])).join(""))
+  return paragraphsOf(documentXml(unzip(data)))
+    .map(joinedText)
     .join("\n");
 }
+const wordsXml = (text) =>
+  '<w:t xml:space="preserve">' +
+  escape(text)
+    .replace(/\t/g, '</w:t><w:tab/><w:t xml:space="preserve">')
+    .replace(/\r?\n/g, '</w:t><w:br/><w:t xml:space="preserve">') +
+  "</w:t>";
 // Replaces words where they are, so the rest keeps its formatting. A match may
 // span several runs. The new words take the first run's look.
 function editDocx(data, find, replace) {
   const entries = unzip(data);
+  const xml = documentXml(entries);
+  const changes = [];
   let count = 0;
-  const xml = documentXml(entries).replace(paragraphs, (p) => {
-    const parts = [...p.matchAll(texts)].map((m) => unescape(m[2]));
-    const joined = parts.join("");
+  for (const pieces of paragraphsOf(xml)) {
+    const joined = joinedText(pieces);
     const hits = [];
     for (
       let at = joined.indexOf(find);
@@ -161,12 +196,11 @@ function editDocx(data, find, replace) {
       at = joined.indexOf(find, at + find.length)
     )
       hits.push(at);
-    if (!hits.length) return p;
     count += hits.length;
     let start = 0;
-    const next = parts.map((part) => {
+    for (const piece of pieces) {
       const from = start,
-        to = (start += part.length);
+        to = (start += piece.text.length);
       let out = "",
         at = from;
       for (const hit of hits) {
@@ -175,15 +209,18 @@ function editDocx(data, find, replace) {
         if (hit >= from) out += joined.slice(at, hit) + replace;
         at = Math.min(stop, to);
       }
-      return out + joined.slice(at, to);
-    });
-    let i = 0;
-    return p.replace(
-      texts,
-      () => '<w:t xml:space="preserve">' + escape(next[i++]) + "</w:t>",
-    );
-  });
-  entries.set("word/document.xml", Buffer.from(xml));
+      out += joined.slice(at, to);
+      if (out !== piece.text)
+        changes.push({ ...piece, next: out ? wordsXml(out) : "" });
+    }
+  }
+  let result = "",
+    done = 0;
+  for (const change of changes.sort((a, b) => a.at - b.at)) {
+    result += xml.slice(done, change.at) + change.next;
+    done = change.at + change.length;
+  }
+  entries.set("word/document.xml", Buffer.from(result + xml.slice(done)));
   return { data: zip(entries), count };
 }
 module.exports = { createDocx, readDocx, editDocx };

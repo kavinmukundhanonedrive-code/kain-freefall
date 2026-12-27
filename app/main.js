@@ -3983,7 +3983,7 @@ async function run(input, command) {
         arm();
         status(tr("Looking at your screen"));
       }
-      const job = titan.handle(input);
+      const job = !request?.readOnly && titan.handle(input);
       if (job) {
         const result = await job;
         if (token === epoch) finish(tr(result), "reply");

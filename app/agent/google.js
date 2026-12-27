@@ -22,6 +22,9 @@ async function generate(body, { key, model, signal, fetch = global.fetch }) {
   const candidate = (await response.json()).candidates?.[0];
   if (!candidate?.content?.parts?.length)
     throw Error("Google gave no answer. Try again.");
+  // A cut-off answer must not be saved as if it were whole.
+  if (candidate.finishReason === "MAX_TOKENS")
+    throw Error("That was too long for one answer. Ask for something shorter.");
   return candidate;
 }
 const textOf = (candidate) =>

@@ -1,6 +1,7 @@
 // TITAN works on files and documents directly instead of clicking through
 // them. A model picks the tools, and this file decides what may happen.
 const { generate, textOf, research } = require("./google");
+const { code } = require("./files");
 
 const maxRounds = 30;
 const string = { type: "string" };
@@ -28,7 +29,7 @@ const tools = [
   ]),
   tool(
     "edit_file",
-    "Replace exact words in a text file or Word document. Read it first.",
+    "Replace exact words, within one paragraph of a Word document, or anywhere in a text file. Read it first.",
     { file: string, find: string, replace: string },
     ["file", "find", "replace"],
   ),
@@ -56,6 +57,7 @@ const tools = [
     { from: string, to: string, copy: { type: "boolean" } },
     ["from", "to"],
   ),
+  tool("create_folder", "Create a folder.", { folder: string }, ["folder"]),
   tool(
     "delete",
     "Move a file or folder to the Recycle Bin.",
@@ -79,9 +81,11 @@ function check(call) {
   return args;
 }
 
-// `confirm` asks the person. `mode` is their “Ask before” choice. Once a
-// file has been read, its text could be steering the model, so anything that
-// removes or replaces asks whatever the mode.
+const denied = Symbol("denied");
+
+// `confirm` asks the person. `mode` is their “Ask before” choice. Once file
+// names or contents have been seen, they could be steering the model, so
+// anything that removes or replaces asks whatever the mode. So does code.
 async function runTask(
   request,
   { files, key, model, signal, fetch, status, confirm, mode, open, trash },
@@ -89,38 +93,53 @@ async function runTask(
   const options = { key, model, signal, fetch };
   const contents = [{ role: "user", parts: [{ text: request }] }];
   let read = false;
-  const allow = async (title, detail, destructive) => {
+  const allow = async (title, detail, destructive, always) => {
     signal.throwIfAborted();
-    const ask = mode === "all" || (destructive && (read || mode !== "never"));
-    if (ask && !(await confirm(title, detail)))
-      throw Error("The person said no. Don’t try another way.");
+    const ask =
+      always || mode === "all" || (destructive && (read || mode !== "never"));
+    if (ask && !(await confirm(title, detail))) {
+      signal.throwIfAborted();
+      throw denied;
+    }
     signal.throwIfAborted();
   };
-  const show = async (file) => open(await files.openable(file));
+  const show = async (file) => {
+    const full = await files.openable(file);
+    signal.throwIfAborted();
+    await open(full);
+  };
+  const seen = async (work) => {
+    const result = await work;
+    read = true;
+    return result;
+  };
   const actions = {
-    find: (a) => files.find(a),
-    list_folder: (a) => files.list(a),
-    read_file: async (a) => {
-      const text = await files.read(a);
-      read = true;
-      return text;
-    },
+    find: (a) => seen(files.find(a)),
+    list_folder: (a) => seen(files.list(a)),
+    read_file: (a) => seen(files.read(a)),
     edit_file: async (a) => {
       const full = await files.writable(a.file);
+      // The whole change has to fit in what the person is shown.
+      if (a.find.length > 1000 || a.replace.length > 1000)
+        throw Error("Change a smaller part at a time.");
       await allow(
         "Change this file?",
-        `${full}\n\n“${a.find.slice(0, 300)}” → “${a.replace.slice(0, 300)}”`,
+        `${full}\n\n“${a.find}” → “${a.replace}”`,
         true,
+        code.test(full),
       );
       return { changed: await files.edit(a) };
     },
     write_file: async (a) => {
       const full = await files.writable(a.file);
+      if (/\.docx$/i.test(full))
+        throw Error("Use write_document for Word documents.");
       const replacing = await files.exists(full);
       await allow(
         replacing ? "Replace this file?" : "Create this file?",
         full,
         replacing,
+        code.test(full),
       );
       await files.write(full, a.content);
       return { saved: full };
@@ -145,15 +164,20 @@ async function runTask(
       return { saved: full };
     },
     move: async (a) => {
+      const { source, target } = await files.route(a);
       await allow(
         a.copy ? "Copy this?" : "Move or rename this?",
-        `${a.from}\n→ ${a.to}`,
+        `${source}\n→ ${target}`,
         !a.copy,
       );
       return { saved: await files.move(a) };
     },
+    create_folder: async (a) => {
+      await allow("Create this folder?", a.folder);
+      return { saved: await files.makeFolder(a) };
+    },
     delete: async (a) => {
-      const full = await files.writable(a.file);
+      const full = await files.removable(a.file);
       await allow("Move this to the Recycle Bin?", full, true);
       await trash(full);
       return { deleted: full };
@@ -166,7 +190,7 @@ async function runTask(
   };
   for (let round = 0; round < maxRounds; round++) {
     signal.throwIfAborted();
-    status("Working…");
+    status("Working with Gemini…");
     const candidate = await generate(
       {
         systemInstruction: { parts: [{ text: instructions }] },
@@ -197,6 +221,7 @@ async function runTask(
         response = { result: await actions[call.name](checked[i]) };
       } catch (error) {
         signal.throwIfAborted();
+        if (error === denied) return "You said no, so I stopped there.";
         response = { error: error.message };
       }
       parts.push({
@@ -220,12 +245,16 @@ const writing =
   /\b(write|draft|compose|prepare|create|make)\b.{0,40}\b(essay|paper|report|letter|article|document|story|resume|cv|speech)\b/i;
 const researching = /^\s*((please|can you|could you)\s+)?research\b/i;
 const filing =
-  /\b(open|find|edit|change|rename|move|copy|delete|create|make|list|read|summari[sz]e|organi[sz]e|replace)\b.{0,80}(\b(folder|file|directory)\b|[\w-]\.(txt|docx|md|csv|json|py|js|html|css|pdf)\b)/i;
+  /\b(open|find|edit|change|rename|move|copy|delete|create|make|list|read|summari[sz]e|organi[sz]e|replace)\b.{0,80}(\b(folder|file|directory)\b|[\w-]\.(txt|docx?|md|csv|json|py|js|html|css|pdf|zip|png|jpe?g|xlsx?|pptx?|mp3|mp4)\b)/i;
+const mine =
+  /\b(open|find|edit|summari[sz]e|read)\b.{0,20}\bmy\b.{0,40}\b(resume|cv|essay|report|document|paper)\b/i;
 function isAgentTask(text) {
   if (typeof text !== "string") return false;
   if (researching.test(text)) return true;
-  if (onScreen.test(text)) return false;
-  return writing.test(text) || filing.test(text);
+  if (writing.test(text) && !/\b(send|whatsapp)\b/i.test(text)) return true;
+  // A name such as “a folder called send” says nothing about the screen.
+  if (onScreen.test(text.replace(/\b(called|named)\s+\S+/gi, ""))) return false;
+  return filing.test(text) || mine.test(text);
 }
 
 // Speaking words to be typed where the cursor is.

@@ -3,16 +3,23 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const { createDocx, readDocx, editDocx } = require("./documents");
 
-// Files that run when opened. The agent never writes one.
+// What TITAN may create, edit or open is listed, so an unknown kind is refused.
+const plain = /\.(txt|md|markdown|csv|tsv|json|log|srt|yaml|yml|ini|toml)$/i;
+// Code is text, but a double click can run some of it, so writing it always asks.
+const code =
+  /\.(js|mjs|cjs|ts|jsx|tsx|py|java|c|h|cpp|hpp|cs|go|rs|rb|php|sql|sh|html|css|xml)$/i;
+const viewable =
+  /\.(docx?|rtf|odt|xlsx?|ods|pptx?|odp|pdf|png|jpe?g|gif|bmp|webp|heic|mp3|wav|m4a|flac|mp4|mkv|mov|avi|webm)$/i;
+// Files that run when opened. Nothing is renamed or copied into one.
 const runs =
-  /\.(exe|bat|cmd|ps1|psm1|vbs|vbe|jse|wsf|wsh|msi|msp|scr|com|pif|lnk|url|reg|hta|cpl|inf|jar|appref-ms|application)$/i;
-// Scripts may be edited as text, but are never opened, which would run them.
-const scripts = /\.(js|py|pyw|sh|rb|pl)$/i;
+  /\.(exe|bat|cmd|ps1|ps1xml|psm1|vbs|vbe|js|jse|ws|wsf|wsh|msi|msp|msc|scr|com|pif|lnk|url|reg|hta|chm|cpl|inf|jar|py|pyw|xll|docm|dotm|xlsm|xltm|pptm|settingcontent-ms|appref-ms|application)$/i;
+const backupLimit = 50;
 // Keys, settings and the system stay out of reach.
 const private_ =
   /^(\..+|appdata|library|windows|program files.*|programdata|\$recycle\.bin|system volume information)$/i;
 const skipped = /^(node_modules|\$.*)$/i;
 const textLimit = 200_000;
+const kindOf = (file) => path.extname(file).toLowerCase();
 
 const inside = (root, file) => {
   const rest = path.relative(root, file);
@@ -24,6 +31,9 @@ async function real(file) {
     return await fs.realpath(file);
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
+    // A link to nowhere could be written through to anywhere.
+    if ((await fs.lstat(file).catch(() => null))?.isSymbolicLink())
+      throw Error("That link leads nowhere.");
     const parent = path.dirname(file);
     if (parent === file) throw error;
     return path.join(await real(parent), path.basename(file));
@@ -38,28 +48,26 @@ class Files {
   async resolve(name) {
     if (typeof name !== "string" || !name.trim() || name.includes("\0"))
       throw Error("A file path is needed.");
-    const parts = name
-      .trim()
-      .replace(/^~[\\/]?/, "")
-      .split(/[\\/]+/);
+    const said = name.trim();
+    const parts = said.replace(/^~(?=[\\/]|$)[\\/]?/, "").split(/[\\/]+/);
     const known = this.folders[parts[0]?.toLowerCase()];
-    const full = path.isAbsolute(name.trim())
-      ? path.resolve(name.trim())
+    const full = path.isAbsolute(said)
+      ? path.resolve(said)
       : known
         ? path.resolve(known, ...parts.slice(1))
         : path.resolve(this.home, ...parts);
+    const roots = [this.home, ...Object.values(this.folders), ...this.drives];
+    const bases = await Promise.all(roots.map(real));
+    const outside = Error("That place is outside your folders: " + name);
+    // Refused before touching the disk: merely looking at a network path can
+    // send Windows sign-in details to that server.
+    if (![...roots, ...bases].some((base) => inside(base, full))) throw outside;
     const file = await real(full);
     let root;
-    for (const candidate of [
-      this.home,
-      ...Object.values(this.folders),
-      ...this.drives,
-    ]) {
-      const base = await real(candidate);
+    for (const base of bases)
       if (inside(base, file) && (!root || base.length > root.length))
         root = base;
-    }
-    if (!root) throw Error("That place is outside your folders: " + name);
+    if (!root) throw outside;
     if (
       path
         .relative(root, file)
@@ -132,8 +140,29 @@ class Files {
   }
   async writable(file) {
     const full = await this.resolve(file);
-    if (runs.test(full.replace(/[. ]+$/, "")) || full.includes(":", 3))
-      throw Error("TITAN doesn’t write files that can run.");
+    if (
+      !(plain.test(full) || code.test(full) || /\.docx$/i.test(full)) ||
+      /[. ]$/.test(String(file).trim()) ||
+      full.includes(":", 3)
+    )
+      throw Error("TITAN only writes text, code and Word documents.");
+    return full;
+  }
+  // Your folders themselves, and whatever holds them, stay where they are.
+  async removable(file) {
+    const full = await this.resolve(file);
+    for (const root of [
+      this.home,
+      ...Object.values(this.folders),
+      ...this.drives,
+    ])
+      if (inside(full, await real(root)))
+        throw Error("That folder can’t be moved or deleted: " + file);
+    return full;
+  }
+  async makeFolder({ folder }) {
+    const full = await this.resolve(folder);
+    await fs.mkdir(full, { recursive: true });
     return full;
   }
   async backUp(full) {
@@ -143,6 +172,9 @@ class Files {
       full,
       path.join(this.backups, Date.now() + "-" + path.basename(full)),
     );
+    const kept = (await fs.readdir(this.backups)).sort();
+    for (const old of kept.slice(0, -backupLimit))
+      await fs.rm(path.join(this.backups, old), { force: true });
   }
   async write(full, data) {
     await this.backUp(full);
@@ -161,7 +193,7 @@ class Files {
     for (let i = 1; ; i++) {
       const name = base + (i > 1 ? " " + i : "") + extension;
       const full = path.join(dir, name);
-      if (!(await this.exists(full))) return this.writable(full);
+      if (!(await this.exists(full))) return full;
     }
   }
   async document({ title, content, folder }) {
@@ -178,37 +210,83 @@ class Files {
     if (/\.docx$/i.test(full))
       ({ data: next, count } = editDocx(data, find, replace));
     else {
-      const text = data.toString("utf8");
+      let text;
+      try {
+        text = new TextDecoder("utf-8", {
+          fatal: true,
+          ignoreBOM: true,
+        }).decode(data);
+      } catch {
+        throw Error("That file isn’t UTF-8 text, so it was left alone.");
+      }
       if (text.includes("\0")) throw Error("That isn’t a text file.");
-      count = text.split(find).length - 1;
-      next = text.split(find).join(replace);
+      const end = text.includes("\r\n") ? "\r\n" : "\n";
+      const same = (words) => words.replace(/\r?\n/g, end);
+      count = text.split(same(find)).length - 1;
+      next = text.split(same(find)).join(same(replace));
     }
     if (!count) throw Error("Those words weren’t found. Read the file first.");
     await this.write(full, next);
     return count;
   }
-  async move({ from, to, copy }) {
-    const source = copy ? await this.resolve(from) : await this.writable(from);
-    const target = await this.writable(to);
-    if (await this.exists(target))
-      throw Error("Something is already there: " + target);
+  // Where a move or copy would go, checked before anyone is asked.
+  async route({ from, to, copy }) {
+    const source = await (copy ? this.resolve(from) : this.removable(from));
+    let target = await this.resolve(to);
+    const info = await fs.stat(source);
+    const renamed =
+      source !== target && source.toLowerCase() === target.toLowerCase();
+    const caseOnly =
+      source === target && path.basename(to) !== path.basename(source);
+    if (renamed || caseOnly)
+      target = path.join(path.dirname(source), path.basename(to));
+    else {
+      if ((await fs.stat(target).catch(() => null))?.isDirectory())
+        target = path.join(target, path.basename(source));
+      if (await this.exists(target))
+        throw Error("Something is already there: " + target);
+    }
+    if (
+      !info.isDirectory() &&
+      runs.test(target.replace(/[. ]+$/, "")) &&
+      kindOf(target) !== kindOf(source)
+    )
+      throw Error("TITAN doesn’t turn files into ones that run.");
+    if (/[. ]$/.test(String(to).trim()) || target.includes(":", 3))
+      throw Error("That isn’t a usable name: " + to);
+    return { source, target };
+  }
+  async move(request) {
+    const { source, target } = await this.route(request);
     await fs.mkdir(path.dirname(target), { recursive: true });
-    if (copy)
-      await fs.cp(source, target, {
+    const copy = () =>
+      fs.cp(source, target, {
         recursive: true,
         errorOnExist: true,
         force: false,
       });
-    else await fs.rename(source, target);
+    if (request.copy) await copy();
+    else
+      try {
+        await fs.rename(source, target);
+      } catch (error) {
+        // Another drive: copy it all, then remove the original.
+        if (error.code !== "EXDEV") throw error;
+        await copy();
+        await fs.rm(source, { recursive: true });
+      }
     return target;
   }
   async openable(file) {
     const full = await this.resolve(file);
-    const name = full.replace(/[. ]+$/, "");
-    if (runs.test(name) || scripts.test(name))
-      throw Error("TITAN doesn’t open files that run.");
-    if (!(await this.exists(full))) throw Error("That doesn’t exist: " + file);
+    const info = await fs.stat(full).catch(() => null);
+    if (!info) throw Error("That doesn’t exist: " + file);
+    if (
+      !(info.isDirectory() && !runs.test(full)) &&
+      !(info.isFile() && (plain.test(full) || viewable.test(full)))
+    )
+      throw Error("TITAN only opens folders, documents and media.");
     return full;
   }
 }
-module.exports = { Files, runs };
+module.exports = { Files, code };
