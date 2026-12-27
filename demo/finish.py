@@ -57,7 +57,7 @@ def movie(title, video, audio, out, gain, args):
 
 
 movie(
-    "KAIN Freefall | Hands full?",
+    "KAIN TITAN | Hands full?",
     "spot.mp4",
     "mix.wav",
     "freefall.mp4",
@@ -65,7 +65,7 @@ movie(
     ["-c:v", "libx264", "-crf", "18", "-preset", "slow", "-pix_fmt", "yuv420p"],
 )
 movie(
-    "KAIN Freefall | Gemini Live at 1× speed",
+    "KAIN TITAN | Gemini Live at 1× speed",
     "replay.mp4",
     "commands.wav",
     "replay.mp4",
@@ -121,5 +121,5 @@ for cut, following in zip(cuts, cuts[1:]):
         time = row["start"] + delta
         if cut["start"] <= time < following["start"]:
             rows.append((time, row["end"] + delta + 0.5, row["text"]))
-rows.append((cuts[-2]["start"], 30, "KAIN Freefall. Your desktop, hands free."))
+rows.append((cuts[-2]["start"], 30, "KAIN TITAN. Your desktop, hands free."))
 captions("freefall", rows)

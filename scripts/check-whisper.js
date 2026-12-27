@@ -95,11 +95,11 @@ async function main() {
   for (let wait = 0; alive(pid); wait++) {
     if (wait > 100) {
       process.kill(pid);
-      throw Error("The speech server outlived KAIN Freefall.");
+      throw Error("The speech server outlived KAIN TITAN.");
     }
     await delay(50);
   }
-  console.log("The server exits when KAIN Freefall is force quit");
+  console.log("The server exits when KAIN TITAN is force quit");
 }
 function alive(pid) {
   try {

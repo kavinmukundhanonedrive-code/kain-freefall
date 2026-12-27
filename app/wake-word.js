@@ -1,11 +1,12 @@
-// Optional hands-free wake-up: "Hey FreeFall" or "Hey KAIN". Audio is turned
+// Optional hands-free wake-up: "Hey TITAN", "Hey KAIN" or "Hey FreeFall". Audio is turned
 // into text by the Whisper server on this computer and then thrown away.
 const path = require("node:path");
 const { Room, wave } = require("./speech");
 
 const rate = 16000;
 // Whisper spells "KAIN" the way it hears it.
-const phrase = /^(hey|hay) (free ?fall|kain|cain|kane|cane|kayne)$/;
+const phrase =
+  /^(hey|hay) (free ?fall|titan|titen|tighten|kain titan|kain|cain|kane|cane|kayne)$/;
 function isWakeWord(text = "") {
   const words = text
     .toLowerCase()

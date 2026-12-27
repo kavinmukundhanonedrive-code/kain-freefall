@@ -86,14 +86,14 @@ function trouble(message, { connection, platform, tr, original = message }) {
       right: { label: "Settings", act: "settings", page: "voice" },
     },
     microphone: {
-      title: "KAIN Freefall can’t hear you",
-      text: "Check that the microphone is on and that KAIN Freefall may use it. You can still type.",
+      title: "KAIN TITAN can’t hear you",
+      text: "Check that the microphone is on and that KAIN TITAN may use it. You can still type.",
       left: dismiss("Type instead"),
       right: { label: "Turn on", act: "mic" },
     },
     access: {
-      title: "KAIN Freefall isn’t allowed to click",
-      text: "Turn on “Click and type” and KAIN Freefall will finish this for you.",
+      title: "KAIN TITAN isn’t allowed to click",
+      text: "Turn on “Click and type” and KAIN TITAN will finish this for you.",
       left: dismiss("Not now"),
       right: { label: "Turn on", act: "setup:access" },
     },
@@ -200,12 +200,12 @@ function unanswered(why, effect, tr) {
     id: timeout ? "timeout" : "cancelled",
     title: tr(
       timeout
-        ? "No answer, so KAIN Freefall stopped"
+        ? "No answer, so KAIN TITAN stopped"
         : stopped[effect] || "Stopped",
     ),
     text: tr(
       timeout
-        ? "KAIN Freefall waits 24 seconds, then cancels to be safe."
+        ? "KAIN TITAN waits 24 seconds, then cancels to be safe."
         : "Everything is still as it was, in case you cancelled by accident.",
     ),
     left: dismiss(tr("Discard")),
@@ -227,7 +227,7 @@ function unsure(tr, reason, canLook = true) {
     title: tr("Did that work?"),
     text: tr(
       advice[reason] ??
-        "KAIN Freefall couldn’t confirm the result. It stopped to avoid a second click.",
+        "KAIN TITAN couldn’t confirm the result. It stopped to avoid a second click.",
     ),
     ...(canLook
       ? {

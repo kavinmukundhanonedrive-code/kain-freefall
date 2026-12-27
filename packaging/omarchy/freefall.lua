@@ -1,18 +1,18 @@
 -- Copy the lines you want into ~/.config/hypr/bindings.lua.
 -- Change the chords if your keymap already uses them.
-o.bind("SUPER + ALT + O", "Open KAIN Freefall", "freefall")
-o.bind("SUPER + ALT + ESCAPE", "Stop KAIN Freefall", "freefall --stop")
+o.bind("SUPER + ALT + O", "Open KAIN TITAN", "freefall")
+o.bind("SUPER + ALT + ESCAPE", "Stop KAIN TITAN", "freefall --stop")
 
 hl.window_rule({
     name = "freefall-bar",
-    match = { title = "^KAIN Freefall$" },
+    match = { title = "^KAIN TITAN$" },
     float = true,
     pin = true,
     move = { "monitor_w * 0.5 - window_w * 0.5", 40 },
 })
 hl.window_rule({
     name = "freefall-annotations",
-    match = { title = "^KAIN Freefall Overlay$" },
+    match = { title = "^KAIN TITAN Overlay$" },
     float = true,
     no_focus = true,
     no_initial_focus = true,

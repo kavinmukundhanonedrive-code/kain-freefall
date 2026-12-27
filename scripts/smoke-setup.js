@@ -33,7 +33,7 @@ module.exports = async function checkSetup({
   );
   await title("Your computer, by voice");
   assert(await run("document.body.scrollWidth <= innerWidth"));
-  // Opening KAIN Freefall again leads back here, not to a bar that can't do much.
+  // Opening KAIN TITAN again leads back here, not to a bar that can't do much.
   app.emit("second-instance", {}, ["freefall"], "", { waylandOnly: false });
   assert(win.isVisible() && !bar.isVisible());
 
@@ -144,7 +144,7 @@ module.exports = async function checkSetup({
       ]);
       await next();
     } else {
-      await title("Let KAIN Freefall hear you");
+      await title("Let KAIN TITAN hear you");
       if (mac) {
         access.refuse = true;
         await next();
@@ -258,7 +258,7 @@ module.exports = async function checkSetup({
     "the practice to notice a finished request",
   );
   await run('go("ready")');
-  await title("KAIN Freefall is ready");
+  await title("KAIN TITAN is ready");
   await until(() => !find("coach"), "the practice panel to close");
   await until(
     () => ask('!input.hasAttribute("aria-description")'),

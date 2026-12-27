@@ -104,7 +104,7 @@ function refresh() {
     : hasReply
       ? tr("Ask a follow-up…")
       : hint ||
-        (prefs?.oneWindow ? tr("One window only") : tr("Ask KAIN Freefall…"));
+        (prefs?.oneWindow ? tr("One window only") : tr("Ask KAIN TITAN…"));
   closeReply.hidden = !!lesson || !hasReply || !idle || running;
   closeReply.title = tr("Close");
   closeReply.setAttribute("aria-label", closeReply.title);
@@ -564,8 +564,8 @@ function capture() {
         // The source can fail even when Windows already allows sharing.
         throw Error(
           prefs?.platform === "win32" && cause?.name === "NotReadableError"
-            ? "KAIN Freefall couldn’t see the screen. Check screen capture in Windows Settings."
-            : "KAIN Freefall couldn’t see the screen.",
+            ? "KAIN TITAN couldn’t see the screen. Check screen capture in Windows Settings."
+            : "KAIN TITAN couldn’t see the screen.",
           { cause },
         );
       });

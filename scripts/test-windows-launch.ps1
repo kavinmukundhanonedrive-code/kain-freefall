@@ -1,10 +1,10 @@
-# Use on a clean release runner with no existing KAIN Freefall session.
+# Use on a clean release runner with no existing KAIN TITAN session.
 param([Parameter(Mandatory)][string]$Root)
 $ErrorActionPreference = 'Stop'
-$exe = Join-Path $Root 'KAIN Freefall.exe'
+$exe = Join-Path $Root 'KAIN TITAN.exe'
 $expected = Join-Path $Root 'resources\app.asar.unpacked\node_modules\@koromix\koffi-win32-x64\win32_x64\koffi.node'
-if (Get-Process -Name KAIN Freefall -ErrorAction SilentlyContinue) {
-  throw 'An existing KAIN Freefall instance would intercept this startup test.'
+if (Get-Process -Name 'KAIN TITAN' -ErrorAction SilentlyContinue) {
+  throw 'An existing KAIN TITAN instance would intercept this startup test.'
 }
 
 function Check-LaunchEvents([datetime]$Since) {
@@ -24,15 +24,15 @@ function Check-LaunchEvents([datetime]$Since) {
   }
   foreach ($event in $events) {
     $text = @($event.Message) + @($event.Properties.Value) -join ' '
-    if ($text -match 'KAIN Freefall|koffi\.node|dxcompiler\.dll|vk_swiftshader\.dll') {
-      throw "Code Integrity recorded event $($event.Id) for an KAIN Freefall component during launch."
+    if ($text -match 'KAIN TITAN|koffi\.node|dxcompiler\.dll|vk_swiftshader\.dll') {
+      throw "Code Integrity recorded event $($event.Id) for an KAIN TITAN component during launch."
     }
   }
 }
 
 $profileDir = Join-Path $env:RUNNER_TEMP ([guid]::NewGuid().ToString())
 $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash
-Write-Host "KAIN Freefall.exe SHA-256 $digest"
+Write-Host "KAIN TITAN.exe SHA-256 $digest"
 $proc = $null
 $started = Get-Date
 try {
@@ -43,27 +43,27 @@ try {
   for ($i = 0; $i -lt 30; $i++) {
     Start-Sleep -Seconds 1
     $proc.Refresh()
-    if ($proc.HasExited) { throw "KAIN Freefall exited on launch ($($proc.ExitCode))" }
-    if ($proc.MainWindowHandle -ne [IntPtr]::Zero -and $proc.MainWindowTitle -eq 'KAIN Freefall' -and
+    if ($proc.HasExited) { throw "KAIN TITAN exited on launch ($($proc.ExitCode))" }
+    if ($proc.MainWindowHandle -ne [IntPtr]::Zero -and $proc.MainWindowTitle -eq 'KAIN TITAN' -and
         $expected -in @($proc.Modules | ForEach-Object { $_.FileName })) {
       $loaded = $true
       break
     }
   }
-  if (!$loaded) { throw "KAIN Freefall did not show setup and load $expected" }
+  if (!$loaded) { throw "KAIN TITAN did not show setup and load $expected" }
   Start-Sleep -Seconds 3
   $proc.Refresh()
-  if ($proc.HasExited) { throw "KAIN Freefall exited after loading Koffi" }
-  if ($proc.MainWindowTitle -ne 'KAIN Freefall') { throw 'KAIN Freefall setup closed on launch.' }
+  if ($proc.HasExited) { throw "KAIN TITAN exited after loading Koffi" }
+  if ($proc.MainWindowTitle -ne 'KAIN TITAN') { throw 'KAIN TITAN setup closed on launch.' }
   if ((Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash -ne $digest) {
-    throw 'KAIN Freefall.exe changed on launch.'
+    throw 'KAIN TITAN.exe changed on launch.'
   }
-  Write-Host "KAIN Freefall showed setup and loaded $expected"
+  Write-Host "KAIN TITAN showed setup and loaded $expected"
 } finally {
   try {
     if ($proc) {
       if (!$proc.HasExited) { $proc.Kill($true) }
-      if (!$proc.WaitForExit(10000)) { throw 'KAIN Freefall did not exit after verification.' }
+      if (!$proc.WaitForExit(10000)) { throw 'KAIN TITAN did not exit after verification.' }
     }
     # WaitForExit covers the parent. A Chromium helper can still hold a profile file.
     for ($attempt = 0; (Test-Path -LiteralPath $profileDir); $attempt++) {

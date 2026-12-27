@@ -1,4 +1,4 @@
-name: Build KAIN Freefall Windows installer
+name: Build KAIN TITAN Windows installer
 on:
   workflow_dispatch:
   push:

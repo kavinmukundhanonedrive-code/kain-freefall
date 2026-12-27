@@ -5,6 +5,8 @@ const { isWakeWord, Utterances } = require("../app/wake-word");
 test("matches only the wake phrases", () => {
   for (const text of [
     "Hey FreeFall.",
+    "Hey Titan!",
+    "Hey KAIN Titan",
     "Hey, free-fall!",
     "Hey Kane",
     "hey KAIN",

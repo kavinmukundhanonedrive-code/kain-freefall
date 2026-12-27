@@ -12,7 +12,7 @@ const release = (version, ...names) => ({
   assets: names.map((name) => ({
     name: name.startsWith("latest")
       ? name
-      : "KAIN Freefall-" + version + "-" + name,
+      : "KAIN TITAN-" + version + "-" + name,
     state: "uploaded",
   })),
 });
@@ -21,7 +21,7 @@ const manifest = {
   version: "0.10.1",
   files: [
     {
-      url: "KAIN Freefall-0.10.1-mac-arm64.zip",
+      url: "KAIN TITAN-0.10.1-mac-arm64.zip",
       sha512: Buffer.alloc(64).toString("base64"),
     },
   ],
@@ -144,7 +144,7 @@ test("Chinese update prompts preserve version numbers and the choice to defer", 
     });
     await client.check();
     assert.equal(prompt.action, download);
-    assert.match(prompt.title, /KAIN Freefall 0\.10\.1/);
+    assert.match(prompt.title, /KAIN TITAN 0\.10\.1/);
     assert.match(prompt.text, /0\.6\.2/);
     assert.deepEqual(events, []);
   }
@@ -215,7 +215,7 @@ test("quitting still installs the update after the timers stop", async () => {
   client.schedule(false);
   assert.equal(engine.autoInstallOnAppQuit, false);
 });
-test("a restart waits until KAIN Freefall has nothing to do", async () => {
+test("a restart waits until KAIN TITAN has nothing to do", async () => {
   let busy = true;
   const { client, events } = await daily([true], { busy: () => busy });
   await client.check(false);
@@ -287,7 +287,7 @@ test("Check now joins a download that already started", async () => {
   await started.promise;
   shown.length = 0;
   await client.check();
-  assert.deepEqual(shown, [["Getting KAIN Freefall 0.10.1", 0]]);
+  assert.deepEqual(shown, [["Getting KAIN TITAN 0.10.1", 0]]);
   file.resolve();
   await check;
   assert.deepEqual(events, [address, "Restart", "stop", "install"]);
@@ -319,7 +319,7 @@ test("turning it off during the check stops before the download", async () => {
 });
 test("only an installed copy replaces itself", () => {
   const files = new Set([
-    "/Programs/KAIN Freefall/Uninstall KAIN Freefall.exe",
+    "/Programs/KAIN TITAN/Uninstall KAIN TITAN.exe",
     "/home/sam/Apps",
   ]);
   const installs = (platform, execPath, env = {}) =>
@@ -330,21 +330,21 @@ test("only an installed copy replaces itself", () => {
       exists: (file) => files.has(file.replaceAll("\\", "/")),
       writable: (folder) => files.has(folder),
     });
-  const app = "KAIN Freefall.app/Contents/MacOS/KAIN Freefall";
+  const app = "KAIN TITAN.app/Contents/MacOS/KAIN TITAN";
   assert.ok(installs("darwin", "/Applications/" + app));
   // A disk image, or a download macOS runs from a read-only copy.
-  assert.ok(!installs("darwin", "/Volumes/KAIN Freefall/" + app));
+  assert.ok(!installs("darwin", "/Volumes/KAIN TITAN/" + app));
   assert.ok(!installs("darwin", "/private/var/x/AppTranslocation/1/d/" + app));
-  assert.ok(installs("win32", "/Programs/KAIN Freefall/KAIN Freefall.exe"));
-  assert.ok(!installs("win32", "/Downloads/KAIN Freefall/KAIN Freefall.exe"));
+  assert.ok(installs("win32", "/Programs/KAIN TITAN/KAIN TITAN.exe"));
+  assert.ok(!installs("win32", "/Downloads/KAIN TITAN/KAIN TITAN.exe"));
   const image = (folder) =>
-    installs("linux", "/tmp/freefall", { APPIMAGE: folder + "/KAIN Freefall" });
+    installs("linux", "/tmp/freefall", { APPIMAGE: folder + "/KAIN TITAN" });
   assert.ok(image("/home/sam/Apps"));
   assert.ok(!image("/opt"));
   assert.ok(!installs("linux", "/opt/freefall/freefall"));
 });
 
-test("GitHub hears nothing until KAIN Freefall has said it checks", async (t) => {
+test("GitHub hears nothing until KAIN TITAN has said it checks", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout", "setInterval"] });
   const asked = (choice, packaged = true) => {
     let requests = 0;
@@ -446,7 +446,7 @@ test("download progress ignores non-finite percentages and clamps valid ones", a
   });
   await client.check();
   // Once when the download starts, then for every valid number.
-  const text = "Getting KAIN Freefall 0.10.1";
+  const text = "Getting KAIN TITAN 0.10.1";
   assert.deepEqual(progress, [
     [text, 0],
     [text, 0],

@@ -21,7 +21,7 @@
 
 ### Welcome
 
-`welcome` · Shows what KAIN Freefall does before asking for anything.
+`welcome` · Shows what KAIN TITAN does before asking for anything.
 
 <img src="screens/welcome.jpg" width="500" alt="Welcome" />
 
@@ -77,7 +77,7 @@
 
 ### ChatGPT: sign in
 
-`chatgpt` · KAIN Freefall installs the connector, then opens the browser.
+`chatgpt` · KAIN TITAN installs the connector, then opens the browser.
 
 <img src="screens/chatgpt.jpg" width="500" alt="ChatGPT: sign in" />
 
@@ -173,11 +173,11 @@
 
 <img src="screens/access.jpg" width="500" alt="Two permissions" />
 
-### Drag KAIN Freefall into the list
+### Drag KAIN TITAN into the list
 
 `access-drag` · macOS · A helper floats under System Settings.
 
-<img src="screens/access-drag.jpg" width="500" alt="Drag KAIN Freefall into the list" />
+<img src="screens/access-drag.jpg" width="500" alt="Drag KAIN TITAN into the list" />
 
 ### Both on
 
@@ -257,7 +257,7 @@
 
 ### Its own pointer
 
-`bar-pointer` · KAIN Freefall shows where it acts. Your mouse stays yours.
+`bar-pointer` · KAIN TITAN shows where it acts. Your mouse stays yours.
 
 <img src="screens/bar-pointer.jpg" width="500" alt="Its own pointer" />
 
@@ -281,7 +281,7 @@
 
 ### Recording
 
-`bar-recording` · The only red in KAIN Freefall.
+`bar-recording` · The only red in KAIN TITAN.
 
 <img src="screens/bar-recording.jpg" width="500" alt="Recording" />
 
@@ -351,7 +351,7 @@
 
 ### Pointer
 
-`mark-label` · KAIN Freefall’s own arrow. Never covers the target.
+`mark-label` · KAIN TITAN’s own arrow. Never covers the target.
 
 <img src="screens/mark-label.jpg" width="500" alt="Pointer" />
 
@@ -535,7 +535,7 @@
 
 ### Windows taskbar menu
 
-`menu-taskbar` · Windows · For people who keep KAIN Freefall on the taskbar.
+`menu-taskbar` · Windows · For people who keep KAIN TITAN on the taskbar.
 
 <img src="screens/menu-taskbar.jpg" width="500" alt="Windows taskbar menu" />
 
@@ -543,13 +543,13 @@
 
 ### Pressed Don’t Allow
 
-`off-mic` · macOS · The Mac won’t ask again, so KAIN Freefall opens the switch.
+`off-mic` · macOS · The Mac won’t ask again, so KAIN TITAN opens the switch.
 
 <img src="screens/off-mic.jpg" width="500" alt="Pressed Don’t Allow" />
 
 ### Microphone switch
 
-`off-mic-settings` · macOS · KAIN Freefall notices and carries on.
+`off-mic-settings` · macOS · KAIN TITAN notices and carries on.
 
 <img src="screens/off-mic-settings.jpg" width="500" alt="Microphone switch" />
 
@@ -635,7 +635,7 @@
 
 ### Automatic updates
 
-`update-daily` · Names GitHub before KAIN Freefall contacts it for the first time.
+`update-daily` · Names GitHub before KAIN TITAN contacts it for the first time.
 
 <img src="screens/update-daily.jpg" width="500" alt="Automatic updates" />
 

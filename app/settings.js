@@ -211,10 +211,10 @@ const pages = {
       ),
       prefs.platform !== "linux" &&
         row(
-          tr("Show KAIN Freefall in"),
+          tr("Show KAIN TITAN in"),
           "",
           segments(
-            tr("Show KAIN Freefall in"),
+            tr("Show KAIN TITAN in"),
             [
               ["bar", tr(places[0])],
               ["dock", tr(places[1])],
@@ -417,7 +417,7 @@ const pages = {
       prefs.voice &&
         prefs.packagedVoice &&
         toggles(
-          tr("Wake on “Hey KAIN” or “Hey FreeFall”"),
+          tr("Wake on “Hey TITAN” or “Hey KAIN”"),
           tr(
             "Keeps the microphone on. What it hears is checked on {computer} and thrown away.",
             { computer: here() },
@@ -427,7 +427,7 @@ const pages = {
         ),
       prefs.voice &&
         toggles(
-          tr("Start listening when KAIN Freefall opens"),
+          tr("Start listening when KAIN TITAN opens"),
           prefs.hears === "ai" &&
             (followsWindow()
               ? tr(
@@ -514,7 +514,7 @@ const pages = {
           {
             value: "never",
             title: tr("Never"),
-            detail: tr("KAIN Freefall acts without checking with you."),
+            detail: tr("KAIN TITAN acts without checking with you."),
           },
         ],
         prefs.reviewMode,
@@ -562,14 +562,14 @@ const pages = {
       return [
         tip(
           tr(
-            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens KAIN Freefall.",
+            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens KAIN TITAN.",
           ),
         ),
       ];
     return [
       caps(prefs.shortcutKeys),
       prefs.shortcutKeys.length
-        ? tip(tr("Opens and hides KAIN Freefall from any app."))
+        ? tip(tr("Opens and hides KAIN TITAN from any app."))
         : tip(tr("Not set"), "warn"),
       two(btn("sec", tr("Change"), () => recordShortcut())),
     ];
@@ -584,7 +584,7 @@ const pages = {
       section(
         "instructions",
         tr("Instructions"),
-        tr("How KAIN Freefall should work with you"),
+        tr("How KAIN TITAN should work with you"),
       ),
       prefs.screens?.length > 0 &&
         h(".lab", null, tr("Screen to share until you quit")),
@@ -713,7 +713,7 @@ const pages = {
   },
   updates() {
     return [
-      row("KAIN Freefall " + prefs.version, prefs.updateProgress, ""),
+      row("KAIN TITAN " + prefs.version, prefs.updateProgress, ""),
       prefs.packaged &&
         toggles(
           tr(prefs.updatesItself ? "Update automatically" : "Check every day"),
