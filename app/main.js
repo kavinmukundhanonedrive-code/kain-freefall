@@ -162,6 +162,7 @@ const {
   reviewCount,
 } = require("./controls/review");
 const { paste } = require("./paste");
+const { Titan } = require("./agent/host");
 const { createShare, WorkScreen } = require("./share");
 const { Login, LOGIN_FLAG } = require("./login");
 const {
@@ -1892,7 +1893,23 @@ async function followedStep(action, { hand, atApp }) {
   }
   return false;
 }
+// TITAN's own tasks: files, documents, research and dictation. They use the
+// same Google key and switch as hard requests from the local model.
+const titan = new Titan({
+  app,
+  shell,
+  dialog: require("electron").dialog,
+  model() {
+    if (!config.cloudAssist && config.provider !== "google") return;
+    const key = readKey("google", config, safeStorage, providerEnv);
+    return key && { key, model: modelSettings(config, providerEnv).google };
+  },
+  status: (text) => status(tr(text)),
+  type: (text) => act([{ action: "type", text, effect: "none" }], true),
+  mode: () => reviewMode(),
+});
 function cancel({ keepWarm = true } = {}) {
+  titan.stop();
   clearThinkingBar();
   browser.cancel();
   // Words can interrupt before we know the whole command.
@@ -1909,6 +1926,7 @@ function stop(message = "") {
   windowOnly.clear();
   candidate = undefined;
   forgetLesson();
+  titan.stop({ dictation: true });
   setup?.stopTrial();
   numbers.clear();
   shortcuts.reset();
@@ -3162,6 +3180,8 @@ function connect() {
       }
       rememberRequest(text);
       acted = false;
+      const task = !isWorkflow(text) && titan.handle(text);
+      if (task) return task;
       if (!isWorkflow(text)) return undefined;
       return inPlace(() => runWorkflow(text, true));
     },
@@ -3962,6 +3982,12 @@ async function run(input, command) {
       if (target) {
         arm();
         status(tr("Looking at your screen"));
+      }
+      const job = titan.handle(input);
+      if (job) {
+        const result = await job;
+        if (token === epoch) finish(tr(result), "reply");
+        return;
       }
       if (await guard.point(input, config.language)) {
         if (token === epoch) finish(tr("Marked"));
