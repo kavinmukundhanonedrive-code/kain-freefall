@@ -216,6 +216,12 @@ class Files {
     await this.write(full, data);
     return full;
   }
+  async presentation({ title, slides, folder }) {
+    const data = office.createPptx(slides);
+    const full = await this.freeName(folder, title, ".pptx");
+    await this.write(full, data);
+    return full;
+  }
   async setCells({ file, sheet, changes }) {
     const full = await this.writable(file);
     if (!/\.xlsx$/i.test(full))

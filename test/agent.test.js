@@ -356,6 +356,18 @@ test("spreadsheets are made, read and changed cell by cell", async (t) => {
   );
 });
 
+test("a new presentation has a slide for each heading", () => {
+  const { createPptx, readPptx } = require("../app/agent/office");
+  const data = createPptx(
+    "# Tides\n- Moon & sun\n- **Twice** a day\n# End\n" + "- x\n".repeat(8),
+  );
+  assert.match(
+    readPptx(data),
+    /^\[Slide 1\]\nTides\nMoon & sun\nTwice a day\n\[Slide 2\]\nEnd/,
+  );
+  assert.match(readPptx(data), /\[Slide 3\]\nEnd\nx$/);
+});
+
 test("words on a slide are changed in place", () => {
   const { zip } = require("../app/agent/documents");
   const { readPptx, editPptx } = require("../app/agent/office");

@@ -276,7 +276,174 @@ function editPptx(data, find, replace) {
   }
   return { data: zip(entries), count };
 }
+// A new deck: each heading starts a slide, and the lines under it are points.
+function outline(markdown) {
+  const deck = [];
+  for (const line of String(markdown).split(/\r?\n/)) {
+    const heading = /^#{1,3}\s+(.*)$/.exec(line.trim());
+    const point = line
+      .trim()
+      .replace(/^[-*•]\s+/, "")
+      .replace(/\*\*/g, "");
+    if (heading)
+      deck.push({ title: heading[1].replace(/\*\*/g, ""), points: [] });
+    else if (point && !/^-{3,}$/.test(point)) {
+      if (!deck.length) deck.push({ title: "", points: [] });
+      // A full slide carries on overleaf.
+      if (deck.at(-1).points.length === 7)
+        deck.push({ title: deck.at(-1).title, points: [] });
+      deck.at(-1).points.push(point);
+    }
+  }
+  if (!deck.length) throw Error("The presentation has no slides.");
+  if (deck.length > 60)
+    throw Error("That’s too many slides. Ask for 60 or fewer.");
+  return deck;
+}
+
+const ns = `xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="${rels}" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"`;
+const ml = "application/vnd.openxmlformats-officedocument.presentationml";
+const related = (list) =>
+  `${header}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+  list
+    .map(
+      ([kind, target], i) =>
+        `<Relationship Id="rId${i + 1}" Type="${rels}/${kind}" Target="${target}"/>`,
+    )
+    .join("") +
+  "</Relationships>";
+const tree = (shapes) =>
+  `<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>${shapes}</p:spTree></p:cSld>`;
+const line = (content) =>
+  content ? `<a:p><a:r><a:t>${escape(content)}</a:t></a:r></a:p>` : "<a:p/>";
+const shape = (id, holder, paragraphs, box) =>
+  `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Text ${id}"/><p:cNvSpPr/><p:nvPr><p:ph ${holder}/></p:nvPr></p:nvSpPr><p:spPr>` +
+  (box
+    ? `<a:xfrm><a:off x="${box[0]}" y="${box[1]}"/><a:ext cx="${box[2]}" cy="${box[3]}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>`
+    : "") +
+  `</p:spPr><p:txBody><a:bodyPr>${box ? "" : "<a:normAutofit/>"}</a:bodyPr><a:lstStyle/>${paragraphs}</p:txBody></p:sp>`;
+const holders =
+  shape(2, 'type="title"', line(""), [838200, 365125, 10515600, 1325563]) +
+  shape(
+    3,
+    'type="body" idx="1"',
+    line(""),
+    [838200, 1825625, 10515600, 4351338],
+  );
+const level = (size, extra = "") =>
+  `<a:lvl1pPr${extra}><a:defRPr sz="${size}"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mn-lt"/></a:defRPr></a:lvl1pPr>`;
+const color = (name, value) =>
+  `<a:${name}><a:srgbClr val="${value}"/></a:${name}>`;
+const fill = '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>';
+const theme =
+  `${header}<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Plain"><a:themeElements><a:clrScheme name="Plain">` +
+  [
+    ["dk1", "000000"],
+    ["lt1", "FFFFFF"],
+    ["dk2", "1F1F2E"],
+    ["lt2", "EEEEEE"],
+    ["accent1", "7C3AED"],
+    ["accent2", "DB2777"],
+    ["accent3", "2563EB"],
+    ["accent4", "059669"],
+    ["accent5", "D97706"],
+    ["accent6", "DC2626"],
+    ["hlink", "2563EB"],
+    ["folHlink", "7C3AED"],
+  ]
+    .map(([name, value]) => color(name, value))
+    .join("") +
+  '</a:clrScheme><a:fontScheme name="Plain">' +
+  ["majorFont", "minorFont"]
+    .map(
+      (f) =>
+        `<a:${f}><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:${f}>`,
+    )
+    .join("") +
+  '</a:fontScheme><a:fmtScheme name="Plain">' +
+  `<a:fillStyleLst>${fill.repeat(3)}</a:fillStyleLst>` +
+  `<a:lnStyleLst>${`<a:ln w="9525">${fill}</a:ln>`.repeat(3)}</a:lnStyleLst>` +
+  `<a:effectStyleLst>${"<a:effectStyle><a:effectLst/></a:effectStyle>".repeat(3)}</a:effectStyleLst>` +
+  `<a:bgFillStyleLst>${fill.repeat(3)}</a:bgFillStyleLst>` +
+  "</a:fmtScheme></a:themeElements></a:theme>";
+
+function createPptx(markdown) {
+  const deck = outline(markdown);
+  const numbers = deck.map((_, i) => i + 1);
+  const part = (name, kind) =>
+    `<Override PartName="/ppt/${name}.xml" ContentType="${kind}+xml"/>`;
+  const files = new Map([
+    [
+      "[Content_Types].xml",
+      `${header}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>` +
+        part("presentation", ml + ".presentation.main") +
+        part("slideMasters/slideMaster1", ml + ".slideMaster") +
+        part("slideLayouts/slideLayout1", ml + ".slideLayout") +
+        part(
+          "theme/theme1",
+          "application/vnd.openxmlformats-officedocument.theme",
+        ) +
+        numbers.map((n) => part("slides/slide" + n, ml + ".slide")).join("") +
+        "</Types>",
+    ],
+    ["_rels/.rels", related([["officeDocument", "ppt/presentation.xml"]])],
+    [
+      "ppt/presentation.xml",
+      `${header}<p:presentation ${ns}><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>` +
+        numbers
+          .map((n) => `<p:sldId id="${255 + n}" r:id="rId${n + 1}"/>`)
+          .join("") +
+        '</p:sldIdLst><p:sldSz cx="12192000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>',
+    ],
+    [
+      "ppt/_rels/presentation.xml.rels",
+      related([
+        ["slideMaster", "slideMasters/slideMaster1.xml"],
+        ...numbers.map((n) => ["slide", `slides/slide${n}.xml`]),
+      ]),
+    ],
+    [
+      "ppt/slideMasters/slideMaster1.xml",
+      `${header}<p:sldMaster ${ns}>${tree(holders)}<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle>${level(4000)}</p:titleStyle><p:bodyStyle><a:lvl1pPr marL="228600" indent="-228600"><a:spcBef><a:spcPts val="1000"/></a:spcBef><a:buChar char="•"/><a:defRPr sz="2400"/></a:lvl1pPr></p:bodyStyle><p:otherStyle>${level(1800)}</p:otherStyle></p:txStyles></p:sldMaster>`,
+    ],
+    [
+      "ppt/slideMasters/_rels/slideMaster1.xml.rels",
+      related([
+        ["slideLayout", "../slideLayouts/slideLayout1.xml"],
+        ["theme", "../theme/theme1.xml"],
+      ]),
+    ],
+    [
+      "ppt/slideLayouts/slideLayout1.xml",
+      `${header}<p:sldLayout ${ns} type="obj">${tree(holders)}</p:sldLayout>`,
+    ],
+    [
+      "ppt/slideLayouts/_rels/slideLayout1.xml.rels",
+      related([["slideMaster", "../slideMasters/slideMaster1.xml"]]),
+    ],
+    ["ppt/theme/theme1.xml", theme],
+  ]);
+  deck.forEach(({ title, points }, i) => {
+    files.set(
+      `ppt/slides/slide${i + 1}.xml`,
+      `${header}<p:sld ${ns}>` +
+        tree(
+          shape(2, 'type="title"', line(title)) +
+            (points.length
+              ? shape(3, 'type="body" idx="1"', points.map(line).join(""))
+              : ""),
+        ) +
+        "</p:sld>",
+    );
+    files.set(
+      `ppt/slides/_rels/slide${i + 1}.xml.rels`,
+      related([["slideLayout", "../slideLayouts/slideLayout1.xml"]]),
+    );
+  });
+  return zip(files);
+}
 module.exports = {
+  createPptx,
   readXlsx,
   editXlsx,
   createXlsx,

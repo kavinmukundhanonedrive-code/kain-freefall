@@ -56,6 +56,12 @@ const tools = [
     ["title", "rows"],
   ),
   tool(
+    "write_presentation",
+    "Create a new PowerPoint presentation and open it. Start each slide with a # heading and put short bullet points under it.",
+    { title: string, slides: string, folder: string },
+    ["title", "slides"],
+  ),
+  tool(
     "set_cells",
     "Change cells in an .xlsx spreadsheet. One change per line, such as B2=500. Read it first.",
     { file: string, sheet: string, changes: string },
@@ -172,6 +178,12 @@ async function runTask(
       await show(full);
       return { saved: full };
     },
+    write_presentation: async (a) => {
+      await allow("Create this presentation?", a.title);
+      const full = await files.presentation(a);
+      await show(full);
+      return { saved: full };
+    },
     set_cells: async (a) => {
       const full = await files.writable(a.file);
       // The whole change has to fit in what the person is shown.
@@ -278,7 +290,7 @@ async function runTask(
 const onScreen =
   /\b(whatsapp|telegram|discord|send|e-?mail|message|click|menu|button|tab)\b/i;
 const writing =
-  /\b(write|draft|compose|prepare|create|make)\b.{0,40}\b(essay|paper|report|letter|article|document|story|resume|cv|speech|spreadsheet)\b/i;
+  /\b(write|draft|compose|prepare|create|make)\b.{0,40}\b(essay|paper|report|letter|article|document|story|resume|cv|speech|spreadsheet|presentation|slideshow|slides)\b/i;
 const researching = /^\s*((please|can you|could you)\s+)?research\b/i;
 const filing =
   /\b(open|find|edit|change|rename|move|copy|delete|create|make|list|read|summari[sz]e|organi[sz]e|replace)\b.{0,80}(\b(folder|file|directory|spreadsheet|presentation)\b|[\w-]\.(txt|docx?|md|csv|json|py|js|html|css|pdf|zip|png|jpe?g|xlsx?|pptx?|mp3|mp4)\b)/i;

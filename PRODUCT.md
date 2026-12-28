@@ -464,7 +464,7 @@ When detecting the start of a local request, KAIN TITAN limits how much a short 
 
 ## Files, documents and research
 
-TITAN can work on your files directly, without clicking through other apps. Ask it to find, read, change, move or delete files, make folders, write a Word document or spreadsheet, change cells in Excel or words on PowerPoint slides, or research a topic and write it up with sources. Messages and clicking still happen on screen.
+TITAN can work on your files directly, without clicking through other apps. Ask it to find, read, change, move or delete files, make folders, write a Word document, spreadsheet or presentation, change cells in Excel or words on PowerPoint slides, or research a topic and write it up with sources. Messages and clicking still happen on screen.
 
 This work is done by Gemini. It needs a Google key, and either Google as your AI or Gemini help turned on. Your request, the names of files it lists and the contents of files it reads go to Google. Research sends the topic to Google, which searches the web. Without Gemini, these requests are handled as before.
 
