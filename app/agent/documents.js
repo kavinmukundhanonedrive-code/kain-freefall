@@ -138,20 +138,23 @@ function createDocx(markdown) {
     ]),
   );
 }
-// Paragraph edges, words, tabs and line breaks. Tab stops and page breaks
-// carry settings, so only the bare forms count as text.
-const tokens =
-  /<w:p(?=[ />])[^>]*?(\/?)>|(<\/w:p>)|<w:t(?: [^>]*[^/>])?>([^<]*)<\/w:t>|<w:(tab|br|cr)\s*\/>/g;
+// Paragraph edges, words, tabs and line breaks. Word names them w: and slides
+// a:. Tab stops and page breaks carry settings, so only bare forms count.
+const tokens = (ns) =>
+  new RegExp(
+    `<${ns}:p(?=[ />])[^>]*?(\\/?)>|(<\\/${ns}:p>)|<${ns}:t(?: [^>]*[^/>])?>([^<]*)<\\/${ns}:t>|<${ns}:(tab|br|cr)\\s*\\/>`,
+    "g",
+  );
 function documentXml(entries) {
   const xml = entries.get("word/document.xml");
   if (!xml) throw Error("That isn’t a readable Word document.");
   return xml.toString("utf8");
 }
 // A text box puts paragraphs inside a paragraph, so each keeps its own words.
-function paragraphsOf(xml) {
+function paragraphsOf(xml, ns) {
   const all = [],
     open = [];
-  for (const match of xml.matchAll(tokens)) {
+  for (const match of xml.matchAll(tokens(ns))) {
     const [found, empty, close, words, mark] = match;
     if (empty !== undefined) {
       const pieces = [];
@@ -169,25 +172,20 @@ function paragraphsOf(xml) {
   return all;
 }
 const joinedText = (pieces) => pieces.map((p) => p.text).join("");
-function readDocx(data) {
-  return paragraphsOf(documentXml(unzip(data)))
-    .map(joinedText)
-    .join("\n");
-}
-const wordsXml = (text) =>
-  '<w:t xml:space="preserve">' +
+const readText = (xml, ns) => paragraphsOf(xml, ns).map(joinedText).join("\n");
+const readDocx = (data) => readText(documentXml(unzip(data)), "w");
+const wordsXml = (text, ns) =>
+  (ns === "w" ? '<w:t xml:space="preserve">' : "<a:t>") +
   escape(text)
     .replace(/\t/g, '</w:t><w:tab/><w:t xml:space="preserve">')
     .replace(/\r?\n/g, '</w:t><w:br/><w:t xml:space="preserve">') +
-  "</w:t>";
+  `</${ns}:t>`;
 // Replaces words where they are, so the rest keeps its formatting. A match may
 // span several runs. The new words take the first run's look.
-function editDocx(data, find, replace) {
-  const entries = unzip(data);
-  const xml = documentXml(entries);
+function replaceText(xml, ns, find, replace) {
   const changes = [];
   let count = 0;
-  for (const pieces of paragraphsOf(xml)) {
+  for (const pieces of paragraphsOf(xml, ns)) {
     const joined = joinedText(pieces);
     const hits = [];
     for (
@@ -211,7 +209,7 @@ function editDocx(data, find, replace) {
       }
       out += joined.slice(at, to);
       if (out !== piece.text)
-        changes.push({ ...piece, next: out ? wordsXml(out) : "" });
+        changes.push({ ...piece, next: out ? wordsXml(out, ns) : "" });
     }
   }
   let result = "",
@@ -220,7 +218,22 @@ function editDocx(data, find, replace) {
     result += xml.slice(done, change.at) + change.next;
     done = change.at + change.length;
   }
-  entries.set("word/document.xml", Buffer.from(result + xml.slice(done)));
-  return { data: zip(entries), count };
+  return { xml: result + xml.slice(done), count };
 }
-module.exports = { createDocx, readDocx, editDocx };
+function editDocx(data, find, replace) {
+  const entries = unzip(data);
+  const result = replaceText(documentXml(entries), "w", find, replace);
+  entries.set("word/document.xml", Buffer.from(result.xml));
+  return { data: zip(entries), count: result.count };
+}
+module.exports = {
+  createDocx,
+  readDocx,
+  editDocx,
+  unzip,
+  zip,
+  escape,
+  unescape,
+  readText,
+  replaceText,
+};

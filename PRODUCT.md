@@ -464,7 +464,7 @@ When detecting the start of a local request, KAIN TITAN limits how much a short 
 
 ## Files, documents and research
 
-TITAN can work on your files directly, without clicking through other apps. Ask it to find, read, change, move or delete files, make folders, write a Word document, or research a topic and write it up with sources. Messages and clicking still happen on screen.
+TITAN can work on your files directly, without clicking through other apps. Ask it to find, read, change, move or delete files, make folders, write a Word document or spreadsheet, change cells in Excel or words on PowerPoint slides, or research a topic and write it up with sources. Messages and clicking still happen on screen.
 
 This work is done by Gemini. It needs a Google key, and either Google as your AI or Gemini help turned on. Your request, the names of files it lists and the contents of files it reads go to Google. Research sends the topic to Google, which searches the web. Without Gemini, these requests are handled as before.
 
@@ -472,17 +472,17 @@ You can also dictate. “Start dictation” types what you say where the cursor 
 
 ### Rules
 
-| Rule       | What it promises                                                                                                                                                                                                      |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **FILE-1** | It works only in your home folder, your Desktop, Documents, Downloads, Pictures, Music and Videos folders, and other drives. Hidden, app data and system folders and network paths are refused.                       |
-| **FILE-2** | It writes only text, code and Word documents, and opens only folders, documents and media. It never runs a program or a command.                                                                                      |
-| **FILE-3** | A new document never replaces one with the same name. Before changing a file it keeps a copy in TITAN’s settings folder, up to the latest 50. Moving to another drive removes the original once the copy is complete. |
-| **FILE-4** | Deleting sends things to the Recycle Bin and always follows your **Ask before** choice. Your own folders and drives can’t be moved or deleted.                                                                        |
-| **FILE-5** | Once it has seen file names or contents, deleting, replacing, changing and moving ask even with **Never**. Writing or changing code always asks.                                                                      |
-| **FILE-6** | The question is a system window with **Don’t allow** already chosen. No answer within 24 seconds means no, and saying no ends the task.                                                                               |
-| **FILE-7** | Research uses a separate request that can only search, so a web page can’t make TITAN act. Without sources, no paper is saved.                                                                                        |
-| **FILE-8** | Stop ends the task before its next step. A task pauses after 30 steps.                                                                                                                                                |
-| **FILE-9** | Dictation needs no key. It types one line and never presses Enter.                                                                                                                                                    |
+| Rule       | What it promises                                                                                                                                                                                                             |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **FILE-1** | It works only in your home folder, your Desktop, Documents, Downloads, Pictures, Music and Videos folders, and other drives. Hidden, app data and system folders and network paths are refused.                              |
+| **FILE-2** | It writes only text, code, Word, Excel and PowerPoint files (not ones with macros), never a formula that reaches outside its spreadsheet, and opens only folders, documents and media. It never runs a program or a command. |
+| **FILE-3** | A new document never replaces one with the same name. Before changing a file it keeps a copy in TITAN’s settings folder, up to the latest 50. Moving to another drive removes the original once the copy is complete.        |
+| **FILE-4** | Deleting sends things to the Recycle Bin and always follows your **Ask before** choice. Your own folders and drives can’t be moved or deleted.                                                                               |
+| **FILE-5** | Once it has seen file names or contents, deleting, replacing, changing and moving ask even with **Never**. Writing or changing code always asks.                                                                             |
+| **FILE-6** | The question is a system window with **Don’t allow** already chosen. No answer within 24 seconds means no, and saying no ends the task.                                                                                      |
+| **FILE-7** | Research uses a separate request that can only search, so a web page can’t make TITAN act. Without sources, no paper is saved.                                                                                               |
+| **FILE-8** | Stop ends the task before its next step. A task pauses after 30 steps.                                                                                                                                                       |
+| **FILE-9** | Dictation needs no key. It types one line and never presses Enter.                                                                                                                                                           |
 
 ## Built-in commands
 

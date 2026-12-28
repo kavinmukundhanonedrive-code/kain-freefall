@@ -2,6 +2,7 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { createDocx, readDocx, editDocx } = require("./documents");
+const office = require("./office");
 
 // What TITAN may create, edit or open is listed, so an unknown kind is refused.
 const plain = /\.(txt|md|markdown|csv|tsv|json|log|srt|yaml|yml|ini|toml)$/i;
@@ -13,6 +14,13 @@ const viewable =
 // Files that run when opened. Nothing is renamed or copied into one.
 const runs =
   /\.(exe|bat|cmd|ps1|ps1xml|psm1|vbs|vbe|js|jse|ws|wsf|wsh|msi|msp|msc|scr|com|pif|lnk|url|reg|hta|chm|cpl|inf|jar|py|pyw|xll|docm|dotm|xlsm|xltm|pptm|settingcontent-ms|appref-ms|application)$/i;
+// Office files are zips. They're only changed through their own tools.
+const packed = /\.(docx|xlsx|pptx)$/i;
+const readers = {
+  ".docx": readDocx,
+  ".xlsx": office.readXlsx,
+  ".pptx": office.readPptx,
+};
 const backupLimit = 50;
 // Keys, settings and the system stay out of reach.
 const private_ =
@@ -132,7 +140,8 @@ class Files {
     const { size } = await fs.stat(full);
     if (size > 20e6) throw Error("That file is too large to read.");
     const data = await fs.readFile(full);
-    const text = /\.docx$/i.test(full) ? readDocx(data) : data.toString("utf8");
+    const reader = readers[kindOf(full)];
+    const text = reader ? reader(data) : data.toString("utf8");
     if (text.includes("\0")) throw Error("That isn’t a text file.");
     return text.length > textLimit
       ? text.slice(0, textLimit) + "\n[The rest was left out.]"
@@ -141,11 +150,11 @@ class Files {
   async writable(file) {
     const full = await this.resolve(file);
     if (
-      !(plain.test(full) || code.test(full) || /\.docx$/i.test(full)) ||
+      !(plain.test(full) || code.test(full) || packed.test(full)) ||
       /[. ]$/.test(String(file).trim()) ||
       full.includes(":", 3)
     )
-      throw Error("TITAN only writes text, code and Word documents.");
+      throw Error("TITAN only writes text, code and Office documents.");
     return full;
   }
   // Your folders themselves, and whatever holds them, stay where they are.
@@ -201,14 +210,31 @@ class Files {
     await this.write(full, createDocx(content));
     return full;
   }
+  async spreadsheet({ title, rows, folder }) {
+    const data = office.createXlsx(rows);
+    const full = await this.freeName(folder, title, ".xlsx");
+    await this.write(full, data);
+    return full;
+  }
+  async setCells({ file, sheet, changes }) {
+    const full = await this.writable(file);
+    if (!/\.xlsx$/i.test(full))
+      throw Error("Cells can only be set in .xlsx spreadsheets.");
+    const next = office.editXlsx(await fs.readFile(full), sheet, changes);
+    await this.write(full, next);
+    return full;
+  }
   // Replaces exact words. Nothing changes unless they're found.
   async edit({ file, find, replace }) {
     const full = await this.writable(file);
     if (!find) throw Error("Say which words to change.");
     const data = await fs.readFile(full);
     let next, count;
+    if (/\.xlsx$/i.test(full)) throw Error("Use set_cells for spreadsheets.");
     if (/\.docx$/i.test(full))
       ({ data: next, count } = editDocx(data, find, replace));
+    else if (/\.pptx$/i.test(full))
+      ({ data: next, count } = office.editPptx(data, find, replace));
     else {
       let text;
       try {
@@ -289,4 +315,4 @@ class Files {
     return full;
   }
 }
-module.exports = { Files, code };
+module.exports = { Files, code, packed };

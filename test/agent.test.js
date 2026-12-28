@@ -328,3 +328,46 @@ test("text that isn't UTF-8 is left alone, and CRLF files edit", async (t) => {
     "1\r\n2\r\n",
   );
 });
+
+test("spreadsheets are made, read and changed cell by cell", async (t) => {
+  const { files } = await sandbox(t);
+  const full = await files.spreadsheet({
+    title: "Budget",
+    rows: 'Item,Cost\n"Pens, blue",20\nPaper,30\nTotal,=SUM(B2:B3)',
+  });
+  assert.match(await files.read({ file: full }), /Sheet1!A2: Pens, blue/);
+  await files.setCells({ file: full, changes: "B2=25\nC1=Note\nA9=End" });
+  const text = await files.read({ file: full });
+  assert.match(text, /B2: 25\n/);
+  assert.match(text, /C1: Note/);
+  assert.match(text, /A9: End/);
+  assert.match(text, /\(=SUM\(B2:B3\)\)/);
+  for (const changes of [
+    'A1==WEBSERVICE("https://example.org")',
+    "A1==cmd|' /c x'!A1",
+  ])
+    await assert.rejects(
+      files.setCells({ file: full, changes }),
+      /reach outside/,
+    );
+  await assert.rejects(
+    files.edit({ file: full, find: "Paper", replace: "x" }),
+    /set_cells/,
+  );
+});
+
+test("words on a slide are changed in place", () => {
+  const { zip } = require("../app/agent/documents");
+  const { readPptx, editPptx } = require("../app/agent/office");
+  const data = zip(
+    new Map([
+      [
+        "ppt/slides/slide1.xml",
+        "<p:sld><a:p><a:r><a:rPr/><a:t>Sales </a:t></a:r><a:r><a:t>2025</a:t></a:r></a:p></p:sld>",
+      ],
+    ]),
+  );
+  const edited = editPptx(data, "Sales 2025", "Sales 2026");
+  assert.equal(edited.count, 1);
+  assert.equal(readPptx(edited.data), "[Slide 1]\nSales 2026");
+});

@@ -1,7 +1,8 @@
 // TITAN works on files and documents directly instead of clicking through
 // them. A model picks the tools, and this file decides what may happen.
 const { generate, textOf, research } = require("./google");
-const { code } = require("./files");
+const { code, packed } = require("./files");
+const { parseChanges } = require("./office");
 
 const maxRounds = 30;
 const string = { type: "string" };
@@ -24,12 +25,15 @@ const tools = [
   tool("list_folder", "List what is in a folder.", { folder: string }, [
     "folder",
   ]),
-  tool("read_file", "Read a text file or Word document.", { file: string }, [
-    "file",
-  ]),
+  tool(
+    "read_file",
+    "Read a text file, Word document, spreadsheet (.xlsx) or presentation (.pptx).",
+    { file: string },
+    ["file"],
+  ),
   tool(
     "edit_file",
-    "Replace exact words, within one paragraph of a Word document, or anywhere in a text file. Read it first.",
+    "Replace exact words in a text file, or within one paragraph of a Word document or PowerPoint slide. Read it first.",
     { file: string, find: string, replace: string },
     ["file", "find", "replace"],
   ),
@@ -44,6 +48,18 @@ const tools = [
     "Write a new Word document and open it. Write the whole text yourself, in Markdown.",
     { title: string, content: string, folder: string },
     ["title", "content"],
+  ),
+  tool(
+    "write_spreadsheet",
+    "Create a new Excel spreadsheet from comma separated rows and open it. Formulas start with =.",
+    { title: string, rows: string, folder: string },
+    ["title", "rows"],
+  ),
+  tool(
+    "set_cells",
+    "Change cells in an .xlsx spreadsheet. One change per line, such as B2=500. Read it first.",
+    { file: string, sheet: string, changes: string },
+    ["file", "changes"],
   ),
   tool(
     "research_paper",
@@ -132,8 +148,8 @@ async function runTask(
     },
     write_file: async (a) => {
       const full = await files.writable(a.file);
-      if (/\.docx$/i.test(full))
-        throw Error("Use write_document for Word documents.");
+      if (packed.test(full))
+        throw Error("Use the Word or spreadsheet tools for Office files.");
       const replacing = await files.exists(full);
       await allow(
         replacing ? "Replace this file?" : "Create this file?",
@@ -149,6 +165,26 @@ async function runTask(
       const full = await files.document(a);
       await show(full);
       return { saved: full };
+    },
+    write_spreadsheet: async (a) => {
+      await allow("Create this spreadsheet?", a.title);
+      const full = await files.spreadsheet(a);
+      await show(full);
+      return { saved: full };
+    },
+    set_cells: async (a) => {
+      const full = await files.writable(a.file);
+      // The whole change has to fit in what the person is shown.
+      if (a.changes.length > 1000) throw Error("Change fewer cells at a time.");
+      const list = parseChanges(a.changes);
+      await allow(
+        "Change this spreadsheet?",
+        `${full}${a.sheet ? "\n" + a.sheet : ""}\n\n` +
+          list.map(([cell, value]) => `${cell} → ${value}`).join("\n"),
+        true,
+        list.some(([, value]) => value.startsWith("=")),
+      );
+      return { saved: await files.setCells(a) };
     },
     research_paper: async (a) => {
       await allow("Research and write this?", a.topic);
@@ -242,10 +278,10 @@ async function runTask(
 const onScreen =
   /\b(whatsapp|telegram|discord|send|e-?mail|message|click|menu|button|tab)\b/i;
 const writing =
-  /\b(write|draft|compose|prepare|create|make)\b.{0,40}\b(essay|paper|report|letter|article|document|story|resume|cv|speech)\b/i;
+  /\b(write|draft|compose|prepare|create|make)\b.{0,40}\b(essay|paper|report|letter|article|document|story|resume|cv|speech|spreadsheet)\b/i;
 const researching = /^\s*((please|can you|could you)\s+)?research\b/i;
 const filing =
-  /\b(open|find|edit|change|rename|move|copy|delete|create|make|list|read|summari[sz]e|organi[sz]e|replace)\b.{0,80}(\b(folder|file|directory)\b|[\w-]\.(txt|docx?|md|csv|json|py|js|html|css|pdf|zip|png|jpe?g|xlsx?|pptx?|mp3|mp4)\b)/i;
+  /\b(open|find|edit|change|rename|move|copy|delete|create|make|list|read|summari[sz]e|organi[sz]e|replace)\b.{0,80}(\b(folder|file|directory|spreadsheet|presentation)\b|[\w-]\.(txt|docx?|md|csv|json|py|js|html|css|pdf|zip|png|jpe?g|xlsx?|pptx?|mp3|mp4)\b)/i;
 const mine =
   /\b(open|find|edit|summari[sz]e|read)\b.{0,20}\bmy\b.{0,40}\b(resume|cv|essay|report|document|paper)\b/i;
 function isAgentTask(text) {
